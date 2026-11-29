@@ -39,6 +39,19 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "M PLUS Round
 .tabs{display:flex;gap:4px;margin:-4px 0 12px;border-bottom:3px solid #8a5a2e;padding:0 2px}
 .tabs button{flex:1;height:40px;border-radius:10px 10px 0 0;border:2px solid #8a5a2e;border-bottom:0;background:linear-gradient(#f6e6c4,#dcc08c);font:900 14px "M PLUS Rounded 1c";color:#6b3f1c;cursor:pointer}
 .tabs button.on{background:linear-gradient(#b07440,#6b3f1c);color:#fff3d6;border-color:#e8b54a;text-shadow:0 1px 0 #3b2210}
+.win.wkb{width:min(900px,100%)}.wkb .wb{padding:10px 12px}
+.kb{display:flex;gap:10px;align-items:flex-end}.kbm{flex:1;display:grid;gap:3px}.kbs{width:21%;display:grid;gap:3px}.kr{display:flex;gap:3px}.kgap{display:block}
+.kk{position:relative;flex:1;min-width:0;height:34px;border:1px solid #b98a52;border-bottom-width:3px;border-radius:6px;background:#fffaf0;color:#3b2412;font:inherit;padding:2px 2px 1px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden}
+.kk em{position:absolute;left:3px;top:1px;font-style:normal;font-size:9px;font-weight:800;color:#9a7650;line-height:1.1}.kk span{font-size:9.5px;font-weight:900;line-height:1.1;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.kk.mv{background:#fff3c4}.kk.sk{background:#ffd4d6}.kk.it{background:#e3f3c9}.kk.wn{background:#dcebf8}.kk.on{outline:3px solid #f0a020;outline-offset:-1px;z-index:1}.kk.dg{outline:3px dashed #e05a2a}.kk:hover{filter:brightness(1.05)}
+.kpb{margin-top:8px}.kinfo{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:28px;font-size:13px}.kinfo .note{margin:0}.kinfo span.mv,.kinfo span.sk,.kinfo span.it,.kinfo span.wn{font-weight:900;padding:2px 8px;border-radius:5px}
+.kinfo .mv{background:#fff3c4}.kinfo .sk{background:#ffd4d6}.kinfo .it{background:#e3f3c9}.kinfo .wn{background:#dcebf8}.kinfo.blink{animation:kbl .5s 2}@keyframes kbl{50%{background:#ffe27a}}
+.ktabs{display:flex;gap:4px;margin:6px 0 4px;align-items:center}.ktabs [data-kp]{border:1px solid #b98a52;border-radius:7px 7px 0 0;padding:4px 12px;font:inherit;font-weight:800;font-size:12px;background:#f4e3c2;color:#5a3418;cursor:pointer}.ktabs [data-kp].on{background:#5a3418;color:#fff8e6}.ktabs #krs2{margin-left:auto}
+.kpal{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:4px;max-height:104px;overflow:auto;padding:2px}
+.kp{display:flex;flex-direction:column;align-items:flex-start;border:1px solid #c9a46a;border-radius:7px;padding:3px 7px;font:inherit;text-align:left;cursor:grab;color:#3b2412}.kp span{font-size:12px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.kp small{font-weight:600;color:#6a5030}.kp em{font-style:normal;font-size:10px;color:#8a6a48}
+.kp.mv{background:#fff3c4}.kp.sk{background:#ffd4d6}.kp.it{background:#e3f3c9}.kp.wn{background:#dcebf8}.kp.on{outline:2px solid #f0a020}
+@media (max-height:600px),(max-width:900px){.kk{height:28px}.kpal{max-height:76px}.wkb .wb{padding:6px 10px}.kpb{margin-top:4px}}
+@media (max-width:640px){.kk{height:30px}.kk span{font-size:8px}.kk em{font-size:8px}.kb{flex-direction:column;align-items:stretch}.kbs{width:50%;margin-left:auto}}
 .stw{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stc{display:grid;gap:4px;align-content:start}
 .stw .r{display:grid;grid-template-columns:4.4em 1fr auto;align-items:center;gap:6px;min-height:30px;background:#fffaf0;border:1px solid #e2c48e;border-radius:7px;padding:2px 3px 2px 2px}
 .stw .r b{background:#b9643c;color:#fff8e6;border-radius:5px;padding:4px 0;text-align:center;font-size:12px;letter-spacing:.04em}.stw .r.s b{background:#6f8f3a}.stw .r.pr{border-color:#e0a530;box-shadow:0 0 0 1px #f3cf6a inset}
@@ -308,7 +321,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "M PLUS Round
    </div>
   </div>
  </div>
- <p class="keys"><kbd>←</kbd><kbd>→</kbd> 移動　<kbd>↑</kbd> はしご・ポータル・会話　<kbd>↓</kbd>+ジャンプで足場から降りる　<kbd>Alt</kbd>/<kbd>Space</kbd> ジャンプ　<kbd>Ctrl</kbd>/<kbd>X</kbd> 攻撃　<kbd>A</kbd><kbd>D</kbd><kbd>F</kbd><kbd>G</kbd> スキル　<kbd>1</kbd><kbd>2</kbd> ポーション　<kbd>S</kbd> 能力　<kbd>E</kbd> 装備　<kbd>K</kbd> スキル　<kbd>I</kbd> 持ち物　<kbd>Q</kbd> 依頼　<kbd>@</kbd> 設定　<kbd>M</kbd> 全体マップ　NPCはクリックでも話せます</p>
+ <p class="keys"><kbd>←</kbd><kbd>→</kbd> 移動　<kbd>↑</kbd> はしご・ポータル・会話　<kbd>↓</kbd>+ジャンプで足場から降りる　<kbd>Alt</kbd>/<kbd>Space</kbd> ジャンプ　<kbd>Ctrl</kbd>/<kbd>X</kbd> 攻撃　<kbd>A</kbd><kbd>D</kbd><kbd>F</kbd><kbd>G</kbd> スキル　<kbd>1</kbd><kbd>2</kbd> ポーション　<kbd>S</kbd> 能力　<kbd>E</kbd> 装備　<kbd>K</kbd> スキル　<kbd>I</kbd> 持ち物　<kbd>Q</kbd> 依頼　<kbd>@</kbd> 設定　<kbd>B</kbd> キー設定　<kbd>M</kbd> 全体マップ　NPCはクリックでも話せます</p>
 </main>
 <script>
 {
@@ -1054,15 +1067,25 @@ const SFX={jump:()=>beep(330,.12,'square',.03,620),hit:()=>playS('hit',.35)||bee
 /* ---------- 入力 ---------- */
 const down=new Set(),tap=new Set();
 const press=k=>{if(!down.has(k))tap.add(k);down.add(k)},release=k=>down.delete(k);
-const DEFKEYS={KeyM:'map',KeyD:'sk2',KeyF:'sk3',KeyG:'sk4',ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',Space:'jump',AltLeft:'jump',AltRight:'jump',KeyC:'jump',ControlLeft:'atk',ControlRight:'atk',KeyX:'atk',ShiftLeft:'sk1',ShiftRight:'sk1',KeyA:'sk1',Digit1:'hp',Digit2:'mp',KeyS:'menu',KeyH:'auto',KeyE:'w_eq',KeyK:'w_skill',KeyI:'w_item',KeyQ:'w_quest',BracketLeft:'w_sys'};
+const DEFKEYS={KeyM:'map',KeyD:'sk2',KeyF:'sk3',KeyG:'sk4',ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',Space:'jump',AltLeft:'jump',AltRight:'jump',KeyC:'jump',ControlLeft:'atk',ControlRight:'atk',KeyX:'atk',ShiftLeft:'sk1',ShiftRight:'sk1',KeyA:'sk1',Digit1:'hp',Digit2:'mp',KeyS:'menu',KeyH:'auto',KeyE:'w_eq',KeyK:'w_skill',KeyI:'w_item',KeyQ:'w_quest',BracketLeft:'w_sys',KeyB:'w_key'};
 let KEYMAP={...DEFKEYS},keyWait=null;try{const c=JSON.parse(localStorage.getItem('hidamari_keys')||'null');if(c&&typeof c==='object'){KEYMAP=c;for(const [cd,a] of Object.entries(DEFKEYS))if(!Object.values(KEYMAP).includes(a)&&!KEYMAP[cd])KEYMAP[cd]=a}}catch(e){}
-const WK={menu:'stat',w_eq:'eq',w_skill:'skill',w_item:'item',w_quest:'quest',w_sys:'sys'},WINN={stat:['能力','menu'],eq:['装備','w_eq'],skill:['スキル','w_skill'],item:['持ち物','w_item'],quest:['依頼','w_quest'],sys:['設定','w_sys']};
+const WK={menu:'stat',w_eq:'eq',w_skill:'skill',w_item:'item',w_quest:'quest',w_sys:'sys',w_key:'keys'},WINN={keys:['キー設定','w_key'],stat:['能力','menu'],eq:['装備','w_eq'],skill:['スキル','w_skill'],item:['持ち物','w_item'],quest:['依頼','w_quest'],sys:['設定','w_sys']};
 function openWin(w){if(!ov.hidden&&ov._win===w){closeOv();return}if(w==='skill')skT=null;openMenu(w)}
-const KACT=[['left','左へ移動'],['right','右へ移動'],['up','上・会話・ポータル'],['down','下・飛び降り'],['jump','ジャンプ'],['atk','攻撃'],['sk1','スキルA'],['sk2','スキルD'],['sk3','スキルF'],['sk4','スキルG'],['hp','HP薬'],['mp','MP薬'],['auto','オート狩り'],['menu','能力'],['w_eq','装備'],['w_skill','スキル'],['w_item','持ち物'],['w_quest','依頼'],['w_sys','設定'],['map','全体マップ']];
+const KACT=[['left','左へ移動'],['right','右へ移動'],['up','上・会話・ポータル'],['down','下・飛び降り'],['jump','ジャンプ'],['atk','攻撃'],['sk1','スキルA'],['sk2','スキルD'],['sk3','スキルF'],['sk4','スキルG'],['hp','HP薬'],['mp','MP薬'],['auto','オート狩り'],['menu','能力'],['w_eq','装備'],['w_skill','スキル'],['w_item','持ち物'],['w_quest','依頼'],['w_sys','設定'],['w_key','キー設定'],['map','全体マップ']];
 const kName=c=>({ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓',Space:'Space',ControlLeft:'Ctrl',ControlRight:'右Ctrl',AltLeft:'Alt',AltRight:'右Alt',ShiftLeft:'Shift',ShiftRight:'右Shift',Enter:'Enter',Tab:'Tab',BracketLeft:'@',BracketRight:'[',Semicolon:';',Quote:':',Comma:',',Period:'.',Slash:'/',Minus:'-',Equal:'^'}[c]||c.replace(/^Key|^Digit|^Numpad/,''));
+const KBL=[[['Escape',1.2,'Esc'],['F1'],['F2'],['F3'],['F4'],['F5'],['F6'],['F7'],['F8'],['F9'],['F10'],['F11'],['F12']],
+ [['Backquote',1,'半/全'],['Digit1'],['Digit2'],['Digit3'],['Digit4'],['Digit5'],['Digit6'],['Digit7'],['Digit8'],['Digit9'],['Digit0'],['Minus'],['Equal'],['IntlYen',1,'¥'],['Backspace',1.4,'BS']],
+ [['Tab',1.5],['KeyQ'],['KeyW'],['KeyE'],['KeyR'],['KeyT'],['KeyY'],['KeyU'],['KeyI'],['KeyO'],['KeyP'],['BracketLeft'],['BracketRight'],['Enter',1.9]],
+ [['CapsLock',1.8,'Caps'],['KeyA'],['KeyS'],['KeyD'],['KeyF'],['KeyG'],['KeyH'],['KeyJ'],['KeyK'],['KeyL'],['Semicolon'],['Quote'],['Backslash',1,']'],['_',1.6]],
+ [['ShiftLeft',2.3],['KeyZ'],['KeyX'],['KeyC'],['KeyV'],['KeyB'],['KeyN'],['KeyM'],['Comma'],['Period'],['Slash'],['IntlRo',1,'\\'],['ShiftRight',2]],
+ [['ControlLeft',1.6],['AltLeft',1.4],['Space',5.4],['AltRight',1.4],['ControlRight',1.6]]],
+ KBR=[[['Insert',1,'Ins'],['Home'],['PageUp',1,'PgUp']],[['Delete',1,'Del'],['End'],['PageDown',1,'PgDn']],[['_',1],['ArrowUp'],['_',1]],[['ArrowLeft'],['ArrowDown'],['ArrowRight']]];
+const KSHORT={left:'左移動',right:'右移動',up:'上・会話',down:'下',jump:'ジャンプ',atk:'攻撃',sk1:'スキル枠1',sk2:'スキル枠2',sk3:'スキル枠3',sk4:'スキル枠4',hp:'HP薬',mp:'MP薬',auto:'オート',menu:'能力',w_eq:'装備',w_skill:'スキル',w_item:'持ち物',w_quest:'依頼',w_sys:'設定',w_key:'キー設定',map:'地図'};
+const kCat=a=>!a?'':a.startsWith('s:')?'sk':a.startsWith('i:')?'it':WK[a]||a==='map'||a==='auto'?'wn':/^sk\d$/.test(a)?'sk':a==='hp'||a==='mp'?'it':'mv';
+const kLbl=a=>{if(!a)return '';if(a.startsWith('s:')){const x=SKB[a.slice(2)];return x?x.n:'?'}if(a.startsWith('i:')){const it=ITEMS[a.slice(2)];return it?it.n:'?'}if(/^sk\d$/.test(a)&&P&&P.sk){const x=SKB[P.sk[+a[2]-1]];return x?x.n:KSHORT[a]}return KSHORT[a]||a};
 const keysOf=a=>Object.keys(KEYMAP).filter(c=>KEYMAP[c]===a);
 function saveKeys(){try{localStorage.setItem('hidamari_keys',JSON.stringify(KEYMAP))}catch(e){}}
-addEventListener('keydown',e=>{if(keyWait){e.preventDefault();if(e.code!=='Escape'){for(const c of keysOf(keyWait))delete KEYMAP[c];KEYMAP[e.code]=keyWait;saveKeys()}keyWait=null;openMenu('sys');return}if(e.target.tagName==='INPUT')return;if(e.code==='Escape'){closeOv();return}const k=e.key==='@'?'w_sys':KEYMAP[e.code];if(!k)return;if(!ov.hidden&&!WK[k]&&k!=='map')return;e.preventDefault();if(e.repeat&&k!=='atk')return;if(WK[k]){if(state==='play'&&!pl.dead)openWin(WK[k]);return}if(k==='auto'){toggleAuto();return}if(k==='map'){ov.hidden?openWorld():closeOv();return}press(k)});
+addEventListener('keydown',e=>{if(!ov.hidden&&ov._win==='keys'&&!keyWait&&e.code!=='Escape'&&KEYMAP[e.code]!=='w_key'&&e.target.tagName!=='INPUT'){e.preventDefault();kSel=e.code;openMenu('keys');return}if(keyWait){e.preventDefault();if(e.code!=='Escape'){for(const c of keysOf(keyWait))delete KEYMAP[c];KEYMAP[e.code]=keyWait;saveKeys()}keyWait=null;openMenu('sys');return}if(e.target.tagName==='INPUT')return;if(e.code==='Escape'){closeOv();return}const k=e.key==='@'?'w_sys':KEYMAP[e.code];if(!k)return;if(!ov.hidden&&!WK[k]&&k!=='map')return;e.preventDefault();if(e.repeat&&k!=='atk')return;if(WK[k]){if(state==='play'&&!pl.dead)openWin(WK[k]);return}if(k==='auto'){toggleAuto();return}if(k.startsWith('i:')){if(state==='play'&&!pl.dead&&!e.repeat){usePot(k.slice(2));save()}return}if(k==='map'){ov.hidden?openWorld():closeOv();return}press(k)});
 addEventListener('keyup',e=>{const k=KEYMAP[e.code];if(k)release(k)});
 addEventListener('blur',()=>down.clear());
 document.querySelectorAll('.btns button').forEach(b=>{const k=b.dataset.k;
@@ -1249,7 +1272,7 @@ function updPlayer(d){const p=pl,L=down.has('left'),R=down.has('right'),U=down.h
  if(p.kb>0){}else if(p.anim>0&&p.onG)p.vx=0;else if(L){p.vx=-sp;p.dir=-1}else if(R){p.vx=sp;p.dir=1}else p.vx=p.onG?0:p.vx*.96;
  if(tap.has('jump')&&p.onG){if(D&&!p.onG.solid){p.drop=16;p.dropP=p.onG;p.onG=null;p.y+=2;p.vy=1}else{p.vy=-9.4;p.onG=null;SFX.jump()}}
  if(down.has('atk')&&p.atkT<=0)attack(false);
- for(let i=1;i<=4;i++){const k='sk'+i;if(!down.has(k)||p.atkT>0)continue;const x=SKB[P.sk[i-1]];if(x&&(!['buff','sum','move'].includes(x.k)||tap.has(k)))castSkill(x);else if(!x&&tap.has(k))msg('スキルが登録されていません（K でスキル画面）','#ffb0b0')}
+ for(const k of new Set(['sk1','sk2','sk3','sk4',...[...down,...tap].filter(v=>v.startsWith('s:'))])){if(!down.has(k)&&!tap.has(k)||p.atkT>0)continue;const dr=k[1]===':';const x=dr?SKB[k.slice(2)]:SKB[P.sk[+k[2]-1]];if(dr&&x&&!slv(x)){if(tap.has(k))msg(`${x.n}：まだ覚えていません`,'#ffb0b0');continue}if(dr&&x&&x.k==='pass')continue;if(x&&(!['buff','sum','move'].includes(x.k)||tap.has(k)))castSkill(x);else if(!x&&tap.has(k))msg('スキルが登録されていません（K でスキル画面）','#ffb0b0')}
  {const ox=p.x;p.x=clamp(p.x+p.vx*d,14,map.W-14);const wq=inWall(p.x,p.y);if(wq&&!inWall(ox,p.y))p.x=ox<wq.x?wq.x-6:wq.x+wq.w+6}if(p.vx&&p.onG)p.walk+=d;
  if(p.y>map.H+80){const o=map.por[0];p.x=o.x;p.y=o.y;p.vy=0;p.onG=null;msg('足をすべらせて戻されました','#ffb0b0')}
  if(p.onG){if(p.x<p.onG.x-4||p.x>p.onG.x+p.onG.w+4)p.onG=null;else{p.y=p.onG.y;p.vy=0}}
@@ -1606,6 +1629,18 @@ function openWorld(sel){if(state!=='play'||pl.dead)return;sel=sel??mapI;const vi
  $('wmCur').onclick=()=>openWorld(mapI);const q=$('wmQ');q.oninput=()=>{wmQ=q.value;wmList()};q.onkeydown=e=>{if(e.key==='Enter'){const r=wmMatch(wmQ);if(r.length)openWorld(r[0][0])}};$('wmGo').onclick=()=>{wmQ=q.value;const r=wmMatch(wmQ);wmList();if(r.length)openWorld(r[0][0])};wmList();
  if($('wgo'))$('wgo').onclick=()=>{closeOv();loadMap(sel,null);save()}}
 const apHp=()=>Math.max(6,Math.round((LINES[P.job].hp||12)*.6)),apMp=()=>Math.max(4,Math.round((LINES[P.job].mp||6)*.8));
+let kSel=null,kPal='mv';
+function kbKey([c,w,l]){if(c==='_')return `<i class="kgap" style="flex:${w||1}"></i>`;if(c==='Escape')return `<button class="kk" disabled style="flex:${w||1};opacity:.55"><em>Esc</em><span>閉じる</span></button>`;const a=KEYMAP[c],cat=kCat(a);return `<button class="kk ${cat}${kSel===c?' on':''}" data-kc="${c}" style="flex:${w||1}" title="${esc(kName(c))}：${esc(kLbl(a)||'なし')}"><em>${esc(l||kName(c))}</em><span>${esc(kLbl(a))}</span></button>`}
+function keysBody(){const pal={mv:[['left'],['right'],['up'],['down'],['jump'],['atk'],['sk1'],['sk2'],['sk3'],['sk4']],
+  sk:learned().filter(x=>x.k!=='pass'&&(x.line==='beginner'||x.line===P.job)).map(x=>['s:'+x.id]),
+  it:[['hp'],['mp'],...IKEYS.filter(k=>invN(k)>0||ITEMS[k].hp||ITEMS[k].mp).map(k=>['i:'+k])],
+  wn:[['menu'],['w_eq'],['w_skill'],['w_item'],['w_quest'],['w_sys'],['w_key'],['map'],['auto']]}[kPal];
+ const cur=kSel?KEYMAP[kSel]:null;
+ return `<div class="kbw"><div class="kb"><div class="kbm">${KBL.map(r=>`<div class="kr">${r.map(kbKey).join('')}</div>`).join('')}</div><div class="kbs">${KBR.map(r=>`<div class="kr">${r.map(kbKey).join('')}</div>`).join('')}</div></div>
+ <div class="kpb"><div class="kinfo">${kSel?`<b>${esc(kName(kSel))}</b> キー：<span class="${kCat(cur)}">${esc(kLbl(cur)||'なし')}</span>${cur?'<button class="btn sm sub" id="kclr">外す</button>':''}<span class="note">下から割り当てる内容を選んでください</span>`:'<span class="note">キーをクリック（または押す）して選び、下の一覧から割り当てます。一覧をキーへドラッグしてもOKです。</span>'}</div>
+ <div class="ktabs">${[['mv','基本動作'],['sk','スキル'],['it','アイテム'],['wn','ウィンドウ']].map(([k,l])=>`<button data-kp="${k}" class="${kPal===k?'on':''}">${l}</button>`).join('')}<button class="btn sm sub" id="krs2">初期設定に戻す</button></div>
+ <div class="kpal">${pal.length?pal.map(([a])=>{const n=keysOf(a).map(kName).join('/');return `<button class="kp ${kCat(a)}${cur===a?' on':''}" draggable="true" data-ka="${a}"${a.startsWith('i:')?` title="${esc(itEff(a.slice(2)))}"`:''}><span>${esc(kLbl(a))}${a.startsWith('i:')?` <small>×${invN(a.slice(2))}</small>`:''}</span><em>${esc(n||'—')}</em></button>`}).join(''):'<p class="note">割り当てられるスキルがまだありません。</p>'}</div></div></div>`}
+function kAssign(code,a){if(!code)return;if(a==null)delete KEYMAP[code];else KEYMAP[code]=a;saveKeys();refreshPad();beep(740,.06,'triangle',.04);openMenu('keys')}
 function openMenu(tab){if(state!=='play'||pl.dead)return;const j=J(),[mn,mx]=dmgRange(),nd=need(P.lv);let body='';
  if(tab==='stat'){const L=LINES[P.job],hg=apHp(),mg=apMp(),dis=P.ap>0?'':'disabled',pct=Math.floor(P.exp/nd*1000)/10;
   body=`<div class="stw"><div class="stc"><div class="r"><b>名前</b><span>${esc(P.name)}</span></div><div class="r"><b>職業</b><span>${jobName()}<small>（${P.jt}次）</small></span></div><div class="r"><b>レベル</b><span>${P.lv}</span></div><div class="r"><b>経験値</b><span>${P.exp.toLocaleString()} <small>(${pct}%)</small></span></div>
@@ -1625,6 +1660,7 @@ function openMenu(tab){if(state!=='play'||pl.dead)return;const j=J(),[mn,mx]=dmg
   <h3 class="sec">装備中</h3><div class="slots">${SLOTS.map(([k,l])=>{const it=P.eq[k];return `<button class="slot${it?'':' emp'}" data-eq="${k}"${it?` style="--rc:${itRar(it)[2]}"`:''}>${it?`<img src="${itIcon(it)}" alt="">`:''}<span>${l}</span></button>`}).join('')}</div>
   <h3 class="sec">かばん（${P.bag.length}/${BAGMAX}）${P.bag.length>1?' <button class="btn sm sub" id="bsort">並べ替え</button>':''}</h3>${P.bag.length?`<div class="mats">${P.bag.map((it,i)=>`<button class="mat eqi${canEquip(it)?'':' ng'}" data-bag="${i}" style="--rc:${itRar(it)[2]}"><img src="${itIcon(it)}" alt=""><i>${it.up?'+'+it.up:''}</i></button>`).join('')}</div>`:'<p class="note">かばんは空です。モンスターがときどき装備を落とします。鍛冶屋でも買えます。</p>'}
   <div class="matd" id="eqd">装備中の枠や、かばんのアイテムをタップすると詳しく見られます。</div>`}
+ else if(tab==='keys')body=keysBody();
  else body=`<h3 class="sec">自動回復</h3><div class="row"><b>HP</b><span class="note">この割合を下回ったら薬を使う</span>${[0,30,50,70].map(v=>`<button class="btn sm ${(P.opt.ahp||0)===v?'':'sub'}" data-ahp="${v}">${v?v+'%':'切'}</button>`).join('')}</div><div class="row"><b>MP</b><span class="note">この割合を下回ったら薬を使う</span>${[0,20,40,60].map(v=>`<button class="btn sm ${(P.opt.amp||0)===v?'':'sub'}" data-amp="${v}">${v?v+'%':'切'}</button>`).join('')}</div>
  <div class="row"><b>ガイド</b><span class="note">画面上部の手順ガイド</span><button class="btn sm ${P.tut<90?'':'sub'}" id="tutb">${P.tut<90?'表示中':'非表示'}</button></div>
  <h3 class="sec">キー設定</h3>${keyWait?'<p class="note"><b>割り当てるキーを押してください（Escでキャンセル）</b></p>':''}${KACT.map(([a,l])=>`<div class="row"><b>${l}</b><span class="v">${keysOf(a).map(kName).join(' / ')||'なし'}</span><button class="btn sm sub" data-kb="${a}">${keyWait===a?'入力待ち…':'変更'}</button></div>`).join('')}<div class="acts"><button class="btn sub" id="krs">キーを初期設定に戻す</button></div>
@@ -1644,6 +1680,11 @@ function openMenu(tab){if(state!=='play'||pl.dead)return;const j=J(),[mn,mx]=dmg
  if($('logout'))$('logout').onclick=logout;
  ov.querySelectorAll('[data-ahp]').forEach(b=>b.onclick=()=>{P.opt.ahp=+b.dataset.ahp;save();openMenu('sys')});ov.querySelectorAll('[data-amp]').forEach(b=>b.onclick=()=>{P.opt.amp=+b.dataset.amp;save();openMenu('sys')});
  if($('tutb'))$('tutb').onclick=()=>{P.tut=P.tut<90?99:0;save();openMenu('sys')};
+ if(tab==='keys'){const w=ov.querySelector('.win');w.classList.add('wkb');w.style.animation='none';
+  ov.querySelectorAll('[data-kc]').forEach(b=>{b.onclick=()=>{kSel=kSel===b.dataset.kc?null:b.dataset.kc;openMenu('keys')};b.ondragover=e=>{e.preventDefault();b.classList.add('dg')};b.ondragleave=()=>b.classList.remove('dg');b.ondrop=e=>{e.preventDefault();const a=e.dataTransfer.getData('text/plain');kSel=b.dataset.kc;if(a)kAssign(b.dataset.kc,a)}});
+  ov.querySelectorAll('[data-kp]').forEach(b=>b.onclick=()=>{kPal=b.dataset.kp;openMenu('keys')});
+  ov.querySelectorAll('[data-ka]').forEach(b=>{b.ondragstart=e=>e.dataTransfer.setData('text/plain',b.dataset.ka);b.onclick=()=>{if(!kSel){msg('先にキーを選んでください','#ffe27a');const i=ov.querySelector('.kinfo');if(i)i.classList.add('blink');return}kAssign(kSel,b.dataset.ka)}});
+  if($('kclr'))$('kclr').onclick=()=>kAssign(kSel,null);$('krs2').onclick=()=>{KEYMAP={...DEFKEYS};saveKeys();refreshPad();openMenu('keys')}}
  ov.querySelectorAll('[data-kb]').forEach(b=>b.onclick=()=>{keyWait=b.dataset.kb;openMenu('sys')});if($('krs'))$('krs').onclick=()=>{KEYMAP={...DEFKEYS};saveKeys();openMenu('sys')};
  ov.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{closeOv();loadMap(+b.dataset.go,null);save()});if($('wmb'))$('wmb').onclick=openWorld;
  if($('del'))$('del').onclick=e=>{if(e.target.dataset.sure){wipe();location.reload()}else{e.target.dataset.sure=1;e.target.textContent='本当に消す';$('dn').textContent='もう一度押すとデータを消去してタイトルに戻ります。'}}}
