@@ -1111,8 +1111,8 @@ function eqDetail(it,bi,slot){const r=itRar(it),w=it.t==='w'?WEAP[it.b]:null,sl=
  if($('doEq'))$('doEq').onclick=()=>{const prev=P.eq[sl];P.eq[sl]=it;P.bag.splice(bi,1);if(prev)P.bag.push(prev);if(P.eq.shield&&!shieldOk()){P.bag.push(P.eq.shield);P.eq.shield=null;msg('この武器では盾を持てないため、盾を外しました','#ffd0a0')}P.hp=Math.min(P.hp,mhp());P.mp=Math.min(P.mp,mmp());SFX.pot();save();openMenu('eq')};
  if($('doOff'))$('doOff').onclick=()=>{if(P.bag.length>=BAGMAX){msg('かばんがいっぱいです','#ffb0b0');return}P.bag.push(it);P.eq[slot]=null;P.hp=Math.min(P.hp,mhp());P.mp=Math.min(P.mp,mmp());save();openMenu('eq')};
  if($('doDrop'))$('doDrop').onclick=e=>{if(!e.target.dataset.sure){e.target.dataset.sure=1;e.target.textContent='本当に捨てる';return}P.bag.splice(bi,1);save();openMenu('eq')}}
-function drawDoll(c){if(!c)return;const pk=plKey(),d=Math.min(2,devicePixelRatio||1);c.width=130*d;c.height=150*d;const g=c.getContext('2d'),sv=ctx;ctx=g;g.setTransform(1.55*d,0,0,1.55*d,0,0);g.translate(42,90);
- if(ok(pk))drawLook(pk,0);else IMG[pk].addEventListener('load',()=>drawDoll(c),{once:true});ctx=sv}
+function drawDoll(c,f=0){if(!c)return;const pk=plKey(),d=Math.min(2,devicePixelRatio||1);c.width=130*d;c.height=150*d;const g=c.getContext('2d'),sv=ctx;ctx=g;g.setTransform(1.55*d,0,0,1.55*d,0,0);g.translate(42,90);
+ if(ok(pk))drawLook(pk,f);else IMG[pk].addEventListener('load',()=>drawDoll(c,f),{once:true});ctx=sv}
 function refreshPad(){if(!P)return;for(let i=1;i<=4;i++){const e=$('ps'+i);if(e){const x=SKB[P.sk&&P.sk[i-1]];e.textContent=x?x.n.slice(0,5):'—'}}}
 function mapLv(m){if(m.safe)return '町';const l=m.sp.filter(([t])=>!MOBS[t].boss).map(([t])=>MOBS[t].lv);return `Lv${Math.min(...l)}〜${Math.max(...l)}`}
 const WMP=[[110,300],[178,238],[150,160],[232,104],[332,80],[446,86],[534,136],[566,228],[512,306],[420,352],[330,386],[226,372],[150,358]];
@@ -1195,7 +1195,7 @@ $('sndBtn').onclick=()=>{snd=!snd;$('sndBtn').textContent=snd?'音 ON':'音 OFF'
 
 /* ---------- タイトル ---------- */
 const JFLAG={beginner:['#8a6a3a','冒'],warrior:['#c0392b','剣'],thief:['#5b3d82','忍'],mage:['#2f6db5','杖'],archer:['#3d8a2e','弓'],pirate:['#1f7a8a','銃']};
-let selI=0,selPg=0;
+let selI=0,selPg=0,selAnim=null;
 function show(id){['scT','scS','scC'].forEach(k=>$(k).hidden=k!==id);if(id==='scT')renderTop();if(id==='scS')renderSel();if(id==='scC')renderMk()}
 function withP(o,f){const sv=P;P=o;try{return f()}finally{P=sv}}
 function dollOf(o,c,again){withP(o,()=>{const pk=plKey();if(ok(pk))drawDoll(c);else if(again)IMG[pk].addEventListener('load',()=>dollOf(o,c,false),{once:true})})}
@@ -1205,7 +1205,8 @@ function renderSel(){const pgN=Math.max(1,Math.ceil(Math.min(MAXS,slots.length+1
  let h='';for(let k=0;k<8;k++){const n=selPg*8+k,o=slots[n];if(o){const f=JFLAG[o.job]||JFLAG.beginner;h+=`<button class="cs${n===selI?' on':''}" data-i="${n}"><span class="flag" style="background:${f[0]}">${f[1]}</span><canvas></canvas><span class="np">${esc(o.name)}</span></button>`}else h+=`<div class="cs empty"><span class="ghost">空き</span></div>`}
  $('slots').innerHTML=h;$('slots').querySelectorAll('.cs[data-i]').forEach(b=>{const n=+b.dataset.i;dollOf(slots[n],b.querySelector('canvas'),true);b.onclick=()=>{if(selI===n){startGame(n);return}selI=n;beep(880,.05,'triangle',.04);renderSel()}});
  const o=slots[selI];$('selInfo').innerHTML=o?withP(o,()=>`<div class="lv">Lv. ${o.lv}</div><div class="nm">${esc(o.name)}</div><div class="jb"><span>職業</span><span>${jobName()}</span></div><div class="sts">${['str','dex','int','luk'].map(k=>`<div>${k.toUpperCase()}<b>${o[k]}</b></div>`).join('')}</div><div class="loc">現在地：${MAPS[o.map||0]?MAPS[o.map||0].n:'—'}</div><button class="wbtn go" id="gs">ゲームスタート</button>`):`<div class="none">キャラクターがいません。<br>「キャラクター作成」で<br>冒険者をつくろう！</div>`;
- if($('gs'))$('gs').onclick=()=>startGame(selI)}
+ if($('gs'))$('gs').onclick=()=>startGame(selI);
+ clearInterval(selAnim);const sb=$('slots').querySelector('.cs.on canvas');if(sb&&o){let k=0;selAnim=setInterval(()=>{if($('scS').hidden||!sb.isConnected){clearInterval(selAnim);return}withP(o,()=>{if(ok(plKey()))drawDoll(sb,1+(k++%6))})},110)}}
 function renderMk(){$('dice').innerHTML=['str','dex','int','luk'].map(k=>`<div>${k.toUpperCase()}<b>${roll[k]}</b></div>`).join('');dollOf({job:'beginner',jt:0,eq:{}},$('mkDoll'),true)}
 function nameErr(){const v=($('nm').value||'').trim();if(!v)return '名前を入力してください';if([...v].length>8)return '8文字までです';if(slots.some(o=>o.name===v))return 'その名前はすでに使われています';return ''}
 $('tStart').onclick=()=>{beep(660,.08,'triangle',.05);selI=Math.min(selI,Math.max(0,slots.length-1));show(slots.length?'scS':'scC')};
