@@ -916,9 +916,9 @@ function drawKQ(){if(!KQC||state!=='play')return;const age=time-KQC.t;if(age>420
 /* ---------- クエストのアクティベート（ナビ） ---------- */
 function mapPath(a,b){if(a===b)return [a];const prev={[a]:-1},Q=[a];while(Q.length){const c=Q.shift();for(const p of MAPS[c].por){if(p.inner||p.to===c||p.to in prev)continue;prev[p.to]=c;if(p.to===b){const r=[b];let k=b;while(prev[k]!==-1){k=prev[k];r.unshift(k)}return r}Q.push(p.to)}}return null}
 const mapDist=(a,b)=>{const r=mapPath(a,b);return r?r.length-1:99};
-function mobMap(mob){const c=[];MAPS.forEach((mp,i)=>{if((mp.sp||[]).some(([t])=>t===mob)||mp.el===mob)c.push(i)});return c.sort((x,y)=>mapDist(mapI,x)-mapDist(mapI,y))[0]}
+function mobMap(mob){const c=[];MAPS.forEach((mp,i)=>{if((mp.sp||[]).some(([t])=>t===mob)||mp.el===mob)c.push(i)});const sc=i=>Math.abs(((MAPS[i].mlv||{})[mob]||P.lv)-P.lv)/6+mapDist(mapI,i);return c.sort((x,y)=>sc(x)-sc(y))[0]}
 const matMob=id=>Object.keys(DROP).find(k=>DROP[k]===id&&!MOBS[k].elite);
-function huntMap(){let b=1,bd=1e9;MAPS.forEach((mp,i)=>{if(mp.safe||!mp.sp)return;const ls=mp.sp.filter(([t])=>!MOBS[t].boss).map(([t])=>MOBS[t].lv);if(!ls.length)return;const d=Math.abs(Math.max(...ls)-P.lv-2)+mapDist(mapI,i)*.5;if(d<bd){bd=d;b=i}});return b}
+function huntMap(){let b=1,bd=1e9;MAPS.forEach((mp,i)=>{if(mp.safe||!mp.lv)return;const d=Math.abs(mp.lv[1]-P.lv-2)+mapDist(mapI,i)*.5;if(d<bd){bd=d;b=i}});return b}
 const T_mob=mob=>mob?{map:mobMap(mob),mob,label:MOBS[mob].n}:null,T_npc=(m,id)=>{const n=MAPS[m].npc.find(x=>x.id===id);return {map:m,npc:id,label:n?n.n:''}};
 function navTarget(){const a=P&&P.act;if(!a)return null;
  if(a==='mq'){if(mqDone())return null;const q=mqStep(),pr=mqProg(q);for(let i=0;i<q.goal.length;i++){if(pr[i][1]>=pr[i][2])continue;const [k,x,y]=q.goal[i];
@@ -947,7 +947,7 @@ function navMini(){if(state!=='play')return;const N=NAVC||navInfo();if(!N||N.non
  ctx.save();ctx.strokeStyle=col;ctx.lineWidth=1.5;ctx.globalAlpha=.6+.4*Math.sin(time*.15);ctx.beginPath();ctx.arc(px,py,5.5,0,7);ctx.stroke();ctx.globalAlpha=1;const ay=Math.max(oy+2,py-9-b);ctx.fillStyle=col;ctx.strokeStyle='#4a2000';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(px,ay+7);ctx.lineTo(px-6,ay-2);ctx.lineTo(px-2.2,ay-2);ctx.lineTo(px-2.2,ay-9);ctx.lineTo(px+2.2,ay-9);ctx.lineTo(px+2.2,ay-2);ctx.lineTo(px+6,ay-2);ctx.closePath();ctx.stroke();ctx.fill();ctx.restore()}
 function setAct(v){P.act=P.act===v?null:v;if(P.act)msg(`ナビ開始：${navLabel()}`,'#bfe6ff');save()}
 const TOWNI=[0,3,5,8,11];
-const taxiFare=(a,b)=>{const N=MAPS.length,d=Math.abs(a-b);return Math.min(d,N-d)*80};
+const taxiFare=(a,b)=>{const N=13,d=Math.abs(a-b);return Math.min(d,N-d)*80};
 function levelTo(t){t=Math.max(1,Math.min(200,Math.floor(t)||P.lv));if(t===P.lv)return;const n0=msgs.length;
  if(t>P.lv){while(P.lv<t){P.exp=need(P.lv);gainExp(0)}msgs=msgs.slice(0,n0);fx=fx.filter(f=>f.k!=='lv');fx.push({k:'lv',x:pl.x,y:pl.y,t:0,max:110})}
  else{const d=P.lv-t,j=J();let ap=d*5;const take=Math.min(P.ap,ap);P.ap-=take;ap-=take;for(const k of [j.prim,j.sec,'str','dex','int','luk']){const c=Math.min(ap,Math.max(0,P[k]-4));P[k]-=c;ap-=c}
@@ -1064,6 +1064,43 @@ Object.keys(MOBS).forEach(k=>ld('m_'+k,`a/m_${k}.webp`));
 const ELITE={e_blob:['blob','キングぷるりん',12,1],e_boar:['boar','ヌシいのしっし',24,2],e_golem:['golem','こけむしゴロン',38,4],e_worm:['sandworm','すなの大ミミズ',58,6],e_fire:['fire','ほのおの大精',84,7],e_wyv:['wyvern','嵐のワイバーン',122,9],e_star:['dark2','星喰いの闇',175,12]};
 for(const [k,[b,n,L,mi]] of Object.entries(ELITE)){const B=MOBS[b];MOBS[k]={...B,n,lv:L,elite:1,spr:b,hp:mobHp(L)*10,exp:Math.round(4*L**1.25+2)*12,atk:Math.round(mobAtk(L)*1.3),gold:[L*20,L*40],w:Math.round(B.w*1.6),h:Math.round(B.h*1.6),spd:B.spd*.8,dr:[['hp',1],['mp',1]]};
  const q=MS[b];MS[k]={...q,sc:(q.sc||.5)*1.6,f:(q.f||1)*1.6};if(MD[b])MD[k]=MD[b];DROP[k]=DROP[b];ld('m_'+k,`a/m_${b}.webp`);ld('d_'+k,`a/d_${b}.webp`);MAPS[mi].el=k}['slash','slash2'].forEach(k=>ld('fx_'+k,`a/fx_${k}.webp`));
+/* ---------- 山側のエリア（環状路から内陸の山へ。奥ほど強い） ---------- */
+const RING=13;
+MAPS[12].sp=[['rabbit',3],['flower',4],['kabu',3],['bee',3]];
+MAPS[10].sp=[['wolf',4],['ogre',3],['mino',3],['dark',3]];
+const MTN=[ // [名前, テーマ, 型にする地図, 親, 種類, 敵]
+ [13,'山麓の小道','forest',2,2,'main',[['flower',3],['mandra',4],['bee',3],['boar',3]]],
+ [14,'岩肌の峠','cave',4,13,'main',[['bat',3],['golem',4],['skel',3]]],
+ [15,'霧の谷','cave',6,14,'side',[['ghost',4],['wisp',3],['zombie',4]]],
+ [16,'風鳴りの尾根','sky',9,6,'main',[['bee',3],['cockatrice',4],['wind',4]]],
+ [17,'雪の高原','sky',12,16,'main',[['wolf',4],['iceg',3],['wind',3]]],
+ [18,'氷の洞穴','cave',4,17,'side',[['bat',3],['iceg',4],['ghost',3]]],
+ [19,'黒曜の参道','lava',7,10,'main',[['imp',4],['fire',3],['ogre',3],['dark',3]]],
+ [20,'雲上の峰','sky',9,19,'main',[['wind',3],['wyvern',4],['wyv2',3]]],
+ [21,'天頂の祭壇','castle',10,20,'main',[['mino',3],['ogre2',3],['dark2',3],['boss',1]]],
+ [22,'星の泉','flower',12,20,'side',[['wolf2',4],['wyv2',3],['dark2',3]]]];
+const MLVR={1:[1,7],2:[9,18],4:[20,34],6:[36,52],7:[55,72],9:[75,95],10:[96,115],12:[8,16],13:[19,27],14:[28,38],15:[38,50],16:[52,66],17:[66,82],18:[84,100],19:[112,126],20:[126,146],21:[150,170],22:[146,162]};
+for(const [i,n,th,tpl,par,kind,sp] of MTN){const t=MAPS[tpl],m=JSON.parse(JSON.stringify({...t,por:[],npc:[],el:null}));Object.assign(m,{n,th,sp,npc:[],props:[],par,kind,el:null,safe:0});MAPS[i]=m}
+// ポータル：各地図の「戻り」は por[0]。分岐は親の地図に入口を追加する
+for(const [i,,,,par] of MTN){const m=MAPS[i],P0=m.pp||[[60,m.g],[m.W-60,m.g]],pm=MAPS[par],pp=pm.pp||[[60,pm.g],[pm.W-60,pm.g]];
+ const sib=pm.por.filter(o=>o.mtn).length,ex=pp[0][0]+170+sib*150,ey=pp[0][1];
+ pm.por.push({x:ex,y:ey,to:i,tp:0,c:i>=19?'portal_red':'portal_violet',mtn:1});const back=pm.por.length-1;
+ const xp=(m.xp||[]);m.por=[{x:P0[0][0],y:P0[0][1],to:par,tp:back,c:'portal_teal'}];m._P1=P0[1];m._xp=xp}
+for(const [i] of MTN){const m=MAPS[i],base=m.por.length;// 子への入口は por に足されている。内部ポータルを後ろに付け直す
+ const kids=m.por.slice(1);m.por=[m.por[0],...kids];const st=m.por.length;(m._xp||[]).forEach(([x,y,t])=>m.por.push({x,y,to:i,tp:st+(t-2),c:'portal_violet',inner:1}))}
+// 子の入口の位置：本線は地図の反対側、寄り道は手前寄り
+for(const [i,,,,par,kind] of MTN){const pm=MAPS[par];if(par<RING)continue;const o=pm.por.find(q=>q.mtn&&q.to===i);if(kind==='main'&&pm._P1){o.x=pm._P1[0];o.y=pm._P1[1]}}
+// 内部ポータルの参照先を、子の入口を足した後の位置に合わせ直す
+for(let i=0;i<MAPS.length;i++){const m=MAPS[i],inn=m.por.map((o,k)=>o.inner?k:-1).filter(k=>k>=0);if(inn.length===2){m.por[inn[0]].tp=inn[1];m.por[inn[1]].tp=inn[0]}}
+// 地図ごとの敵レベル（並び順に lo→hi）
+MAPS.forEach((m,i)=>{const r=MLVR[i];m.mlv={};if(!r)return;m.lv=r;const ns=m.sp.filter(([t])=>!MOBS[t].boss);ns.forEach(([t],k)=>{m.mlv[t]=Math.round(r[0]+(r[1]-r[0])*(ns.length>1?k/(ns.length-1):1))});m.sp.forEach(([t])=>{if(MOBS[t].boss)m.mlv[t]=r[1]})});
+// 中ボスのレベルを地図に合わせる（星喰いの闇は星の泉へ）
+ELITE.e_star[3]=22;MAPS[12].el=null;MAPS[22].el='e_star';
+for(const [k,[b,n,,mi]] of Object.entries(ELITE)){const L=MAPS[mi].lv[1]+5,E=MOBS[k];Object.assign(E,{lv:L,hp:mobHp(L)*10,exp:Math.round(4*L**1.25+2)*12,atk:Math.round(mobAtk(L)*1.3),gold:[L*20,L*40]});ELITE[k][2]=L}
+const mobStat=(t,L)=>{const d=MOBS[t];if(d.elite)return {L:d.lv,hp:d.hp,atk:d.atk,exp:d.exp,gold:d.gold};const b=d.boss?10:1;return {L,hp:mobHp(L)*b,atk:Math.round(mobAtk(L)*(d.boss?1.5:1)),exp:Math.round(4*L**1.25+2)*(d.boss?20:1),gold:d.boss?[L*40,L*70]:[L*2,L*4+5]}};
+// 依頼の目安レベルを、対象がいる一番近い地図のレベルに合わせる
+for(const t in QCH)for(const q of QCH[t]){const mob=q.k==='mat'?Object.keys(DROP).find(k=>DROP[k]===q.id&&!MOBS[k].elite):q.mob;const L=MAPS.map(m=>m.mlv&&m.mlv[mob]).filter(Boolean).sort((a,b)=>Math.abs(a-q.lv)-Math.abs(b-q.lv))[0]||(MOBS[mob]&&MOBS[mob].lv);if(L)q.lv=L}
+
 ['town','field','forest','cave','harbor','ruins','lava','sky','castle','tree','skycity','astral','flower'].forEach(k=>ld('bg_'+k,`b/bg_${k}.jpg`));
 const SK={"earth_pebble":{"w":89,"h":70,"ax":44,"ay":35,"n":7,"ph":{"active":[0,3],"dissipate":[4,6]}},"fire_fireball":{"w":91,"h":59,"ax":46,"ay":29,"n":7,"ph":{"active":[0,3],"dissipate":[4,6]}},"wood_leaf":{"w":94,"h":59,"ax":47,"ay":29,"n":7,"ph":{"active":[0,3],"dissipate":[4,6]}},"metal_crescent":{"w":82,"h":63,"ax":41,"ay":31,"n":7,"ph":{"active":[0,3],"dissipate":[4,6]}},"metal_blades":{"w":86,"h":85,"ax":43,"ay":42,"n":7,"ph":{"active":[0,3],"dissipate":[4,6]}},"water_water_ball":{"w":83,"h":64,"ax":41,"ay":32,"n":7,"ph":{"active":[0,3],"dissipate":[4,6]}}};Object.keys(SK).forEach(k=>ld('s_'+k,`b/s_${k}.webp`));
 ['brick_sand','lava_rock','ice_blue','grass_rock','portal_gold','portal_violet','grass_soil','stone_gray','ladder_wood','ladder_rope','portal_blue','portal_red','portal_teal','village_signboard','village_well','village_lamp','tree_green','crate_wood','potion_health','potion_mana','gol_coin','gold_pouch'].forEach(k=>ld(k,`b/${k}.png`));
@@ -1226,7 +1263,7 @@ function loadMap(i,tp){mapI=i;waves=[];map=MAPS[i];mobs=[];projs=[];drops=[];fx=
  pl.vx=pl.vy=0;pl.onG=null;pl.climb=null;pl.inv=60;
  map.sp.forEach(([t,c])=>{if(MOBS[t].boss&&bossCd>0)return;for(let k=0;k<Math.round(c*(map.spx||1));k++)spawn(t)});if(map.el&&!(eCd[i]>time))spawn(map.el);banner={t:map.n,life:150};playBgm(BGMK[map.th]);if(P){P.vis=P.vis||{};P.vis[i]=1;if(map.safe)P.town=i}
  cam.x=clamp(pl.x-VW/2,0,Math.max(0,map.W-VW));cam.y=clamp(pl.y-(VH-HUD)*.62,Math.min(0,map.H-(VH-HUD)),map.H-(VH-HUD));}
-function spawn(t){const d=MOBS[t];let m={id:mid++,type:t,hp:d.hp,maxHp:d.hp,dir:Math.random()<.5?-1:1,timer:rnd(30,120),state:'walk',walk:rnd(0,100),hitT:0,aggro:0,dead:false,deadT:0,phase:rnd(0,6),w:d.w,h:d.h};
+function spawn(t){const d=MOBS[t],S=mobStat(t,(map.mlv&&map.mlv[t])||d.lv);let m={id:mid++,type:t,L:S.L,atk:S.atk,exp:S.exp,gold:S.gold,hp:S.hp,maxHp:S.hp,dir:Math.random()<.5?-1:1,timer:rnd(30,120),state:'walk',walk:rnd(0,100),hitT:0,aggro:0,dead:false,deadT:0,phase:rnd(0,6),w:d.w,h:d.h};
  for(let a=0;a<6;a++){if(d.zone){m.plat=map.plat[0];m.x=rnd(d.zone[0],d.zone[1]);m.y=map.plat[0].y;break}if(d.fly){m.x=rnd(150,map.W-150);m.baseY=m.y=map.kit?rnd(140,map.g-90):rnd(230,470);m.homeX=m.x}else{const ps=map.plat.filter(p=>p.w>=200);const p=ps[ri(0,ps.length-1)];m.plat=p;m.x=rnd(p.x+30,p.x+p.w-30);m.y=p.y;if(inWall(m.x,m.y,m.w))continue}
   if(Math.abs(m.x-pl.x)>160||state!=='play')break}
  mobs.push(m)}
@@ -1274,16 +1311,16 @@ function castSkill(x){if(x.k==='pass')return;const why=skWhy(x);if(why){msg(`${x
  else if(x.k==='big'){projs.push({x:pl.x+pl.dir*30,y:pl.y-30,vx:pl.dir*6.5,k:x.fx,big:1,mul:x.mul*SM,hits:x.hits,pr:x.max,hit:new Set(),life:x.rng/6.5,rot:0,sc:(x.sc||1.4)*grow});SFX.swing();beep(200,.4,'sawtooth',.05,80);return}
  ts.forEach(m=>{for(let h=0;h<(x.hits||1);h++)hq.push({m,mul:x.mul*SM,t:4+h*7,ls:x.ls||0})});if(x.dot||x.frz){const [mn,mx]=dmgRange(),dv=Math.max(1,Math.round((mn+mx)/2*x.mul*SM*(x.dot||0)*(1+PSV('dot'))));ts.forEach(m=>{if(x.dot)m.dot={v:dv,n:5,t:60};if(x.frz&&!MOBS[m.type].boss)m.frz=x.frz*(1+PSV('frz'))})}SFX.swing();if(T>=3)beep(160,.3,'sawtooth',.05,60)}
 function hitMob(m,mul,stack=0){const d=MOBS[m.type],[mn,mx]=dmgRange();
- const missP=clamp((d.lv-P.lv)*.02,0,.4);m.aggro=400;m.hitT=24;
+ const missP=clamp(((m.L||d.lv)-P.lv)*.02,0,.4);m.aggro=400;m.hitT=24;
  if(Math.random()<missP){addNum(m.x,m.y-m.h-6,'MISS',0,m.id);return}
  const crit=Math.random()<(J().crit||.05)+(buffs.crit?buffs.crit.v:0)+PSV('crit');let v=Math.round(rnd(mn,mx)*mul*(crit?1.6:1)*(buffs.atk?buffs.atk.v:1)*(1+PSV('atk')));v=Math.max(1,v);{const gt=GTYPE();if(gt)GA.v=Math.min(gt[1],GA.v+(gt[1]===10?.34:3)*(1+PSV('gauge')))}
  m.hp-=v;addNum(m.x,m.y-m.h-6,v,crit?2:0,m.id);{const dr=(buffs.drain?buffs.drain.v:0)+PSV('drain');if(dr&&P.hp<mhp())P.hp=Math.min(mhp(),P.hp+Math.ceil(v*dr))}fx.push({k:'spark',x:m.x,y:m.y-m.h/2,t:0,max:10});SFX.hit();
  if(!d.fly&&!d.boss&&m.plat)m.x=clamp(m.x+Math.sign(m.x-pl.x||1)*8,m.plat.x+m.w/2,m.plat.x+m.plat.w-m.w/2);
  if(m.hp<=0)kill(m);return v}
 function addNum(x,y,v,type,id){const st=nums.filter(n=>n.id===id&&n.t<14).length;nums.push({x,y:y-st*26,v,type,id,t:0})}
-function kill(m){const d=MOBS[m.type];m.dead=true;m.deadT=d.boss?60:30;gainExp(Math.round(d.exp*(buffs.exp?buffs.exp.v:1)));if(d.boss){bossCd=3600;for(let i=0;i<6;i++)drops.push(mkDrop(m.x+rnd(-40,40),m.y-60,'gold',ri(400,900)));for(let i=0;i<4;i++)drops.push(mkDrop(m.x,m.y-60,i%2?'hp':'mp',1));msg('黒角のミノタウロスを倒した！','#ffd84a');banner={t:'BOSS 撃破！',life:180};SFX.lv()}
- drops.push(mkDrop(m.x,m.y-m.h/2,'gold',Math.round(ri(d.gold[0],d.gold[1])*(1+PSV('gold')))));if(Math.random()<(d.boss?1:.05)){for(let i=0;i<(d.boss?2:1);i++)drops.push(mkDrop(m.x,m.y-m.h/2,'eq',genEquip(d.lv)))}if(DROP[m.type]){const c=d.boss?3:Math.random()<.4?1:0;for(let i=0;i<c;i++)drops.push(mkDrop(m.x,m.y-m.h/2,'mat',DROP[m.type]))}d.dr.forEach(([k,p])=>{if(Math.random()<p)drops.push(mkDrop(m.x,m.y-m.h/2,k,1))});
- if(d.elite){P.ek=P.ek||{};P.ek[m.type]=1;eCd[mapI]=time+60*60*4;for(let i=0;i<2;i++)drops.push(mkDrop(m.x+rnd(-30,30),m.y-60,'eq',genEquip(d.lv+3)));for(let i=0;i<3;i++)drops.push(mkDrop(m.x,m.y-60,'mat',DROP[m.type]));msg(`${d.n}を倒した！`,'#ffd84a');banner={t:d.n+' 撃破！',life:150};SFX.lv()}
+function kill(m){const d=MOBS[m.type];m.dead=true;m.deadT=d.boss?60:30;gainExp(Math.round((m.exp||d.exp)*(buffs.exp?buffs.exp.v:1)));if(d.boss){bossCd=3600;for(let i=0;i<6;i++)drops.push(mkDrop(m.x+rnd(-40,40),m.y-60,'gold',ri(400,900)));for(let i=0;i<4;i++)drops.push(mkDrop(m.x,m.y-60,i%2?'hp':'mp',1));msg('黒角のミノタウロスを倒した！','#ffd84a');banner={t:'BOSS 撃破！',life:180};SFX.lv()}
+ {const g_=m.gold||d.gold;drops.push(mkDrop(m.x,m.y-m.h/2,'gold',Math.round(ri(g_[0],g_[1])*(1+PSV('gold')))))}if(Math.random()<(d.boss?1:.05)){for(let i=0;i<(d.boss?2:1);i++)drops.push(mkDrop(m.x,m.y-m.h/2,'eq',genEquip(d.lv)))}if(DROP[m.type]){const c=d.boss?3:Math.random()<.4?1:0;for(let i=0;i<c;i++)drops.push(mkDrop(m.x,m.y-m.h/2,'mat',DROP[m.type]))}d.dr.forEach(([k,p])=>{if(Math.random()<p)drops.push(mkDrop(m.x,m.y-m.h/2,k,1))});
+ if(d.elite){P.ek=P.ek||{};P.ek[m.type]=1;eCd[mapI]=time+60*60*4;for(let i=0;i<2;i++)drops.push(mkDrop(m.x+rnd(-30,30),m.y-60,'eq',genEquip((m.L||d.lv)+3)));for(let i=0;i<3;i++)drops.push(mkDrop(m.x,m.y-60,'mat',DROP[m.type]));msg(`${d.n}を倒した！`,'#ffd84a');banner={t:d.n+' 撃破！',life:150};SFX.lv()}
  P.tk=(P.tk||0)+1;qKill(m.type);sqKill(m.type);mqCount('k:'+m.type);mqCount('m:'+mapI)}
 const mkDrop=(x,y,k,a)=>({x,y,vx:rnd(-1.8,1.8),vy:-5,k,a,t:0,onG:null});
 function gainExp(v){P.exp+=v;msg(`経験値を獲得しました (+${v})`,'#ffe9a8');
@@ -1332,7 +1369,7 @@ function autoAI(d){if(!AU.on)return;for(const k of AU.held)down.delete(k);AU.hel
  // まず近くのドロップ
  let tg=null,best=1e9;for(const o of drops){if(o.got||o.t<25)continue;const dx=Math.abs(o.x-p.x),dy=Math.abs(o.y-p.y);if(dx<260&&dy<40&&dx<best){best=dx;tg={x:o.x,y:o.y,drop:1}}}
  const r0=(w.kind==='melee'?w.rng:Math.min(w.rng||300,340));
- const ok_=m=>{if(m.dead||AU.ban.has(m)||!mobs.includes(m))return false;const md=MOBS[m.type];return !((md.elite||md.boss)&&P.lv<md.lv+3)};
+ const ok_=m=>{if(m.dead||AU.ban.has(m)||!mobs.includes(m))return false;const md=MOBS[m.type];return !((md.elite||md.boss)&&P.lv<(m.L||md.lv)+3)};
  const cost=m=>{const dy=m.y-p.y,ady=Math.abs(dy);return Math.abs(m.x-p.x)+ady*1.4+(ady>40?140:0)};
  if(!tg){// 届く範囲の敵がいれば最優先
   let near=null,nb=1e9;for(const m of mobs){if(!ok_(m))continue;const adx=Math.abs(m.x-p.x);if(Math.abs(m.y-p.y)<=40&&adx<r0+(m.w||30)/2&&adx<nb){nb=adx;near=m}}
@@ -1402,9 +1439,9 @@ function updMobs(d){for(const m of mobs){const df=MOBS[m.type];m.walk+=d;
   if(m.aggro>0&&pl.onG===m.plat){m.state='walk';m.dir=pl.x>m.x?1:-1}
   if(m.state==='walk'&&m.hitT<=0&&m.atkA==null){m.x+=m.dir*df.spd*(m.aggro>0?1.6:1)*d;const a=m.plat.x+m.w/2,b=m.plat.x+m.plat.w-m.w/2;if(m.x<a){m.x=a;m.dir=1}if(m.x>b){m.x=b;m.dir=-1}const wq=inWall(m.x,m.plat.y,m.w);if(wq){m.x-=m.dir*df.spd*(m.aggro>0?1.6:1)*d*2;m.dir*=-1}}
   m.y=m.plat.y}
- if(!pl.dead&&Math.abs(m.x-pl.x)<m.w/2+8&&pl.y>m.y-m.h+2&&pl.y-50<m.y)hurt(df.atk,m.x)}
+ if(!pl.dead&&Math.abs(m.x-pl.x)<m.w/2+8&&pl.y>m.y-m.h+2&&pl.y-50<m.y)hurt(m.atk||df.atk,m.x)}
  mobs=mobs.filter(m=>!m.dead||m.deadT>0);
- for(const w of waves){w.t+=d;w.x+=w.dir*5*d;if(!w.hit&&!pl.dead&&Math.abs(w.x-pl.x)<46&&pl.y>w.y-70){w.hit=1;const b=mobs.find(m=>MOBS[m.type].boss);hurt(MOBS.boss.atk*1.3,w.x-w.dir*40)}}waves=waves.filter(w=>w.t<60&&w.x>0&&w.x<map.W)}
+ for(const w of waves){w.t+=d;w.x+=w.dir*5*d;if(!w.hit&&!pl.dead&&Math.abs(w.x-pl.x)<46&&pl.y>w.y-70){w.hit=1;const b=mobs.find(m=>MOBS[m.type].boss);hurt((b?b.atk:MOBS.boss.atk)*1.3,w.x-w.dir*40)}}waves=waves.filter(w=>w.t<60&&w.x>0&&w.x<map.W)}
 function updSums(d){for(const s of SUMS){s.t-=d;s.cd-=d;s.ph+=.06*d;const tx=pl.x-pl.dir*46,ty=pl.y-72;s.x+=(tx-s.x)*Math.min(1,.08*d);s.y+=(ty-s.y)*Math.min(1,.08*d);
   if(s.cd<=0&&!pl.dead){let t=null,bd=440;for(const m of mobs){if(m.dead)continue;const dd=Math.abs(m.x-s.x);if(dd<bd&&Math.abs(m.y-pl.y)<90){bd=dd;t=m}}
    if(t){s.cd=60;const dir=t.x>s.x?1:-1;projs.push({x:s.x,y:pl.y-30,vx:dir*7,k:s.pj,mul:s.mul,hits:1,pr:1,hit:new Set(),life:70,rot:0,sc:.9,frz:s.frz});if(s.heal)P.hp=Math.min(mhp(),P.hp+Math.ceil(mhp()*s.heal))}else s.cd=15}}
@@ -1740,8 +1777,8 @@ function eqDetail(it,bi,slot){const r=itRar(it),w=it.t==='w'?WEAP[it.b]:null,sl=
 function drawDoll(c,f=0){if(!c)return;const pk=plKey(),d=Math.min(2,devicePixelRatio||1);c.width=130*d;c.height=150*d;const g=c.getContext('2d'),sv=ctx;ctx=g;g.setTransform(1.55*d,0,0,1.55*d,0,0);g.translate(42,90);
  if(ok(pk))drawLook(pk,f);else IMG[pk].addEventListener('load',()=>drawDoll(c,f),{once:true});ctx=sv}
 function refreshPad(){if(!P)return;for(let i=1;i<=4;i++){const e=$('ps'+i);if(e){const x=SKB[P.sk&&P.sk[i-1]];e.textContent=x?x.n.slice(0,5):'—'}}}
-function mapLv(m){if(m.safe)return '町';const l=m.sp.filter(([t])=>!MOBS[t].boss).map(([t])=>MOBS[t].lv);return `Lv${Math.min(...l)}〜${Math.max(...l)}`}
-const WMP=[[110,300],[178,238],[150,160],[232,104],[332,80],[446,86],[534,136],[566,228],[512,306],[420,352],[330,386],[226,372],[150,358]];
+function mapLv(m){if(m.safe)return '町';return m.lv?`Lv${m.lv[0]}〜${m.lv[1]}`:''}
+const WMP=[[110,300],[178,238],[150,160],[232,104],[332,80],[446,86],[534,136],[566,228],[512,306],[420,352],[330,386],[226,372],[150,358],[212,190],[262,214],[262,262],[478,176],[412,170],[400,124],[340,338],[382,288],[343,218],[296,316]];
 const WTC={field:'#7cc443',forest:'#3f9a4a',cave:'#7a6aa8',ruins:'#d08a4a',lava:'#e0502a',sky:'#5ab0f0',castle:'#9a3a4a',flower:'#e07ab0',astral:'#6a5ad0',tree:'#3f9a4a'};
 let wmQ='';
 function wmPath(pts){const n=pts.length;let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=0;i<n;i++){const p0=pts[(i-1+n)%n],p1=pts[i],p2=pts[(i+1)%n],p3=pts[(i+2)%n];d+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0]} ${p2[1]}`}return d}
@@ -1754,7 +1791,7 @@ function wmTown(k,x,y,c){const g={0:`<path d="M-11 6V-3L0-12 11-3V6z" fill="#ffe
 function wmMatch(q){q=q.trim();if(!q)return [];const r=[];MAPS.forEach((m,k)=>{const v=P.vis&&P.vis[k]||k===mapI;if(!v)return;if(m.n.includes(q))r.push([k,m.n,m.safe?'町':'フィールド']);m.npc.forEach(n=>{if(n.n.includes(q))r.push([k,n.n,'NPC・'+m.n])});[...new Set(m.sp.map(([t])=>t))].forEach(t=>{if(MOBS[t].n.includes(q))r.push([k,MOBS[t].n,'モンスター・'+m.n])})});return r.slice(0,30)}
 function wmList(){const L=$('wmRes');if(!L)return;const r=wmMatch(wmQ);L.innerHTML=wmQ.trim()?(r.length?r.map(([k,n,t])=>`<button data-wr="${k}"><i></i><span>${esc(n)}<small>${esc(t)}</small></span></button>`).join(''):'<p class="note">見つかりませんでした（訪れた場所だけ検索できます）</p>'):'<p class="note">町・フィールド・NPC・モンスターの名前で探せます</p>';L.querySelectorAll('[data-wr]').forEach(b=>b.onclick=()=>openWorld(+b.dataset.wr))}
 function openWorld(sel){if(state!=='play'||pl.dead)return;sel=sel??mapI;const vis=k=>P.vis&&P.vis[k]||k===mapI;
- const road=wmPath(WMP);
+ const road=wmPath(WMP.slice(0,RING))+MAPS.map((m,i)=>m.par!=null&&WMP[i]?(()=>{const a=WMP[m.par],b=WMP[i],cx=(a[0]+b[0])/2+(b[1]-a[1])*.15,cy=(a[1]+b[1])/2-(b[0]-a[0])*.15;return ` M${a[0]} ${a[1]} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${b[0]} ${b[1]}`})():'').join('');
  const nodes=MAPS.map((m,k)=>{const [x,y]=WMP[k]||[300,220],v=vis(k),c=v?(m.safe?'#e8b54a':WTC[m.th]||'#999'):'#b9ad94';
   return `<g class="wn${k===sel?' sel':''}${v?'':' unv'}" data-wm="${k}" transform="translate(${x} ${y})" tabindex="0" role="button" aria-label="${v?esc(m.n):'未踏の地'}">${k===sel?`<circle class="ring" r="${m.safe?25:19}"/>`:''}${m.safe?wmTown(k,0,0,c):`<circle r="11" fill="${c}" stroke="#5a3418" stroke-width="3"/><circle r="4.5" fill="#fff8e6"/>`}${v?'':`<text y="4" class="q">?</text>`}
    <g transform="translate(0 ${m.safe?32:25})"><rect x="${-(v?m.n.length:3)*6.2-8}" y="-10" width="${(v?m.n.length:3)*12.4+16}" height="18" rx="6" class="plate${m.safe?' t':''}"/><text y="3.5" class="lb">${v?esc(m.n):'？？？'}</text></g>
