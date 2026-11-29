@@ -25,7 +25,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "M PLUS Round
 #stage{position:relative;width:100%;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#7ec8f4;touch-action:none}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 .tb{position:absolute;top:8px;font:900 13px "M PLUS Rounded 1c",sans-serif;color:#fff3d6;text-shadow:0 1px 0 #3b2210;background:linear-gradient(#b07440,#6b3f1c);border:2px solid #e8b54a;box-shadow:0 0 0 2px #3b2210,inset 0 1px 0 rgba(255,230,180,.5);border-radius:9px;padding:0 12px;height:34px;cursor:pointer}
-#menuBtn{right:10px}#sndBtn{right:98px}#mapBtn{right:178px}
+#menuBtn{right:10px}#sndBtn{right:98px}#mapBtn{right:178px}#autoBtn{right:246px}#autoBtn.on{background:linear-gradient(#ffe590,#f3a020);color:#3b1d05;text-shadow:none;animation:autop 1.2s ease-in-out infinite}@keyframes autop{50%{box-shadow:0 0 0 2px #3b2210,0 0 12px 3px rgba(255,210,80,.9)}}
 .tb:focus-visible,.btn:focus-visible,input:focus-visible,.tabs button:focus-visible{outline:3px solid #ffe08a;outline-offset:2px}
 #ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(rgba(40,20,5,.25),rgba(30,15,5,.55));padding:10px;z-index:5}
 #ov[hidden],#title[hidden]{display:none}
@@ -252,6 +252,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "M PLUS Round
   <div class="bar"><b>ひだまりアイランド</b><span>Client ver.0.92 — 2009 style</span></div>
   <div id="stage">
    <canvas id="cv"></canvas>
+   <button class="tb" id="autoBtn" aria-pressed="false">オート</button>
    <button class="tb" id="mapBtn">地図</button>
    <button class="tb" id="sndBtn" aria-label="サウンド切替">音 ON</button>
    <button class="tb" id="menuBtn">メニュー</button>
@@ -756,15 +757,15 @@ const SFX={jump:()=>beep(330,.12,'square',.03,620),hit:()=>playS('hit',.35)||bee
 /* ---------- 入力 ---------- */
 const down=new Set(),tap=new Set();
 const press=k=>{if(!down.has(k))tap.add(k);down.add(k)},release=k=>down.delete(k);
-const DEFKEYS={KeyM:'map',KeyD:'sk2',KeyF:'sk3',KeyG:'sk4',ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',Space:'jump',AltLeft:'jump',AltRight:'jump',KeyC:'jump',ControlLeft:'atk',ControlRight:'atk',KeyX:'atk',ShiftLeft:'sk1',ShiftRight:'sk1',KeyA:'sk1',Digit1:'hp',Digit2:'mp',KeyS:'menu',KeyE:'w_eq',KeyK:'w_skill',KeyI:'w_item',KeyQ:'w_quest',BracketLeft:'w_sys'};
+const DEFKEYS={KeyM:'map',KeyD:'sk2',KeyF:'sk3',KeyG:'sk4',ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',Space:'jump',AltLeft:'jump',AltRight:'jump',KeyC:'jump',ControlLeft:'atk',ControlRight:'atk',KeyX:'atk',ShiftLeft:'sk1',ShiftRight:'sk1',KeyA:'sk1',Digit1:'hp',Digit2:'mp',KeyS:'menu',KeyH:'auto',KeyE:'w_eq',KeyK:'w_skill',KeyI:'w_item',KeyQ:'w_quest',BracketLeft:'w_sys'};
 let KEYMAP={...DEFKEYS},keyWait=null;try{const c=JSON.parse(localStorage.getItem('hidamari_keys')||'null');if(c&&typeof c==='object'){KEYMAP=c;for(const [cd,a] of Object.entries(DEFKEYS))if(!Object.values(KEYMAP).includes(a)&&!KEYMAP[cd])KEYMAP[cd]=a}}catch(e){}
 const WK={menu:'stat',w_eq:'eq',w_skill:'skill',w_item:'item',w_quest:'quest',w_sys:'sys'},WINN={stat:['能力','menu'],eq:['装備','w_eq'],skill:['スキル','w_skill'],item:['持ち物','w_item'],quest:['依頼','w_quest'],sys:['設定','w_sys']};
 function openWin(w){if(!ov.hidden&&ov._win===w){closeOv();return}if(w==='skill')skT=null;openMenu(w)}
-const KACT=[['left','左へ移動'],['right','右へ移動'],['up','上・会話・ポータル'],['down','下・飛び降り'],['jump','ジャンプ'],['atk','攻撃'],['sk1','スキルA'],['sk2','スキルD'],['sk3','スキルF'],['sk4','スキルG'],['hp','HP薬'],['mp','MP薬'],['menu','能力'],['w_eq','装備'],['w_skill','スキル'],['w_item','持ち物'],['w_quest','依頼'],['w_sys','設定'],['map','全体マップ']];
+const KACT=[['left','左へ移動'],['right','右へ移動'],['up','上・会話・ポータル'],['down','下・飛び降り'],['jump','ジャンプ'],['atk','攻撃'],['sk1','スキルA'],['sk2','スキルD'],['sk3','スキルF'],['sk4','スキルG'],['hp','HP薬'],['mp','MP薬'],['auto','オート狩り'],['menu','能力'],['w_eq','装備'],['w_skill','スキル'],['w_item','持ち物'],['w_quest','依頼'],['w_sys','設定'],['map','全体マップ']];
 const kName=c=>({ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓',Space:'Space',ControlLeft:'Ctrl',ControlRight:'右Ctrl',AltLeft:'Alt',AltRight:'右Alt',ShiftLeft:'Shift',ShiftRight:'右Shift',Enter:'Enter',Tab:'Tab',BracketLeft:'@',BracketRight:'[',Semicolon:';',Quote:':',Comma:',',Period:'.',Slash:'/',Minus:'-',Equal:'^'}[c]||c.replace(/^Key|^Digit|^Numpad/,''));
 const keysOf=a=>Object.keys(KEYMAP).filter(c=>KEYMAP[c]===a);
 function saveKeys(){try{localStorage.setItem('hidamari_keys',JSON.stringify(KEYMAP))}catch(e){}}
-addEventListener('keydown',e=>{if(keyWait){e.preventDefault();if(e.code!=='Escape'){for(const c of keysOf(keyWait))delete KEYMAP[c];KEYMAP[e.code]=keyWait;saveKeys()}keyWait=null;openMenu('sys');return}if(e.target.tagName==='INPUT')return;if(e.code==='Escape'){closeOv();return}const k=e.key==='@'?'w_sys':KEYMAP[e.code];if(!k)return;if(!ov.hidden&&!WK[k]&&k!=='map')return;e.preventDefault();if(e.repeat&&k!=='atk')return;if(WK[k]){if(state==='play'&&!pl.dead)openWin(WK[k]);return}if(k==='map'){ov.hidden?openWorld():closeOv();return}press(k)});
+addEventListener('keydown',e=>{if(keyWait){e.preventDefault();if(e.code!=='Escape'){for(const c of keysOf(keyWait))delete KEYMAP[c];KEYMAP[e.code]=keyWait;saveKeys()}keyWait=null;openMenu('sys');return}if(e.target.tagName==='INPUT')return;if(e.code==='Escape'){closeOv();return}const k=e.key==='@'?'w_sys':KEYMAP[e.code];if(!k)return;if(!ov.hidden&&!WK[k]&&k!=='map')return;e.preventDefault();if(e.repeat&&k!=='atk')return;if(WK[k]){if(state==='play'&&!pl.dead)openWin(WK[k]);return}if(k==='auto'){toggleAuto();return}if(k==='map'){ov.hidden?openWorld():closeOv();return}press(k)});
 addEventListener('keyup',e=>{const k=KEYMAP[e.code];if(k)release(k)});
 addEventListener('blur',()=>down.clear());
 document.querySelectorAll('.btns button').forEach(b=>{const k=b.dataset.k;
@@ -787,7 +788,7 @@ function dmgRange(){const j=J(),b=es(j.prim)*1.4+es(j.sec)*.5,mx=Math.floor(b*(1
 function msg(t,c='#fff'){msgs.push({t,c,life:360});if(msgs.length>6)msgs.shift()}
 function newChar(){const nm=($('nm').value||'').trim().slice(0,8)||'ぼうけんしゃ';
  P={name:nm,hair:hairSel,lv:1,exp:0,job:'beginner',...roll,ap:0,hp:50,mp:10,maxHp:50,maxMp:10,wlv:0,gold:50,inv:{hp:5,mp:3},mat:{},jt:0,sk:['stone','haste',null,null],tut:0,opt:{ahp:30,amp:0},spt:0,slv:{},mv:2,town:0,map:0,q:0,qc:0,qa:false};}
-function logout(){if(!P)return;save();closeOv();for(const k in buffs)delete buffs[k];down.clear();tap.clear();pl.dead=false;pl.climb=null;state='title';selI=cur;selPg=Math.floor(cur/8);P=null;cur=-1;loadMap(0,null);playBgm(BGMK.town);$('title').hidden=false;show('scS')}
+function logout(){if(!P)return;if(AU.on)toggleAuto(false);save();closeOv();for(const k in buffs)delete buffs[k];down.clear();tap.clear();pl.dead=false;pl.climb=null;state='title';selI=cur;selPg=Math.floor(cur/8);P=null;cur=-1;loadMap(0,null);playBgm(BGMK.town);$('title').hidden=false;show('scS')}
 function startGame(idx){const s=idx!=null&&idx>=0&&slots[idx];if(s){P=s;cur=idx;if(!P.inv)P.inv={hp:0,mp:0};if(!P.mat)P.mat={}}else{newChar();slots.push(P);cur=slots.length-1}ensureEq();migrate();refreshPad();
  $('title').hidden=true;state='play';['attack','hit','item_pickup','level_up','job_change'].forEach(loadS);loadMap(P.map||0,null);if(!s){msg('ハーブ村へようこそ！ 長老ルーベに話しかけてみよう','#ffe27a');msg('NPCの前で ↑ を押す（またはタップ）と会話できます','#cfe8ff')}save()}
 function loadMap(i,tp){mapI=i;waves=[];map=MAPS[i];mobs=[];projs=[];drops=[];fx=[];nums=[];
@@ -860,7 +861,7 @@ function usePot(k){if(k==='hp'||k==='mp'){const c=k;if(c==='hp'&&P.hp>=mhp()||c=
  if(it.heal)P.hp=Math.min(mhp(),P.hp+it.heal);if(it.mana)P.mp=Math.min(mmp(),P.mp+it.mana);SFX.pot();fx.push({k:'heal',x:pl.x,y:pl.y,t:0,max:30,c:it.heal?'#ff6a6a':'#6ab4ff'})}
 
 /* ---------- 更新 ---------- */
-function update(d){time+=d;if(state==='play'&&P&&!pl.dead&&P.opt){P._apT=(P._apT||0)-d;if(P._apT<=0){P._apT=30;if(P.opt.ahp&&P.hp<mhp()*P.opt.ahp/100&&pickPot('hp'))usePot('hp');if(P.opt.amp&&P.mp<mmp()*P.opt.amp/100&&pickPot('mp'))usePot('mp')}}
+function update(d){time+=d;if(state==='play'&&P&&!pl.dead&&P.opt){P._apT=(P._apT||0)-d;if(P._apT<=0){P._apT=30;const _ah=P.opt.ahp||(AU.on?40:0),_am=P.opt.amp||(AU.on?20:0);if(_ah&&P.hp<mhp()*_ah/100&&pickPot('hp'))usePot('hp');if(_am&&P.mp<mmp()*_am/100&&pickPot('mp'))usePot('mp')}}
  msgs.forEach(m=>m.life-=d);msgs=msgs.filter(m=>m.life>0);if(banner&&(banner.life-=d)<=0)banner=null;
  fx.forEach(f=>f.t+=d);fx=fx.filter(f=>f.t<f.max);nums.forEach(n=>n.t+=d);nums=nums.filter(n=>n.t<70);
  if(state==='title'){cam.x=(Math.sin(time*.004)*.5+.5)*(map.W-VW);cam.y=map.H-(VH-HUD);return}
@@ -869,7 +870,7 @@ function update(d){time+=d;if(state==='play'&&P&&!pl.dead&&P.opt){P._apT=(P._apT
  for(const k in buffs)if(time>buffs[k].until){msg(`${buffs[k].n} の効果が切れました`,'#c8d0e0');delete buffs[k]}
  if(shake>0)shake=Math.max(0,shake-.6*d);if(flash>0)flash=Math.max(0,flash-.03*d);
  if(P.hp>mhp())P.hp=mhp();if(P.mp>mmp())P.mp=mmp();
- if(!pl.dead)updPlayer(d);
+ autoAI(d);if(!pl.dead)updPlayer(d);
  updMobs(d);updProjs(d);updDrops(d);
  if((spT+=d)>240){spT=0;if(map.el&&!(eCd[mapI]>time)&&!mobs.some(m=>m.type===map.el&&!m.dead)){spawn(map.el);msg(`${MOBS[map.el].n} が現れた！`,'#ffd76a')}map.sp.forEach(([t,c])=>{if(mobs.filter(m=>m.type===t&&!m.dead).length<Math.round(c*(map.spx||1))){if(MOBS[t].boss){if(bossCd>0)return;bossAnn()}spawn(t)}})}
  if(bossCd>0)bossCd-=d;
@@ -877,6 +878,43 @@ function update(d){time+=d;if(state==='play'&&P&&!pl.dead&&P.opt){P._apT=(P._apT
  if((saveT+=d)>1200){saveT=0;save()}
  const ph=VH-HUD,tx=map.W<VW?(map.W-VW)/2:clamp(pl.x-VW/2,0,map.W-VW),ty=clamp(pl.y-ph*.62,Math.min(0,map.H-ph),map.H-ph);
  cam.x+=(tx-cam.x)*Math.min(1,.15*d);cam.y+=(ty-cam.y)*Math.min(1,.12*d)}
+/* ---------- オート狩り ---------- */
+const AU={on:false,held:new Set(),tgt:null,lx:0,ly:0,st:0,ban:new Map(),lad:null,jt:0,sk:0};
+function toggleAuto(v){if(state!=='play'||!P)return;AU.on=v??!AU.on;AU.tgt=null;AU.lad=null;for(const k of AU.held)down.delete(k);AU.held.clear();const b=$('autoBtn');b.classList.toggle('on',AU.on);b.setAttribute('aria-pressed',AU.on);b.textContent=AU.on?'オート中':'オート';if(AU.on&&map.safe){msg('町ではオート狩りできません。フィールドで使ってください','#ffb0b0');toggleAuto(false);return}msg(AU.on?'オート狩りを開始しました（もう一度押すと止まります）':'オート狩りを止めました','#cfe8ff')}
+function autoAI(d){if(!AU.on)return;for(const k of AU.held)down.delete(k);AU.held.clear();
+ if(pl.dead||map.safe||state!=='play'){toggleAuto(false);return}if(!ov.hidden)return;
+ const p=pl,H=k=>{down.add(k);AU.held.add(k);if((k==='left'||k==='right')&&p.onG&&inWall(p.x+(k==='right'?14:-14),p.y)){tap.add('jump')}},T=k=>{tap.add(k);H(k)},w=curW();
+ for(const [m,t] of AU.ban)if(t<time)AU.ban.delete(m);
+ // まず近くのドロップ
+ let tg=null,best=1e9;for(const o of drops){if(o.got||o.t<25)continue;const dx=Math.abs(o.x-p.x),dy=Math.abs(o.y-p.y);if(dx<260&&dy<40&&dx<best){best=dx;tg={x:o.x,y:o.y,drop:1}}}
+ const keep=AU.tgt&&!AU.tgt.drop&&!AU.tgt.dead&&!AU.ban.has(AU.tgt)&&mobs.includes(AU.tgt);if(!tg&&keep)tg=AU.tgt;
+ if(!tg){for(const m of mobs){if(m.dead||AU.ban.has(m))continue;const md=MOBS[m.type];if((md.elite||md.boss)&&P.lv<md.lv+3)continue;const dy=m.y-p.y,c=Math.abs(m.x-p.x)+Math.abs(dy)*2.5+(Math.abs(dy)>40?250:0)+(m===AU.tgt?-120:0);if(c<best){best=c;tg=m}}}
+ if(!tg){if((AU.jt-=d)<=0){AU.jt=200;msg('近くにモンスターがいません','#cfe8ff')}return}
+ if(tg!==AU.tgt){AU.tgt=tg;AU.lad=null;AU.st=0}
+ const dx=tg.x-p.x,dy=tg.y-p.y,dir=dx>0?1:-1;
+ // 動けているか
+ if(Math.abs(p.x-AU.lx)<.6&&Math.abs(p.y-AU.ly)<.6&&!(p.anim>0)){AU.st+=d;if(AU.st>150){if(!tg.drop)AU.ban.set(tg,time+600);AU.st=0;T('jump')}}else AU.st=0;AU.lx=p.x;AU.ly=p.y;
+ if(p.climb){if(!AU.cdir)AU.cdir=dy<0?'up':'down';H(AU.cdir);return}AU.cdir=null;
+ if(Math.abs(dy)<=40){
+  if(tg.drop){H(dx>0?'right':'left');return}
+  const r=(w.kind==='melee'?w.rng:Math.min(w.rng||300,340))+(tg.w||30)/2-8;
+  if(Math.abs(dx)>r*.85){H(dx>0?'right':'left');return}
+  if(p.dir!==dir&&!(p.anim>0)){H(dir>0?'right':'left');return}
+  if(p.atkT>0)return;
+  for(let i=0;i<4;i++){const x=SKB[P.sk[i]];if(x&&x.k==='buff'&&Object.keys(x.b).some(k=>!buffs[k])&&P.mp>=skMp(x)&&!skWhy(x)){T('sk'+(i+1));return}}
+  const atkSk=[0,1,2,3].filter(i=>{const x=SKB[P.sk[i]];return x&&x.k!=='buff'&&!skWhy(x)&&P.mp>=skMp(x)+mmp()*.08});
+  if(atkSk.length){const i=atkSk[AU.sk++%atkSk.length];H('sk'+(i+1))}else H('atk');return}
+ if(dy<-40&&dy>-110&&Math.abs(dx)<200&&!p.climb){H(dx>0?'right':'left');if(p.onG&&Math.abs(dx)<170)T('jump');return}
+ if(dy<-40){// 上へ：はしごを探す
+  let l=AU.lad;if(!l||!(Math.abs(l.bottom-p.y)<6||p.y<l.bottom&&p.y>l.top)){l=null;let lb=1e9;for(const q of map.lad){if(!(Math.abs(q.bottom-p.y)<6||(p.y<q.bottom&&p.y>q.top+3)))continue;if(q.top>p.y-30||q.top<tg.y-45)continue;const c=Math.abs(q.x-p.x)+Math.abs(q.top-tg.y)*1.5;if(c<lb){lb=c;l=q}}AU.lad=l}
+  if(l){if(Math.abs(l.x-p.x)>6)H(l.x>p.x?'right':'left');else H('up');return}
+  if(dy>-110&&Math.abs(dx)<160){H(dx>0?'right':'left');if(p.onG)T('jump');return}
+  AU.ban.set(tg,time+400);return}
+ // 下へ
+ if(p.onG&&!p.onG.solid&&Math.abs(dx)<220){H('down');T('jump');return}
+ let l=null,lb=1e9;for(const q of map.lad){if(Math.abs(q.top-p.y)>6)continue;const c=Math.abs(q.x-p.x);if(c<lb){lb=c;l=q}}
+ if(l&&lb<400&&Math.abs(dx)>220){if(Math.abs(l.x-p.x)>6)H(l.x>p.x?'right':'left');else H('down');return}
+ H(dx>0?'right':'left')}
 function updPlayer(d){const p=pl,L=down.has('left'),R=down.has('right'),U=down.has('up'),D=down.has('down');
  if(p.inv>0)p.inv-=d;if(p.atkT>0)p.atkT-=d;if(p.anim>0)p.anim-=d;if(p.drop>0)p.drop-=d;if(p.kb>0)p.kb-=d;
  if(tap.has('hp'))usePot('hp');if(tap.has('mp'))usePot('mp');
@@ -1107,7 +1145,7 @@ function drawMsgs(){let y=VH-HUD-10;ctx.font=`800 12px ${FONT}`;ctx.textAlign='l
  if(P&&state==='play'){ctx.font=`800 12px ${FONT}`;ctx.textAlign='right';const t=`${P.gold.toLocaleString()} ゴル`,w=ctx.measureText(t).width+34;const gy=48/SC;ctx.fillStyle='rgba(40,22,8,.78)';rr(VW-10-w,gy,w,22,7);ctx.fill();ctx.strokeStyle='#e8b54a';ctx.lineWidth=1.2;ctx.stroke();if(ok('gol_coin'))ctx.drawImage(IMG.gol_coin,VW-6-w,gy+3,16,16);ctx.fillStyle='#ffd76a';ctx.fillText(t,VW-17,gy+16)}
  if(banner){ctx.globalAlpha=Math.min(1,banner.life/30);ctx.font=`900 26px ${FONT}`;ctx.textAlign='center';ctx.lineWidth=6;ctx.strokeStyle='#4a2608';ctx.lineJoin='round';ctx.strokeText(banner.t,VW/2,70);const bg2=ctx.createLinearGradient(0,48,0,72);bg2.addColorStop(0,'#fff8d0');bg2.addColorStop(1,'#ffc04a');ctx.fillStyle=bg2;ctx.fillText(banner.t,VW/2,70);ctx.globalAlpha=1}}
 function render(){ctx.clearRect(0,0,VW,VH);ctx.save();ctx.beginPath();ctx.rect(0,0,VW,VH-HUD);ctx.clip();if(shake>0)ctx.translate(rnd(-shake,shake)*.5,rnd(-shake,shake)*.5);drawBG();drawTerrain();drawNPCs();drawDrops();mobs.forEach(drawMob);drawWaves();drawPlayer();drawProjs();drawFx();drawNums();ctx.restore();
- if(flash>0){ctx.fillStyle=`rgba(255,250,230,${flash})`;ctx.fillRect(0,0,VW,VH-HUD)}drawMini();drawMsgs();drawBoss();drawGuide();drawSkillBar();drawHUD()}
+ if(flash>0){ctx.fillStyle=`rgba(255,250,230,${flash})`;ctx.fillRect(0,0,VW,VH-HUD)}drawMini();drawMsgs();drawBoss();drawGuide();if(AU.on&&state==='play'){ctx.font=`900 12px ${FONT}`;ctx.textAlign='center';const t='AUTO',x=pl.x-cam.x,y=pl.y-cam.y-96;ctx.fillStyle='rgba(60,30,5,.75)';rr(x-26,y-12,52,18,8);ctx.fill();ctx.fillStyle='#ffd76a';ctx.fillText(t,x,y+2)}drawSkillBar();drawHUD()}
 function drawSkillBar(){if(state!=='play'||!P)return;const keys=['A','D','F','G'],bw=40,x0=VW-10-bw*4-9,y=72/SC+10;for(let i=0;i<4;i++){const x=x0+i*(bw+3),sk=SKB[P.sk[i]];ctx.fillStyle='rgba(40,22,8,.78)';rr(x,y,bw,30,6);ctx.fill();ctx.strokeStyle=sk&&!skWhy(sk)&&P.mp>=sk.mp?'#e8b54a':'#7a5a3a';ctx.lineWidth=1.3;ctx.stroke();ctx.font=`900 9px ${FONT}`;ctx.textAlign='left';ctx.fillStyle='#ffd76a';ctx.fillText(keys[i],x+3,y+10);ctx.textAlign='center';ctx.font=`800 9px ${FONT}`;ctx.fillStyle=sk?'#fff8e6':'#8a7a6a';ctx.fillText(sk?sk.n.slice(0,4):'—',x+bw/2,y+24)}
  let by=y+38;ctx.textAlign='right';ctx.font=`800 10px ${FONT}`;for(const k in buffs){const t=`${buffs[k].n} ${Math.ceil((buffs[k].until-time)/60)}s`,w2=ctx.measureText(t).width+28;ctx.fillStyle='rgba(30,60,90,.75)';rr(VW-10-w2,by,w2,18,6);ctx.fill();const bi=IMG['ic_buff_'+{spd:'movement',atk:'attack',def:'defense',crit:'critical'}[k]];if(bi&&bi.ok)ctx.drawImage(bi,VW-8-w2,by+1,16,16);ctx.fillStyle='#cfe8ff';ctx.fillText(t,VW-15,by+13);by+=21}}
 function drawBoss(){if(state!=='play')return;const b=mobs.find(m=>MOBS[m.type].boss&&!m.dead);if(!b)return;const w=Math.min(420,VW-220),x=(VW-w)/2,y=40;ctx.fillStyle='rgba(40,12,8,.85)';rr(x-8,y-19,w+16,38,8);ctx.fill();ctx.strokeStyle='#e8b54a';ctx.lineWidth=1.5;ctx.stroke();ctx.font=`900 12px ${FONT}`;ctx.textAlign='left';ctx.fillStyle='#ffd76a';ctx.fillText(`BOSS  ${MOBS[b.type].n}  Lv.${MOBS[b.type].lv}`,x,y-4);ctx.fillStyle='#300';ctx.fillRect(x,y+2,w,9);const g=ctx.createLinearGradient(0,y,0,y+10);g.addColorStop(0,'#ff6a6a');g.addColorStop(1,'#a01020');ctx.fillStyle=g;ctx.fillRect(x,y+2,w*b.hp/b.maxHp,9)}
@@ -1276,6 +1314,7 @@ function openMenu(tab){if(state!=='play'||pl.dead)return;const j=J(),[mn,mx]=dmg
  ov.querySelectorAll('[data-kb]').forEach(b=>b.onclick=()=>{keyWait=b.dataset.kb;openMenu('sys')});if($('krs'))$('krs').onclick=()=>{KEYMAP={...DEFKEYS};saveKeys();openMenu('sys')};
  ov.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{closeOv();loadMap(+b.dataset.go,null);save()});if($('wmb'))$('wmb').onclick=openWorld;
  if($('del'))$('del').onclick=e=>{if(e.target.dataset.sure){wipe();location.reload()}else{e.target.dataset.sure=1;e.target.textContent='本当に消す';$('dn').textContent='もう一度押すとデータを消去してタイトルに戻ります。'}}}
+$('autoBtn').onclick=()=>{toggleAuto();$('autoBtn').blur()};
 $('menuBtn').onclick=()=>{if(state!=='play'||pl.dead)return;if(!ov.hidden){closeOv();return}openOv('メニュー',`<div class="lnch">${Object.entries(WINN).map(([w,[n,a]])=>{const kk=keysOf(a)[0];return `<button class="btn" data-ow="${w}">${n}${kk?`<small>${kName(kk)}</small>`:''}</button>`}).join('')}<button class="btn sub" data-ow="map">全体マップ<small>${kName(keysOf('map')[0]||'')}</small></button></div>`);ov._win='launcher';ov.querySelectorAll('[data-ow]').forEach(b=>b.onclick=()=>{const w=b.dataset.ow;closeOv();if(w==='map')openWorld();else openWin(w)})};
 $('mapBtn').onclick=()=>{if(state==='play')ov.hidden?openWorld():closeOv()};
 $('sndBtn').onclick=()=>{snd=!snd;$('sndBtn').textContent=snd?'音 ON':'音 OFF';if(snd){beep(660,.08);if(wantB)playBgm(wantB)}else if(curB)curB.pause()};
