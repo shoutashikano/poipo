@@ -528,8 +528,8 @@ function sqTalk(n,q){const st=sqS(q.id),pr=sqProg(q);let t,acts='';
   openOv(n.n,`<div class="npc"><canvas id="pt"></canvas><div><p>${q.done}</p></div></div><div class="acts"><button class="btn" id="sqx">ありがとう</button></div>`);portrait($('pt'),n);$('sqx').onclick=closeOv;SFX.lv();msg(`「${q.n}」達成！`,'#ffd84a');const e=sqExp(q);if(e)gainExp(e);save()}}
 const TOWNI=[0,3,5,8,11];
 const taxiFare=(a,b)=>{const N=MAPS.length,d=Math.abs(a-b);return Math.min(d,N-d)*80};
-function taxi(n){const rows=TOWNI.map(t=>{const v=P.vis&&P.vis[t]||t===0,here=t===mapI,f=taxiFare(mapI,t);return `<div class="row"><b>${v?MAPS[t].n:'？？？'}</b><span class="note">${here?'現在地':v?'':'まだ行ったことがない町'}</span><span class="v">${here||!v?'':f.toLocaleString()+' ゴル'}</span><button class="btn sm" data-tx="${t}" ${here||!v||P.gold<f?'disabled':''}>乗る</button></div>`}).join('');
- openOv(n.n,`<div class="npc"><canvas id="pt"></canvas><p>まいど！ ひだまりタクシーだよ。一度行った町なら、島のどこへでもひとっ走りさ。<br><b>所持金：${P.gold.toLocaleString()} ゴル</b></p></div>${rows}<p class="note">料金は町どうしの距離で決まります。</p>`);portrait($('pt'),n);
+function taxi(n){const rows=TOWNI.map(t=>{const v=true,nv=!(P.vis&&P.vis[t]||t===0),here=t===mapI,f=taxiFare(mapI,t);return `<div class="row"><b>${v?MAPS[t].n:'？？？'}</b><span class="note">${here?'現在地':nv?'はじめての町':''}</span><span class="v">${here||!v?'':f.toLocaleString()+' ゴル'}</span><button class="btn sm" data-tx="${t}" ${here||!v||P.gold<f?'disabled':''}>乗る</button></div>`}).join('');
+ openOv(n.n,`<div class="npc"><canvas id="pt"></canvas><p>まいど！ ひだまりタクシーだよ。島の町なら、行ったことがなくてもどこへでもひとっ走りさ。<br><b>所持金：${P.gold.toLocaleString()} ゴル</b></p></div>${rows}<p class="note">料金は町どうしの距離で決まります。</p>`);portrait($('pt'),n);
  ov.querySelectorAll('[data-tx]').forEach(b=>b.onclick=()=>{const t=+b.dataset.tx,f=taxiFare(mapI,t);if(P.gold<f)return;P.gold-=f;closeOv();SFX.portal();loadMap(t,null);msg(`ひだまりタクシーで ${MAPS[t].n} に着きました（${f} ゴル）`,'#cfe8ff');save()})}
 function talk(n){const h=sqHere(n);if(h.length)return sqTalk(n,h[0]);return talkBase(n)}
 const qGiver=i=>i===0?'elder':'quest';
