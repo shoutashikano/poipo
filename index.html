@@ -107,16 +107,16 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "M PLUS Round
 .lf.a{left:62%}.lf.b{left:80%;animation-delay:-3s;background:#ffc94a}.lf.c{left:45%;animation-delay:-6s}
 @keyframes fall{to{top:105%;transform:translateX(-10cqw) rotate(540deg)}}
 .brand{position:absolute;left:50%;transform:translateX(-50%);top:6cqh;display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 0 10px rgba(255,250,225,.95))}
-.emb{position:absolute;width:10cqw;left:96%;top:-3cqh;animation:spin 30s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.emb{position:absolute;width:9cqw;left:101%;top:-2.5cqh;animation:spin 30s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .logo2{margin:0;font-weight:900;font-size:6.4cqw;line-height:1;color:#ffb02e;-webkit-text-stroke:.5cqw #4a2306;paint-order:stroke fill;text-shadow:0 .5cqw 0 #fff6dc,0 .9cqw 0 rgba(60,30,5,.35);white-space:nowrap;letter-spacing:.02em}
 .logo2 span{color:#8ccf4e}
 .sub2{margin:.8cqh 0 0;font-weight:900;font-size:1.9cqw;color:#5a3418;text-shadow:0 0 4px #fff,0 0 4px #fff}
 .sign{position:absolute;right:6cqw;top:37cqh;width:45cqw;display:flex;flex-direction:column;gap:1.4cqh}
 .post{position:absolute;bottom:-17cqh;top:4cqh;width:3.4cqw;border-radius:6px;background:linear-gradient(90deg,#5a2e10,#8a4c1c 40%,#6b3712);box-shadow:inset 0 0 0 2px #3b1d08}.post.l{left:6%}.post.r{right:6%}
 .plank{position:relative;z-index:1;display:flex;align-items:center;gap:1cqw;padding:1.3cqh 1.2cqw;border-radius:1cqw;border:2px solid #4a2508;background:repeating-linear-gradient(176deg,rgba(90,40,10,0) 0 7px,rgba(90,40,10,.13) 8px 9px),linear-gradient(#e59a52,#bf6c2c 55%,#a85a22);box-shadow:inset 0 2px 0 rgba(255,220,170,.55),inset 0 -3px 0 rgba(70,30,5,.35),0 4px 0 #3b1d08;color:#fff3d6;font-weight:900;font-size:1.55cqw;text-shadow:0 1px 0 #4a2508}
-.plank.top{flex-wrap:wrap;row-gap:.8cqh}.plank .lb{width:6.4cqw;font-size:1.35cqw}.plank .fld{flex:1 1 9cqw;min-width:0;padding:.6cqh .8cqw;border-radius:6px;background:linear-gradient(#7a3d12,#94511e);box-shadow:inset 0 2px 4px rgba(40,15,0,.6);font-size:1.5cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.plank.top .go{position:absolute;right:1cqw;top:50%;transform:translateY(-50%);font-size:2.3cqw;padding:0 2.2cqw;min-height:9cqh}
-.plank.top{padding-right:14cqw}
+.plank.top{flex-wrap:nowrap}.plank .lb{width:6.4cqw;font-size:1.35cqw}.plank .fld{flex:1 1 9cqw;min-width:0;padding:.6cqh .8cqw;border-radius:6px;background:linear-gradient(#7a3d12,#94511e);box-shadow:inset 0 2px 4px rgba(40,15,0,.6);font-size:1.5cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plank.top .go{flex:none;font-size:2.3cqw;padding:0 2.2cqw;min-height:9cqh;align-self:stretch}
+.plank.top{gap:1.2cqw}.plank.top .tf{flex:1;min-width:0;display:flex;flex-direction:column;gap:.8cqh}.plank.top .tr{display:flex;align-items:center;gap:.8cqw;min-width:0}.plank.top .lb{flex:none}
 .plank.mid{cursor:pointer;justify-content:center}.plank.mid input{width:2cqw;height:2cqw;accent-color:#6b9c2e;margin:0}
 .plank.bot{justify-content:space-between}
 .wbtn{font:900 1.5cqw "M PLUS Rounded 1c",sans-serif;min-height:6.4cqh;padding:0 1.2cqw;border-radius:1cqw;border:2px solid #4a2508;cursor:pointer;color:#fff8e6;text-shadow:0 1px 0 #3b1d08,0 0 3px #3b1d08;background:repeating-linear-gradient(178deg,rgba(80,35,8,0) 0 6px,rgba(80,35,8,.12) 7px 8px),linear-gradient(#f0b26a,#c97a35 55%,#a85d22);box-shadow:inset 0 2px 0 rgba(255,235,200,.6),0 3px 0 #3b1d08;white-space:nowrap}
@@ -176,7 +176,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "M PLUS Round
 .die i{position:absolute;width:1.1cqw;height:1.1cqw;border-radius:50%;background:#fff}.die i:nth-child(1){left:20%;top:20%}.die i:nth-child(2){right:20%;top:20%}.die i:nth-child(3){left:calc(50% - .55cqw);top:calc(50% - .55cqw)}.die i:nth-child(4){left:20%;bottom:20%}.die i:nth-child(5){right:20%;bottom:20%}
 .die.spin{animation:dice .45s ease-out}@keyframes dice{40%{transform:rotate(200deg) scale(1.15)}to{transform:rotate(360deg)}}
 .okc{display:flex;gap:1cqw}.okc .wbtn{flex:1;min-height:9cqh;font-size:2.1cqw}
-@container (max-aspect-ratio:1/1){.brand{left:8%;top:5cqh}.logo2{font-size:10cqw}.sub2{font-size:3cqw}.emb{width:16cqw;left:80%}.sign{left:5cqw;right:5cqw;width:auto;top:30cqh}.plank,.wbtn{font-size:3cqw}.plank .lb{width:auto;font-size:2.6cqw}.plank .fld{font-size:2.8cqw}.plank.top .go{font-size:3.6cqw}.plank.top{padding-right:20cqw}.corner{font-size:3cqw}.corner svg{width:7cqw}.plank.mid input{width:3.6cqw;height:3.6cqw}
+@container (max-aspect-ratio:1/1){.brand{left:8%;top:5cqh}.logo2{font-size:10cqw}.sub2{font-size:3cqw}.emb{width:16cqw;left:80%}.sign{left:5cqw;right:5cqw;width:auto;top:30cqh}.plank,.wbtn{font-size:3cqw}.plank .lb{width:auto;font-size:2.6cqw}.plank .fld{font-size:2.8cqw}.plank.top .go{font-size:3.6cqw}.corner{font-size:3cqw}.corner svg{width:7cqw}.plank.mid input{width:3.6cqw;height:3.6cqw}
  .selhd{font-size:3.4cqw}.slotcnt{font-size:2.6cqw}.csg{left:2cqw;width:96cqw;top:9cqh;height:46cqh}.shelf{left:1cqw;width:98cqw;height:3.5cqh}.shelf.r1{top:28cqh}.shelf.r2{top:51.5cqh}.cs .flag{width:10cqw;height:7cqh;font-size:3.6cqw}.cs canvas{width:18cqw;height:20cqw;max-height:15cqh}.cs .np{font-size:2.6cqw;max-width:23cqw}.cs.empty .ghost{width:12cqw;height:9cqh;font-size:2.6cqw}
  .pnl{left:3cqw;right:3cqw;width:auto;top:58cqh;padding:1cqh 3cqw}.pnl .lv{font-size:5cqw}.pnl .nm{font-size:3.6cqw}.pnl .jb,.pnl .sts div,.pnl .loc{font-size:2.8cqw}.pnl .wbtn.go{font-size:4.4cqw;min-height:6cqh}.pnl .none{font-size:3cqw}
  .selnav{left:2cqw;right:2cqw;justify-content:center;gap:2cqw}.selnav span{font-size:3cqw}.arw{font-size:5cqw;width:7cqw}.back{top:1.6cqh;bottom:auto;right:auto;left:auto;right:2cqw;top:6.5cqh}.slotcnt{top:1.4cqh}
@@ -260,7 +260,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "M PLUS Round
       <div class="brand"><svg class="emb" viewBox="0 0 100 100" aria-hidden="true"><g fill="#ffcf4a" stroke="#8a4a10" stroke-width="3"><path d="M50 4l7 14-7 4-7-4z"/><path d="M50 96l7-14-7-4-7 4z"/><path d="M4 50l14-7 4 7-4 7z"/><path d="M96 50l-14-7-4 7 4 7z"/><path d="M17 17l15 5-2 8-8 2z"/><path d="M83 17l-5 15-8-2-2-8z"/><path d="M17 83l5-15 8 2 2 8z"/><path d="M83 83l-15-5 2-8 8-2z"/></g><circle cx="50" cy="50" r="26" fill="#ffb02e" stroke="#8a4a10" stroke-width="3"/><path d="M50 68V50" stroke="#3d6b1c" stroke-width="5" stroke-linecap="round"/><path d="M50 52c-14 2-20-8-18-16 10 0 18 6 18 16z" fill="#7cc443" stroke="#2f5a12" stroke-width="2.5"/><path d="M50 50c12-2 18-12 16-20-10 1-17 8-16 20z" fill="#9ad65a" stroke="#2f5a12" stroke-width="2.5"/></svg>
        <h1 class="logo2">ひだまり<span>アイランド</span></h1><p class="sub2">〜 ぷるりんと始まる冒険 〜</p></div>
       <div class="sign"><i class="post l"></i><i class="post r"></i>
-       <div class="plank top"><span class="lb">ワールド</span><span class="fld">ひだまり島</span><span class="lb">冒険の書</span><span class="fld" id="tInfo">—</span><button class="wbtn go" id="tStart">スタート</button></div>
+       <div class="plank top"><div class="tf"><div class="tr"><span class="lb">ワールド</span><span class="fld">ひだまり島</span></div><div class="tr"><span class="lb">冒険の書</span><span class="fld" id="tInfo">—</span></div></div><button class="wbtn go" id="tStart">スタート</button></div>
        <label class="plank mid"><input type="checkbox" id="tSnd" checked><span>BGM・効果音を鳴らす</span></label>
        <div class="plank bot"><button class="wbtn" id="tHelp">操作説明</button><button class="wbtn" id="tNews">更新情報</button><button class="wbtn" id="tReset">全データ削除</button></div>
       </div>
