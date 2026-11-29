@@ -69,6 +69,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "M PLUS Round
 .sts{display:flex;flex-wrap:wrap;gap:4px 12px;margin:4px 0}.st b{color:#3b2412}.st em{font-style:normal;font-size:12px;margin-left:3px}.st em.up{color:#2f8a3a}.st em.dn{color:#c0392b}
 .qrow{padding:8px 2px;border-bottom:1px dashed #c9a46a;line-height:1.5}.qrow .ok{color:#b86a00;font-weight:900}
 .stabs{display:flex;gap:4px;margin:0 0 8px;flex-wrap:wrap}.stabs button{flex:1;min-width:56px;min-height:38px;border-radius:999px;border:2px solid #8a5a2e;background:linear-gradient(#fffaf0,#ead6ae);font:900 13px 'M PLUS Rounded 1c';color:#6b3f1c;cursor:pointer;line-height:1.1}.stabs button.on{background:linear-gradient(#ffe590,#f3b03c);color:#3b1d05;border-color:#6b3f1c}.stabs button.lk{opacity:.6}.stabs small{display:block;font-size:10px;font-weight:800}
+.lnch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.lnch .btn{min-height:56px;font-size:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}.lnch small{font-size:11px;opacity:.75}
 .skr{display:flex;gap:8px;align-items:center;padding:7px 2px;border-bottom:1px dashed #c9a46a}.skr>div:first-child{flex:1}.skr.ng{opacity:.6}.skr .sl{display:flex;gap:3px;flex:none}.skr .sl .btn{min-width:34px;padding:0 6px}
 .jic{width:28px;height:28px;object-fit:contain;vertical-align:middle;margin-right:4px}
 .tg{display:inline-block;font-size:11px;font-weight:900;color:#fff;background:#8a5a2e;border-radius:999px;padding:0 7px}
@@ -298,7 +299,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "M PLUS Round
    </div>
   </div>
  </div>
- <p class="keys"><kbd>←</kbd><kbd>→</kbd> 移動　<kbd>↑</kbd> はしご・ポータル・会話　<kbd>↓</kbd>+ジャンプで足場から降りる　<kbd>Alt</kbd>/<kbd>Space</kbd> ジャンプ　<kbd>Ctrl</kbd>/<kbd>X</kbd> 攻撃　<kbd>A</kbd><kbd>D</kbd><kbd>F</kbd><kbd>G</kbd> スキル　<kbd>1</kbd><kbd>2</kbd> ポーション　<kbd>S</kbd> メニュー　<kbd>M</kbd> 全体マップ　NPCはクリックでも話せます</p>
+ <p class="keys"><kbd>←</kbd><kbd>→</kbd> 移動　<kbd>↑</kbd> はしご・ポータル・会話　<kbd>↓</kbd>+ジャンプで足場から降りる　<kbd>Alt</kbd>/<kbd>Space</kbd> ジャンプ　<kbd>Ctrl</kbd>/<kbd>X</kbd> 攻撃　<kbd>A</kbd><kbd>D</kbd><kbd>F</kbd><kbd>G</kbd> スキル　<kbd>1</kbd><kbd>2</kbd> ポーション　<kbd>S</kbd> 能力　<kbd>E</kbd> 装備　<kbd>K</kbd> スキル　<kbd>I</kbd> 持ち物　<kbd>Q</kbd> 依頼　<kbd>@</kbd> 設定　<kbd>M</kbd> 全体マップ　NPCはクリックでも話せます</p>
 </main>
 <script>
 {
@@ -755,13 +756,15 @@ const SFX={jump:()=>beep(330,.12,'square',.03,620),hit:()=>playS('hit',.35)||bee
 /* ---------- 入力 ---------- */
 const down=new Set(),tap=new Set();
 const press=k=>{if(!down.has(k))tap.add(k);down.add(k)},release=k=>down.delete(k);
-const DEFKEYS={KeyM:'map',KeyD:'sk2',KeyF:'sk3',KeyG:'sk4',ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',Space:'jump',AltLeft:'jump',AltRight:'jump',KeyC:'jump',ControlLeft:'atk',ControlRight:'atk',KeyX:'atk',ShiftLeft:'sk1',ShiftRight:'sk1',KeyA:'sk1',Digit1:'hp',Digit2:'mp',KeyS:'menu'};
-let KEYMAP={...DEFKEYS},keyWait=null;try{const c=JSON.parse(localStorage.getItem('hidamari_keys')||'null');if(c&&typeof c==='object')KEYMAP=c}catch(e){}
-const KACT=[['left','左へ移動'],['right','右へ移動'],['up','上・会話・ポータル'],['down','下・飛び降り'],['jump','ジャンプ'],['atk','攻撃'],['sk1','スキルA'],['sk2','スキルD'],['sk3','スキルF'],['sk4','スキルG'],['hp','HP薬'],['mp','MP薬'],['menu','メニュー'],['map','全体マップ']];
-const kName=c=>({ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓',Space:'Space',ControlLeft:'Ctrl',ControlRight:'右Ctrl',AltLeft:'Alt',AltRight:'右Alt',ShiftLeft:'Shift',ShiftRight:'右Shift',Enter:'Enter',Tab:'Tab'}[c]||c.replace(/^Key|^Digit|^Numpad/,''));
+const DEFKEYS={KeyM:'map',KeyD:'sk2',KeyF:'sk3',KeyG:'sk4',ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',Space:'jump',AltLeft:'jump',AltRight:'jump',KeyC:'jump',ControlLeft:'atk',ControlRight:'atk',KeyX:'atk',ShiftLeft:'sk1',ShiftRight:'sk1',KeyA:'sk1',Digit1:'hp',Digit2:'mp',KeyS:'menu',KeyE:'w_eq',KeyK:'w_skill',KeyI:'w_item',KeyQ:'w_quest',BracketLeft:'w_sys'};
+let KEYMAP={...DEFKEYS},keyWait=null;try{const c=JSON.parse(localStorage.getItem('hidamari_keys')||'null');if(c&&typeof c==='object'){KEYMAP=c;for(const [cd,a] of Object.entries(DEFKEYS))if(!Object.values(KEYMAP).includes(a)&&!KEYMAP[cd])KEYMAP[cd]=a}}catch(e){}
+const WK={menu:'stat',w_eq:'eq',w_skill:'skill',w_item:'item',w_quest:'quest',w_sys:'sys'},WINN={stat:['能力','menu'],eq:['装備','w_eq'],skill:['スキル','w_skill'],item:['持ち物','w_item'],quest:['依頼','w_quest'],sys:['設定','w_sys']};
+function openWin(w){if(!ov.hidden&&ov._win===w){closeOv();return}if(w==='skill')skT=null;openMenu(w)}
+const KACT=[['left','左へ移動'],['right','右へ移動'],['up','上・会話・ポータル'],['down','下・飛び降り'],['jump','ジャンプ'],['atk','攻撃'],['sk1','スキルA'],['sk2','スキルD'],['sk3','スキルF'],['sk4','スキルG'],['hp','HP薬'],['mp','MP薬'],['menu','能力'],['w_eq','装備'],['w_skill','スキル'],['w_item','持ち物'],['w_quest','依頼'],['w_sys','設定'],['map','全体マップ']];
+const kName=c=>({ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓',Space:'Space',ControlLeft:'Ctrl',ControlRight:'右Ctrl',AltLeft:'Alt',AltRight:'右Alt',ShiftLeft:'Shift',ShiftRight:'右Shift',Enter:'Enter',Tab:'Tab',BracketLeft:'@',BracketRight:'[',Semicolon:';',Quote:':',Comma:',',Period:'.',Slash:'/',Minus:'-',Equal:'^'}[c]||c.replace(/^Key|^Digit|^Numpad/,''));
 const keysOf=a=>Object.keys(KEYMAP).filter(c=>KEYMAP[c]===a);
 function saveKeys(){try{localStorage.setItem('hidamari_keys',JSON.stringify(KEYMAP))}catch(e){}}
-addEventListener('keydown',e=>{if(keyWait){e.preventDefault();if(e.code!=='Escape'){for(const c of keysOf(keyWait))delete KEYMAP[c];KEYMAP[e.code]=keyWait;saveKeys()}keyWait=null;openMenu('sys');return}if(e.target.tagName==='INPUT')return;if(e.code==='Escape'){closeOv();return}const k=KEYMAP[e.code];if(!k)return;if(!ov.hidden&&k!=='menu')return;e.preventDefault();if(e.repeat&&k!=='atk')return;if(k==='menu'){ov.hidden?openMenu('stat'):closeOv();return}if(k==='map'){ov.hidden?openWorld():closeOv();return}press(k)});
+addEventListener('keydown',e=>{if(keyWait){e.preventDefault();if(e.code!=='Escape'){for(const c of keysOf(keyWait))delete KEYMAP[c];KEYMAP[e.code]=keyWait;saveKeys()}keyWait=null;openMenu('sys');return}if(e.target.tagName==='INPUT')return;if(e.code==='Escape'){closeOv();return}const k=e.key==='@'?'w_sys':KEYMAP[e.code];if(!k)return;if(!ov.hidden&&!WK[k]&&k!=='map')return;e.preventDefault();if(e.repeat&&k!=='atk')return;if(WK[k]){if(state==='play'&&!pl.dead)openWin(WK[k]);return}if(k==='map'){ov.hidden?openWorld():closeOv();return}press(k)});
 addEventListener('keyup',e=>{const k=KEYMAP[e.code];if(k)release(k)});
 addEventListener('blur',()=>down.clear());
 document.querySelectorAll('.btns button').forEach(b=>{const k=b.dataset.k;
@@ -840,7 +843,7 @@ function kill(m){const d=MOBS[m.type];m.dead=true;m.deadT=d.boss?60:30;gainExp(d
  P.tk=(P.tk||0)+1;qKill(m.type);sqKill(m.type)}
 const mkDrop=(x,y,k,a)=>({x,y,vx:rnd(-1.8,1.8),vy:-5,k,a,t:0,onG:null});
 function gainExp(v){P.exp+=v;msg(`経験値を獲得しました (+${v})`,'#ffe9a8');
- while(P.lv<200&&P.exp>=need(P.lv)){P.exp-=need(P.lv);P.lv++;P.ap+=5;{const g=P.job==='beginner'?(P.lv>=10?1:0):3;if(g){P.spt=(P.spt||0)+g;msg(`スキルポイント +${g}（メニュー→スキル）`,'#b8f08a')}}const j=J();P.maxHp+=j.hp+ri(0,4);P.maxMp+=j.mp+ri(0,2);P.hp=mhp();P.mp=mmp();
+ while(P.lv<200&&P.exp>=need(P.lv)){P.exp-=need(P.lv);P.lv++;P.ap+=5;{const g=P.job==='beginner'?(P.lv>=10?1:0):3;if(g){P.spt=(P.spt||0)+g;msg(`スキルポイント +${g}（K でスキル画面）`,'#b8f08a')}}const j=J();P.maxHp+=j.hp+ri(0,4);P.maxMp+=j.mp+ri(0,2);P.hp=mhp();P.mp=mmp();
   fx.push({k:'lv',x:pl.x,y:pl.y,t:0,max:110});SFX.lv();msg(`レベルアップ！ Lv.${P.lv} になりました（AP +5）`,'#ffd84a');
   if(P.jt<5&&P.lv===JREQ[P.jt+1])msg(`Lv.${P.lv}！ 導き手のもとで${P.jt+1}次転職ができます`,'#ffd84a')}
  save()}
@@ -891,7 +894,7 @@ function updPlayer(d){const p=pl,L=down.has('left'),R=down.has('right'),U=down.h
  if(p.kb>0){}else if(p.anim>0&&p.onG)p.vx=0;else if(L){p.vx=-sp;p.dir=-1}else if(R){p.vx=sp;p.dir=1}else p.vx=p.onG?0:p.vx*.96;
  if(tap.has('jump')&&p.onG){if(D&&!p.onG.solid){p.drop=16;p.dropP=p.onG;p.onG=null;p.y+=2;p.vy=1}else{p.vy=-9.4;p.onG=null;SFX.jump()}}
  if(down.has('atk')&&p.atkT<=0)attack(false);
- for(let i=1;i<=4;i++){const k='sk'+i;if(!down.has(k)||p.atkT>0)continue;const x=SKB[P.sk[i-1]];if(x&&(x.k!=='buff'||tap.has(k)))castSkill(x);else if(!x&&tap.has(k))msg('スキルが登録されていません（メニュー→スキル）','#ffb0b0')}
+ for(let i=1;i<=4;i++){const k='sk'+i;if(!down.has(k)||p.atkT>0)continue;const x=SKB[P.sk[i-1]];if(x&&(x.k!=='buff'||tap.has(k)))castSkill(x);else if(!x&&tap.has(k))msg('スキルが登録されていません（K でスキル画面）','#ffb0b0')}
  {const ox=p.x;p.x=clamp(p.x+p.vx*d,14,map.W-14);const wq=inWall(p.x,p.y);if(wq&&!inWall(ox,p.y))p.x=ox<wq.x?wq.x-6:wq.x+wq.w+6}if(p.vx&&p.onG)p.walk+=d;
  if(p.y>map.H+80){const o=map.por[0];p.x=o.x;p.y=o.y;p.vy=0;p.onG=null;msg('足をすべらせて戻されました','#ffb0b0')}
  if(p.onG){if(p.x<p.onG.x-4||p.x>p.onG.x+p.onG.w+4)p.onG=null;else{p.y=p.onG.y;p.vy=0}}
@@ -981,7 +984,7 @@ function drawTown(){const y=map.g-cam.y;
   const sx=1400-cam.x;ctx.font=`900 11px ${FONT}`;ctx.textAlign='center';ctx.fillStyle='#5a3418';ctx.fillText('草原 →',sx,y-62);return}
  [[80,'#e46a4a'],[960,'#4a8ae4'],[1170,'#e4b64a']].forEach(([hx,rc],i)=>{const x=hx-cam.x;if(x>VW+150||x<-200)return;ctx.fillStyle='#f6e7c8';ctx.fillRect(x,y-90,130,90);ctx.strokeStyle='rgba(60,35,15,.6)';ctx.lineWidth=2;ctx.strokeRect(x,y-90,130,90);
   ctx.fillStyle=rc;ctx.beginPath();ctx.moveTo(x-14,y-88);ctx.lineTo(x+65,y-145);ctx.lineTo(x+144,y-88);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#8a5a32';ctx.fillRect(x+52,y-48,26,48);ctx.fillStyle='#9fd8ff';ctx.fillRect(x+14,y-70,24,20);ctx.fillRect(x+92,y-70,24,20)})}
-const TUT=[['長老ルーベに話しかけて、依頼を引き受けよう（近づいて ↑ ／ タップ）',()=>qSt(0).a||qSt(0).i>0],['右のポータルから「ひだまり草原」へ出かけよう（ポータルの前で ↑）',()=>mapI!==0],['Ctrl か X で攻撃！ モンスターを倒してみよう',()=>(P.tk||0)>0],['レベルが上がったら S でメニュー → 能力 で AP を振ろう',()=>P.lv>=2&&P.ap===0],['目標を達成したら、ハーブ村の長老に報告しよう',()=>qSt(0).i>0]];
+const TUT=[['長老ルーベに話しかけて、依頼を引き受けよう（近づいて ↑ ／ タップ）',()=>qSt(0).a||qSt(0).i>0],['右のポータルから「ひだまり草原」へ出かけよう（ポータルの前で ↑）',()=>mapI!==0],['Ctrl か X で攻撃！ モンスターを倒してみよう',()=>(P.tk||0)>0],['レベルが上がったら S で能力画面を開いて AP を振ろう',()=>P.lv>=2&&P.ap===0],['目標を達成したら、ハーブ村の長老に報告しよう',()=>qSt(0).i>0]];
 function tutTick(){if(!P||P.tut>=90)return;while(P.tut<TUT.length&&TUT[P.tut][1]()){P.tut++;if(P.tut<TUT.length)beep(880,.08,'triangle',.04)}if(P.tut>=TUT.length){P.tut=99;msg('ガイドはここまで！ 島の冒険を楽しんでね','#b8f08a')}}
 function drawGuide(){if(state!=='play'||!P||P.tut>=90||!TUT[P.tut]||!ov.hidden)return;tutTick();if(P.tut>=90)return;const t=`ガイド ${P.tut+1}/${TUT.length}：${TUT[P.tut][0]}`;ctx.font=`800 12px ${FONT}`;const w=Math.min(VW-20,ctx.measureText(t).width+24),x=VW/2-w/2,y=VW>=760?10:VH-HUD-34;ctx.fillStyle='rgba(255,250,235,.95)';rr(x,y,w,26,8);ctx.fill();ctx.strokeStyle='#e8b54a';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#5a3418';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,VW/2,y+13,w-16);ctx.textBaseline='alphabetic'}
 function label(t,x,y,c,bg){ctx.font=`800 12px ${FONT}`;ctx.textAlign='center';const w=ctx.measureText(t).width+12;ctx.fillStyle=bg;rr(x-w/2,y-9,w,18,5);ctx.fill();ctx.fillStyle=c;ctx.textBaseline='middle';ctx.fillText(t,x,y+1);ctx.textBaseline='alphabetic'}
@@ -1111,7 +1114,7 @@ function drawBoss(){if(state!=='play')return;const b=mobs.find(m=>MOBS[m.type].b
 
 /* ---------- ウィンドウ ---------- */
 function openOv(t,html,closable=true){const _pw=ov.hidden?null:ov.querySelector('.win'),_k=t+'|'+((html.match(/data-(?:tab|st|sm)="(\w+)" class="on"/)||[])[1]||''),_same=_pw&&ov._k===_k,_st=_same?_pw.scrollTop:0;ov._k=_k;ov.innerHTML=`<div class="win" role="dialog" aria-label="${esc(t)}"><div class="wt"><span>${esc(t)}</span>${closable?'<button id="xx" aria-label="閉じる">×</button>':''}</div><div class="wb">${html}</div></div>`;ov.hidden=false;down.clear();if(closable)$('xx').onclick=closeOv;if(_same){const w=ov.querySelector('.win');w.style.animation='none';w.scrollTop=_st}}
-function closeOv(){keyWait=null;if(pl.dead&&state==='play'&&P.hp<=0)return;ov.hidden=true;ov.innerHTML='';down.clear();tap.clear()}
+function closeOv(){keyWait=null;ov._win=null;if(pl.dead&&state==='play'&&P.hp<=0)return;ov.hidden=true;ov.innerHTML='';down.clear();tap.clear()}
 ov.addEventListener('pointerdown',e=>{if(e.target===ov&&!(pl.dead))closeOv()});
 function portrait(cvs,n){const c=cvs.getContext('2d');cvs.width=168;cvs.height=192;const sk='n_'+(n.spr||NSP[n.id]);
  if(ok(sk)){c.drawImage(IMG[sk],-1,16,171,171);return}const save=ctx;ctx=c;c.setTransform(2.6,0,0,2.6,0,0);drawChar(30,72,{dir:1,walk:0,...(NPCO[n.id]||NPCO.shop)});ctx=save}
@@ -1149,7 +1152,7 @@ function advance(n,line){if(line){P.job=line;P.jt=1;const w=rollWeapon(STARTW[li
  const L=LINES[P.job];P.maxHp+=L.hp*3*P.jt;P.maxMp+=L.mp*3*P.jt;P.hp=mhp();P.mp=mmp();P.ap+=5;bestSlots();refreshPad();
  fx.push({k:'lv',x:pl.x,y:pl.y,t:0,max:110});fx.push({k:'strip',s:'buff_gold',x:pl.x,y:pl.y+4,t:0,max:50,sc:1.4,follow:1});flash=.5;SFX.job();msg(`${P.jt}次転職！ ${jobName()} になりました`,'#ffd84a');save();
  const ns=SKILLS.filter(x=>x.line===P.job&&x.t===P.jt);
- openOv(n.n,`<div class="npc"><canvas id="pt"></canvas><p>今日からお主は <b>${jobName()}</b> じゃ！${line?`餞別に「${wname()}」を持っていきなさい。`:''}<br>新しいスキル：${ns.map(x=>x.n).join('、')}</p></div><p class="note">スキルはメニューの「スキル」で A・D・F・G キーに登録できます。AP +5 もどうぞ。</p><div class="acts"><button class="btn" id="ok">ありがとう！</button></div>`);portrait($('pt'),n);$('ok').onclick=closeOv}
+ openOv(n.n,`<div class="npc"><canvas id="pt"></canvas><p>今日からお主は <b>${jobName()}</b> じゃ！${line?`餞別に「${wname()}」を持っていきなさい。`:''}<br>新しいスキル：${ns.map(x=>x.n).join('、')}</p></div><p class="note">スキルは K キーのスキル画面で A・D・F・G キーに登録できます。AP +5 もどうぞ。</p><div class="acts"><button class="btn" id="ok">ありがとう！</button></div>`);portrait($('pt'),n);$('ok').onclick=closeOv}
 function talkBase(n){if(n.id==='taxi')return taxi(n);if(n.id==='lvup')return lvNpc(n);if(n.id==='job')return jobTalk(n);if(n.id==='shop')return shop(n);if(n.id==='smith')return smith(n);if(CHAT[n.id])return chat(n);const T=mapI,q=qCur(T),st=qSt(T);let t,acts='';
  if(st.a&&q&&qReady(T)){t=`おお、もう片付けてくれたのか！ これはほんの礼だ。`;acts=`<div class="acts"><button class="btn" id="qdone">報酬を受け取る（EXP ${qExp(q).toLocaleString()} / ${qGold(q).toLocaleString()} ゴル${q.eq?' / 装備':''}）</button></div>`}
  else if(st.a&&q){t=`${esc(q.t)}<br>今は ${qProg(T)} / ${q.need} だな。場所は「${esc(qWhere(q))}」だ。`}
@@ -1255,7 +1258,7 @@ function openMenu(tab){if(state!=='play'||pl.dead)return;const j=J(),[mn,mx]=dmg
  <div class="row"><b>ガイド</b><span class="note">画面上部の手順ガイド</span><button class="btn sm ${P.tut<90?'':'sub'}" id="tutb">${P.tut<90?'表示中':'非表示'}</button></div>
  <h3 class="sec">キー設定</h3>${keyWait?'<p class="note"><b>割り当てるキーを押してください（Escでキャンセル）</b></p>':''}${KACT.map(([a,l])=>`<div class="row"><b>${l}</b><span class="v">${keysOf(a).map(kName).join(' / ')||'なし'}</span><button class="btn sm sub" data-kb="${a}">${keyWait===a?'入力待ち…':'変更'}</button></div>`).join('')}<div class="acts"><button class="btn sub" id="krs">キーを初期設定に戻す</button></div>
  <h3 class="sec">データ</h3><div class="row"><b>ログアウト</b><span class="note">保存してキャラクター選択に戻る</span><button class="btn sm" id="logout">ログアウト</button></div><div class="row"><b>セーブ</b><span class="note">自動で保存されます</span><button class="btn sm" id="sv">今すぐ保存</button></div><h3 class="sec">町へ帰る</h3>${MAPS.map((m,k)=>m.safe&&(P.vis&&P.vis[k]||k===0)?`<div class="row"><b>${m.n}</b><button class="btn sm sub" data-go="${k}" ${k===mapI?'disabled':''}>帰還</button></div>`:'').join('')}<div class="row"><b>全体マップ</b><span class="note">M キー／ミニマップをタップ</span><button class="btn sm sub" id="wmb">開く</button></div><div class="row"><b>最初から</b><span class="note">データを消去</span><button class="btn sm sub" id="del">消去</button></div><p class="note" id="dn"></p>`;
- openOv('メニュー',`<div class="tabs">${[['stat','能力'],['eq','装備'],['skill','スキル'],['item','持ち物'],['quest','依頼'],['sys','設定']].map(([k,l])=>`<button data-tab="${k}" class="${k===tab?'on':''}">${l}</button>`).join('')}</div>${body}`);
+ {const [wn,wa]=WINN[tab],kk=keysOf(wa)[0];openOv(wn+(kk?`（${kName(kk)}）`:''),body);ov._win=tab}
  ov.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{if(b.dataset.tab==='skill'&&tab!=='skill')skT=null;openMenu(b.dataset.tab)});
  ov.querySelectorAll('[data-skt]').forEach(b=>b.onclick=()=>{skT=+b.dataset.skt;openMenu('skill');const w=ov.querySelector('.win');if(w)w.scrollTop=0});
  if($('bsort'))$('bsort').onclick=()=>{const so=SLOTS.map(x=>x[0]);P.bag.sort((a,b)=>so.indexOf(itSlot(a))-so.indexOf(itSlot(b))||(b.t==='w'?WEAP[b.b].lv:b.tier||0)-(a.t==='w'?WEAP[a.b].lv:a.tier||0)||itRar(a)[0]-itRar(b)[0]);save();openMenu('eq')};
@@ -1273,7 +1276,7 @@ function openMenu(tab){if(state!=='play'||pl.dead)return;const j=J(),[mn,mx]=dmg
  ov.querySelectorAll('[data-kb]').forEach(b=>b.onclick=()=>{keyWait=b.dataset.kb;openMenu('sys')});if($('krs'))$('krs').onclick=()=>{KEYMAP={...DEFKEYS};saveKeys();openMenu('sys')};
  ov.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{closeOv();loadMap(+b.dataset.go,null);save()});if($('wmb'))$('wmb').onclick=openWorld;
  if($('del'))$('del').onclick=e=>{if(e.target.dataset.sure){wipe();location.reload()}else{e.target.dataset.sure=1;e.target.textContent='本当に消す';$('dn').textContent='もう一度押すとデータを消去してタイトルに戻ります。'}}}
-$('menuBtn').onclick=()=>{if(state==='play')ov.hidden?openMenu('stat'):closeOv()};
+$('menuBtn').onclick=()=>{if(state!=='play'||pl.dead)return;if(!ov.hidden){closeOv();return}openOv('メニュー',`<div class="lnch">${Object.entries(WINN).map(([w,[n,a]])=>{const kk=keysOf(a)[0];return `<button class="btn" data-ow="${w}">${n}${kk?`<small>${kName(kk)}</small>`:''}</button>`}).join('')}<button class="btn sub" data-ow="map">全体マップ<small>${kName(keysOf('map')[0]||'')}</small></button></div>`);ov._win='launcher';ov.querySelectorAll('[data-ow]').forEach(b=>b.onclick=()=>{const w=b.dataset.ow;closeOv();if(w==='map')openWorld();else openWin(w)})};
 $('mapBtn').onclick=()=>{if(state==='play')ov.hidden?openWorld():closeOv()};
 $('sndBtn').onclick=()=>{snd=!snd;$('sndBtn').textContent=snd?'音 ON':'音 OFF';if(snd){beep(660,.08);if(wantB)playBgm(wantB)}else if(curB)curB.pause()};
 
@@ -1296,7 +1299,7 @@ function nameErr(){const v=($('nm').value||'').trim();if(!v)return '名前を入
 $('tStart').onclick=()=>{beep(660,.08,'triangle',.05);selI=Math.min(selI,Math.max(0,slots.length-1));show(slots.length?'scS':'scC')};
 $('tSnd').onchange=e=>{snd=e.target.checked;$('sndBtn').textContent=snd?'音 ON':'音 OFF'};
 function tWin(t,b){ov.innerHTML=`<div class="win"><div class="wt"><span>${t}</span><button id="tx" aria-label="閉じる">×</button></div><div class="wb">${b}</div></div>`;ov.hidden=false;$('tx').onclick=()=>{ov.hidden=true;ov.innerHTML=''}}
-$('tHelp').onclick=()=>tWin('操作説明','<div class="row"><b>移動</b><span class="v">← →</span></div><div class="row"><b>ジャンプ</b><span class="v">Alt / Space / C</span></div><div class="row"><b>攻撃</b><span class="v">Ctrl / X</span></div><div class="row"><b>スキル</b><span class="v">A D F G</span></div><div class="row"><b>会話・ポータル</b><span class="v">↑</span></div><div class="row"><b>ポーション</b><span class="v">1 / 2</span></div><div class="row"><b>メニュー / 全体マップ</b><span class="v">S / M</span></div><p class="note">スマホでは画面下のパッドとボタンで操作できます。</p>');
+$('tHelp').onclick=()=>tWin('操作説明','<div class="row"><b>移動</b><span class="v">← →</span></div><div class="row"><b>ジャンプ</b><span class="v">Alt / Space / C</span></div><div class="row"><b>攻撃</b><span class="v">Ctrl / X</span></div><div class="row"><b>スキル</b><span class="v">A D F G</span></div><div class="row"><b>会話・ポータル</b><span class="v">↑</span></div><div class="row"><b>ポーション</b><span class="v">1 / 2</span></div><div class="row"><b>能力 / 装備 / スキル</b><span class="v">S / E / K</span></div><div class="row"><b>持ち物 / 依頼 / 設定</b><span class="v">I / Q / @</span></div><div class="row"><b>全体マップ</b><span class="v">M</span></div><p class="note">スマホでは画面下のパッドとボタンで操作できます。</p>');
 $('tNews').onclick=()=>tWin('更新情報','<p>・タイトル／キャラクター選択／キャラクター作成画面を新しくしました。キャラクターは最大16人まで作れます。</p><p>・冒険者がすべての武器を装備できるようになりました。</p><p>・5つの街を円形の街道でつなぎ、全体マップを追加しました。</p><p>・転職（1〜5次）と職業スキル、装備、ドロップを実装しました。</p>');
 $('tReset').onclick=e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='本当に消す？';setTimeout(()=>{delete b.dataset.sure;b.textContent='全データ削除'},3000);return}slots=[];storeSlots();wipeOld();b.textContent='削除しました';renderTop()};
 function wipeOld(){try{localStorage.removeItem(SAVEKEY)}catch(e){}}
