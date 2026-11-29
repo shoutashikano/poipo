@@ -723,7 +723,7 @@ const SKILLS=[
 const SKB={};SKILLS.forEach(x=>SKB[x.id]=x);
 const BUFN={spd:'移動速度',atk:'攻撃',def:'防御',crit:'会心',aspd:'攻撃速度',exp:'経験値'};
 const PSN={atk:'攻撃',def:'被ダメージ軽減',crit:'クリティカル率',hp:'最大HP',mp:'最大MP',spd:'移動速度',mast:'最低ダメージ',aspd:'攻撃速度',eva:'回避率',dot:'持続ダメージ',frz:'凍結時間',gold:'獲得ゴル',heal:'回復量',gauge:'ゲージ増加',drain:'HP吸収'};
-function skDesc(x){const L=P?slv(x):1,cd=x.cd&&x.k!=='move'?`（再使用${x.cd}秒）`:'';
+function skDesc(x){const L=P?Math.max(1,slv(x)):1,cd=x.cd&&x.k!=='move'?`（再使用${x.cd}秒）`:'';
  if(x.k==='pass'){const f=P?L/SKMAX(x):.1;return '常時：'+Object.entries(x.p).map(([k,v])=>`${PSN[k]||k}+${Math.round(v*f*1000)/10}%`).join('・')+`（最大で${Object.entries(x.p).map(([k,v])=>`+${Math.round(v*100)}%`).join('・')}）`}
  if(x.k==='move')return {blink:`前方へ${x.dist}px瞬間移動`,dash:`前方へ素早く${x.dist}px突進`,back:`後ろへ${x.dist}px跳びのく`,jump:'空中でもう一段高く跳ぶ'}[x.mv];
  if(x.k==='sum')return `${Math.round(x.dur/60)}秒間、お供を呼び出して近くの敵を自動で攻撃（威力${Math.round(x.mul*(P?skMul(x):1)*100)}%${x.frz?'・凍結':''}${x.heal?'・攻撃のたびにHP回復':''}）${cd}`;
@@ -773,7 +773,7 @@ const MOBS={
 };
 const MLV={blob:1,rabbit:3,mush:6,kabu:8,flower:11,mandra:14,bee:16,boar:19,bat:22,spider:24,golem:27,skel:30,ghost:33,scorpion:36,sandworm:40,zombie:44,wisp:48,water:52,fire:58,imp:64,earth:70,dragonet:78,cockatrice:86,wind:95,iceg:105,wyvern:115,wolf:125,ogre:135,mino:145,dark:155,wolf2:158,ogre2:161,wyv2:164,dark2:168,boss:170};
 /* プレイヤーの標準的な強さ（その職段階・相応の武器・AP振り済み）から、敵の強さを決める */
-const PCURVE=[[1,8.5,50],[3,19,77],[5,31,110],[8,51,149],[10,98,178],[15,168,250],[20,234,315],[25,312,389],[30,531,460],[40,774,602],[50,1126,728],[60,2058,863],[70,2784,1041],[80,3380,1159],[100,7335,1452],[120,9506,1681],[140,16884,1990],[160,21037,2266],[170,23456,2445],[200,30000,2900]];
+const PCURVE=[[1,2,50],[3,3,81],[5,4.5,102],[8,6.5,152],[10,17,178],[15,25.5,250],[20,34.5,310],[25,47,399],[30,82,457],[40,117,596],[50,159.5,737],[60,339,880],[70,404.5,1017],[80,533.5,1153],[100,1038.5,1425],[120,1335,1702],[140,2562.5,1991],[160,3083.5,2261],[170,3420,2423],[200,4528,2813]];
 function pcv(L,i){let a=PCURVE[0],b=PCURVE[PCURVE.length-1];for(let k=0;k<PCURVE.length-1;k++)if(L>=PCURVE[k][0]&&L<=PCURVE[k+1][0]){a=PCURVE[k];b=PCURVE[k+1];break}const t=b[0]===a[0]?0:(L-a[0])/(b[0]-a[0]);return Math.exp(Math.log(a[i])*(1-t)+Math.log(b[i])*t)}
 const mobHp=L=>Math.round(pcv(L,1)*(L<10?2.6:L<30?3.6:4.2)),mobAtk=L=>Math.round(pcv(L,2)*(L<10?.07:L<30?.085:.1)+L*.4+2);
 Object.assign(MLV,{mush:5,kabu:7});
@@ -901,7 +901,7 @@ const MQ=[
  {by:'elder',n:'落とし物を拾おう',t:'倒したモンスターは物を落とすことがある。ぷるりんの「ぷるぷる雫」を3つ集めてくれ。薬の材料になるのじゃ。',goal:[['mat','drop_01_slime',3]],g:'ぷるぷる雫を3つ拾う',hint:'落ちている物は Z キーで拾う',rw:{exp:.6,items:{hp:5}}},
  {by:'shop',n:'力を伸ばす',t:'レベルが上がると「AP」がもらえるの。S キーの能力画面で STR や DEX に振ると強くなるよ。迷ったら「おまかせ」でもOK！',goal:[['lv',3],['ap']],g:'Lv3になり、S キーでAPをすべて振る',rw:{exp:.5}},
  {by:'job',n:'装備を整える',t:'身を守る防具も大事じゃ。これをやろう。E キーの装備画面か I キーの持ち物から身につけなさい。持ち物から装備画面へドラッグしても着られるぞ。',goal:[['equip',1]],g:'もらった防具を装備する',hint:'持ち物（I）で防具をタップ →「装備する」',give:'armor',rw:{exp:.5,gold:200}},
- {by:'smith',n:'スキルを使う',t:'殴るだけが戦いじゃねえ。「いしなげ」は A キーで投げられるスキルだ。K キーのスキル画面で枠の入れ替えもできる。草原で10回投げてみな！',goal:[['skill','stone',10]],g:'スキル「いしなげ」を10回使う',hint:'A キーで いしなげ（MPが減ったら 2 キー）',rw:{exp:.6}},
+ {by:'smith',n:'スキルを使う',t:'殴るだけが戦いじゃねえ。まず K キーのスキル画面で「いしなげ」にスキルポイントを振って覚えな。覚えたら A キーで投げられる。草原で10回投げてみな！',goal:[['skill','stone',10]],g:'スキル「いしなげ」を10回使う',hint:'K でいしなげにSPを振る → A キーで投げる',rw:{exp:.6}},
  {by:'job',n:'草原の奥へ',t:'草原の奥には手ごわい「あかキノコ」がおる。10匹たおし、Lv7まで鍛えなさい。',goal:[['kill','mush',10],['lv',7]],g:'あかキノコを10匹たおし、Lv7になる',rw:{exp:.7,items:{hp:5,mp:5}}},
  {by:'elder',n:'転職の試練',t:'最後の試練じゃ。Lv10になり、草原のモンスターを30匹たおしなさい。',goal:[['lv',10],['killmap',1,30,'草原のモンスター']],g:'Lv10になり、草原のモンスターを30匹たおす',rw:{exp:.3}},
  {by:'elder',n:'職業を選ぶ',t:'見事じゃ！ 試練を乗り越えたお主には、職業を選ぶ資格がある。導き手ノートのもとへ行きなさい。',d:'よくぞここまで鍛えた。お主の進む道を選びなさい。',goal:[['talk','job']],g:'導き手ノートに話しかけて職業を選ぶ',rw:{},last:1}];
@@ -1072,7 +1072,7 @@ const taxiFare=(a,b)=>{const N=13,d=Math.abs(a-b);return Math.min(d,N-d)*80};
 function levelTo(t){t=Math.max(1,Math.min(200,Math.floor(t)||P.lv));if(t===P.lv)return;const n0=msgs.length;
  if(t>P.lv){while(P.lv<t){P.exp=need(P.lv);gainExp(0)}msgs=msgs.slice(0,n0);fx=fx.filter(f=>f.k!=='lv');fx.push({k:'lv',x:pl.x,y:pl.y,t:0,max:110})}
  else{const d=P.lv-t,j=J();let ap=d*5;const take=Math.min(P.ap,ap);P.ap-=take;ap-=take;for(const k of [j.prim,j.sec,'str','dex','int','luk']){const c=Math.min(ap,Math.max(0,P[k]-4));P[k]-=c;ap-=c}
-  const sp=P.job==='beginner'?Math.max(0,P.lv-9)-Math.max(0,t-9):d*3;P.spt=Math.max(0,(P.spt||0)-sp);
+  const sp=P.job==='beginner'?d:d*3;{const pl_=spPool(),k=P.job==='beginner'?0:P.jt;pl_[k]=Math.max(0,(pl_[k]||0)-sp)}
   P.maxHp=Math.max(50,P.maxHp-d*(j.hp+2));P.maxMp=Math.max(10,P.maxMp-d*(j.mp+1));P.lv=t;P.hp=Math.min(P.hp,mhp());P.mp=Math.min(P.mp,mmp())}
  P.exp=0;msg(`Lv.${P.lv} になりました（デバッグ）`,'#ffd84a');if(P.jt<5&&P.lv>=JREQ[P.jt+1])msg('導き手のもとで転職ができます','#ffd84a');save()}
 function setJob(job,jt,br){if(!LINES[job])return;SUMS.length=0;GA.v=0;jt=job==='beginner'?0:Math.max(1,Math.min(5,jt|0));P.job=job;P.jt=jt;P.br=jt>=2?(br|0):null;skT=null;
@@ -1284,17 +1284,23 @@ const curW=()=>P.eq&&P.eq.weapon?WEAP[P.eq.weapon.b]:FIST;
 const wname=()=>P.eq&&P.eq.weapon?itName(P.eq.weapon)+(P.eq.weapon.up?' +'+P.eq.weapon.up:''):'素手';
 const itPrice=it=>it.t==='w'?wPrice(WEAP[it.b]):120+(it.tier+1)**2*220;
 const sellPrice=it=>Math.floor(itPrice(it)/4)+it.bon*15+(it.up||0)*100;
-const STARTW={warrior:'onehand_0',mage:'staff_0',archer:'bow_0',thief:'dagger_0',pirate:'gun_0'};
+const STARTW={warrior:'onehand_t',mage:'staff_t',archer:'bow_t',thief:'dagger_t',pirate:'gun_t'};
 function ensureEq(){if(P.eq)return;P.eq={};P.bag=[];if(STARTW[P.job]){const w=rollWeapon(STARTW[P.job]);w.up=Math.min(14,P.wlv||0);P.eq.weapon=w}}
 const OLDW={sword:'onehand_0',axe:'hammer_0',spear:'spear_0',hammer:'hammer_1',battle_axe:'hammer_2',polearm:'spear_1',staff:'staff_0',crystal_staff:'staff_1',star_wand:'staff_2',spellbook:'staff_3',orb_wand:'mace_0',bow:'bow_0',bow2:'bow_1',bow3:'bow_2',claw:'shuriken_0',claw2:'shuriken_2',dagger:'dagger_0',dagger2:'dagger_2'};
-const SKMAX=x=>x.mx||(x.t>=5?10:x.t>=4?30:x.t>=2?20:10),slv=x=>(P.slv&&P.slv[x.id])||1,skMul=x=>1+.08*(slv(x)-1),skMp=x=>Math.round(x.mp*(1+.03*(slv(x)-1)));
+const SKMAX=x=>x.mx||(x.t>=5?10:x.t>=4?30:x.t>=2?20:10),slv=x=>(P.slv&&P.slv[x.id])||0,skMul=x=>1+.08*(Math.max(1,slv(x))-1),skMp=x=>Math.round(x.mp*(1+.03*(Math.max(1,slv(x))-1)));
 const skBrOk=x=>{if(x.line==='beginner'||x.t<2)return true;if(x.br!=null)return P.br===x.br;return !x.wc||x.wc.some(c=>jWC().includes(c))};
 let _psT=-1,_ps={};function PSV(k){if(!P)return 0;if(_psT!==time){_psT=time;_ps={};for(const x of learned())if(x.k==='pass'){const f=slv(x)/SKMAX(x);for(const kk in x.p)_ps[kk]=(_ps[kk]||0)+x.p[kk]*f}}return _ps[k]||0}
 const CDS={},SUMS=[],GA={v:0};const GTYPE=()=>P&&P.jt>=2?({warrior0:['闘魂',10],archer2:['遺物',100],pirate0:['気',100]})[P.job+(P.br||0)]:null;
-const learned=()=>SKILLS.filter(x=>x.line==='beginner'||x.line===P.job&&x.t<=P.jt&&skBrOk(x));
+const skTier=x=>x.line==='beginner'?0:x.t;
+function spPool(){P.sp=P.sp||{};return P.sp}
+const spAvail=t=>{const p=spPool();let n=0;for(const k in p)if(+k>=t)n+=p[k]||0;return n};
+const spAll=()=>spAvail(0);
+function spGain(n,tier){const p=spPool();p[tier]=(p[tier]||0)+n}
+function spUse(t){const p=spPool();for(let k=t;k<=5;k++)if((p[k]||0)>0){p[k]--;return true}return false}
+const learned=()=>SKILLS.filter(x=>(x.line==='beginner'||x.line===P.job&&x.t<=P.jt&&skBrOk(x))&&slv(x)>0);
 function bestSlots(){const own=learned().filter(x=>x.line===P.job);const atk=own.filter(x=>!['buff','pass','move','sum'].includes(x.k)&&!skWhy(x)&&!x.gu&&!x.cd).sort((a,b)=>b.t-a.t),bf=own.filter(x=>x.k==='buff'&&!x.cd).sort((a,b)=>b.t-a.t);const pick=[...atk.slice(0,3),...bf.slice(0,1)];for(const x of [...atk.slice(3),{id:'haste'},{id:'stone'}])if(pick.length<4)pick.push(x);P.sk=pick.slice(0,4).map(x=>x.id)}
 function autoSlots(){P.sk=(P.sk||[]).slice(0,4);while(P.sk.length<4)P.sk.push(null);for(const x of learned().slice().reverse()){if(P.sk.includes(x.id))continue;const i=P.sk.indexOf(null);if(i<0)break;P.sk[i]=x.id}}
-function migrate(){if(P.job!=='beginner'&&!(P.mq&&P.mq.i>=MQ.length))P.mq={i:MQ.length,c:{}};if(P.mq&&!P.mq.c)P.mq.c={};if(P.act===undefined)P.act=P.job==='beginner'&&!(P.mq&&P.mq.i>=MQ.length)?'mq':null;{let rf=0;for(const id in (P.slv||{}))if(!SKB[id]){rf+=Math.max(0,P.slv[id]-1);delete P.slv[id]}if(rf){P.spt=(P.spt||0)+rf;P._rf=rf}if(P.sk&&P.sk.some(id=>id&&!SKB[id])){P.sk=P.sk.map(id=>SKB[id]?id:null);if(P.job!=='beginner')bestSlots();else P.sk=['stone','haste',null,null]}}if(P.job!=='beginner'&&P.jt>=2&&P.br==null){const wc=P.eq&&P.eq.weapon?WEAP[P.eq.weapon.b].wc:null;const i=BR[P.job].findIndex(b=>b.wc.includes(wc));P.br=i<0?0:i}P.key=P.key||{};P.sq=P.sq||{};P.ek=P.ek||{};P.opt=P.opt||{ahp:0,amp:0};if(P.tut==null)P.tut=99;if(!P.qs){P.qs={0:{i:P.q>=2?3:P.q>=1?1:0,a:false,c:0}}}P.inv=P.inv||{};IKEYS.forEach(k=>{if(P.inv[k]==null)P.inv[k]=0});if(P.spt==null){P.slv=P.slv||{};P.spt=P.job==='beginner'?Math.max(0,P.lv-9):21+3*Math.max(0,P.lv-30)}if(!P.slv)P.slv={};if(!P.mv){P.map=MIG[P.map]??0;const v={};for(const k in P.vis||{})if(MIG[k]!=null)v[MIG[k]]=1;P.vis=v;P.town=P.vis[5]&&P.map>=5?5:0;P.mv=2}if(P.jt==null)P.jt=P.job==='beginner'?0:1;const fix=it=>{if(!it||it.t!=='w'||WEAP[it.b])return it;if(OLDW[it.b]){it.b=OLDW[it.b];it.st.atk=Math.max(it.st.atk,WEAP[it.b].atk);return it}return null};
+function migrate(){if(!P.sp){P.sp={};if(P.spt)P.sp[P.job==='beginner'?0:P.jt]=P.spt;delete P.spt}if(P.job!=='beginner'&&!(P.mq&&P.mq.i>=MQ.length))P.mq={i:MQ.length,c:{}};if(P.mq&&!P.mq.c)P.mq.c={};if(P.act===undefined)P.act=P.job==='beginner'&&!(P.mq&&P.mq.i>=MQ.length)?'mq':null;{let rf=0;for(const id in (P.slv||{}))if(!SKB[id]){rf+=Math.max(0,P.slv[id]-1);delete P.slv[id]}if(rf){spGain(rf,P.job==='beginner'?0:P.jt);P._rf=rf}if(P.sk&&P.sk.some(id=>id&&!SKB[id])){P.sk=P.sk.map(id=>SKB[id]?id:null);if(P.job!=='beginner')bestSlots();else P.sk=['stone','haste',null,null]}}if(P.job!=='beginner'&&P.jt>=2&&P.br==null){const wc=P.eq&&P.eq.weapon?WEAP[P.eq.weapon.b].wc:null;const i=BR[P.job].findIndex(b=>b.wc.includes(wc));P.br=i<0?0:i}P.key=P.key||{};P.sq=P.sq||{};P.ek=P.ek||{};P.opt=P.opt||{ahp:0,amp:0};if(P.tut==null)P.tut=99;if(!P.qs){P.qs={0:{i:P.q>=2?3:P.q>=1?1:0,a:false,c:0}}}P.inv=P.inv||{};IKEYS.forEach(k=>{if(P.inv[k]==null)P.inv[k]=0});if(P.spt==null&&!P.sp){P.slv=P.slv||{};P.spt=P.job==='beginner'?Math.max(0,P.lv-9):21+3*Math.max(0,P.lv-30)}if(!P.slv)P.slv={};if(!P.mv){P.map=MIG[P.map]??0;const v={};for(const k in P.vis||{})if(MIG[k]!=null)v[MIG[k]]=1;P.vis=v;P.town=P.vis[5]&&P.map>=5?5:0;P.mv=2}if(P.jt==null)P.jt=P.job==='beginner'?0:1;const fix=it=>{if(!it||it.t!=='w'||WEAP[it.b])return it;if(OLDW[it.b]){it.b=OLDW[it.b];it.st.atk=Math.max(it.st.atk,WEAP[it.b].atk);return it}return null};
  P.bag=(P.bag||[]).map(fix).filter(Boolean);for(const k in P.eq)P.eq[k]=fix(P.eq[k]);if(P.eq.weapon&&!jobOk(P.eq.weapon)){P.bag.push(P.eq.weapon);P.eq.weapon=null}
  if(P.eq.shield&&!shieldOk()){P.bag.push(P.eq.shield);P.eq.shield=null}autoSlots()}
 function giveItem(it,quiet){if(P.bag.length>=BAGMAX){msg('かばんがいっぱいです','#ffb0b0');return false}P.bag.push(it);if(!quiet){const r=itRar(it);msg(`${itName(it)} を手に入れました（${r[1]}）`,r[0]>=.75?'#ffd76a':'#d8f0b0')}return true}
@@ -1373,10 +1379,10 @@ document.addEventListener('dblclick',e=>e.preventDefault());
 
 /* ---------- プレイヤー計算 ---------- */
 const J=()=>JOBS[P.job];
-function dmgRange(){const j=J(),b=es(j.prim)*1.4+es(j.sec)*.5,mx=Math.floor(b*(1+eqSum('atk')/30)*(1+P.lv*.03))+2;const mn=Math.floor(mx*.55);return [Math.floor(mn+(mx-mn)*Math.min(.9,PSV('mast'))),mx]}
+function dmgRange(){const j=J(),b=es(j.prim)*4+es(j.sec),mx=Math.floor(b*(eqSum('atk')+10)/220*(1+P.lv*.01))+2;const mn=Math.floor(mx*.55);return [Math.floor(mn+(mx-mn)*Math.min(.9,PSV('mast'))),mx]}
 function msg(t,c='#fff'){msgs.push({t,c,life:360});if(msgs.length>6)msgs.shift()}
 function newChar(){const nm=($('nm').value||'').trim().slice(0,8)||'ぼうけんしゃ';
- P={name:nm,hair:hairSel,lv:1,exp:0,job:'beginner',...roll,ap:0,hp:50,mp:10,maxHp:50,maxMp:10,wlv:0,gold:50,inv:{hp:5,mp:3},mat:{},jt:0,sk:['stone','haste',null,null],tut:0,act:'mq',opt:{ahp:30,amp:0},spt:0,slv:{},mv:2,town:0,map:0,q:0,qc:0,qa:false};}
+ P={name:nm,hair:hairSel,lv:1,exp:0,job:'beginner',...roll,ap:0,hp:50,mp:10,maxHp:50,maxMp:10,wlv:0,gold:50,inv:{hp:5,mp:3},mat:{},jt:0,sk:['stone','haste',null,null],tut:0,act:'mq',opt:{ahp:30,amp:0},sp:{},slv:{},mv:2,town:0,map:0,q:0,qc:0,qa:false};}
 function logout(){if(!P)return;SUMS.length=0;GA.v=0;if(AU.on)toggleAuto(false);save();closeOv();for(const k in buffs)delete buffs[k];down.clear();tap.clear();pl.dead=false;pl.climb=null;state='title';selI=cur;selPg=Math.floor(cur/8);P=null;cur=-1;loadMap(0,null);playBgm(BGMK.town);$('title').hidden=false;show('scS')}
 function startGame(idx){GA.v=0;for(const k in PST)delete PST[k];PTO=[];SUMS.length=0;for(const k in CDS)delete CDS[k];for(const k in buffs)delete buffs[k];const s=idx!=null&&idx>=0&&slots[idx];if(s){P=s;cur=idx;if(!P.inv)P.inv={hp:0,mp:0};if(!P.mat)P.mat={}}else{newChar();slots.push(P);cur=slots.length-1}ensureEq();migrate();refreshPad();
  $('title').hidden=true;state='play';['attack','hit','item_pickup','level_up','job_change'].forEach(loadS);loadMap(P.map||0,null);if(!s){msg('ハーブ村へようこそ！','#ffe27a');setTimeout(()=>{if(state==='play'&&P&&!mqDone())mqIntro()},350);msg('NPCの前で ↑ を押す（またはタップ）と会話できます','#cfe8ff')}save()}
@@ -1405,7 +1411,7 @@ function attack(skill){const j=J(),sk=skill?j.skill:null;
 let buffs={},hq=[],shake=0,flash=0;
 function front(rng,wide){return mobs.filter(m=>!m.dead&&(m.x-pl.x)*pl.dir>-20&&(m.x-pl.x)*pl.dir<rng+m.w/2&&Math.abs((m.y-m.h/2)-(pl.y-28))<m.h/2+(wide?90:40)).sort((a,b)=>Math.abs(a.x-pl.x)-Math.abs(b.x-pl.x))}
 function skWhy(x){if(x.need==='shield'&&!P.eq.shield)return '盾を装備していません';if(x.wc&&!x.wc.includes(curW().wc))return `${x.wc.map(c=>WCN[c]).join('・')}が必要です`;return ''}
-function castSkill(x){if(x.k==='pass')return;if(pst('seal')){msg('封印されていてスキルが使えない','#ffb0b0');pl.atkT=14;return}const why=skWhy(x);if(why){msg(`${x.n}：${why}`,'#ffb0b0');pl.atkT=14;return}
+function castSkill(x){if(x.k==='pass')return;if(!slv(x)){msg(`${x.n}：まだ覚えていません（K でスキルポイントを振ろう）`,'#ffb0b0');pl.atkT=14;return}if(pst('seal')){msg('封印されていてスキルが使えない','#ffb0b0');pl.atkT=14;return}const why=skWhy(x);if(why){msg(`${x.n}：${why}`,'#ffb0b0');pl.atkT=14;return}
  if(x.cd&&CDS[x.id]>time){if(tap.size)msg(`${x.n}：あと${Math.ceil((CDS[x.id]-time)/60)}秒`,'#c8d0e0');pl.atkT=8;return}
  if(x.gu&&GA.v<x.gu){msg(`${x.n}：${(GTYPE()||['ゲージ'])[0]}が足りません`,'#c8d0e0');pl.atkT=10;return}
  const MPc=skMp(x),SL=slv(x);let SM=skMul(x);if(P.mp<MPc){msg('MPが足りません','#9fd0ff');pl.atkT=14;return}P.mp-=MPc;mqCount('s:'+x.id);const T=x.t||0,grow=1+T*.12,w=curW();
@@ -1446,7 +1452,7 @@ function kill(m){const d=MOBS[m.type];m.dead=true;m.deadT=d.boss?60:30;gainExp(M
  P.tk=(P.tk||0)+1;bookKill(m);wbKill(m);qKill(m.type);sqKill(m.type);mqCount('k:'+m.type);mqCount('m:'+mapI)}
 const mkDrop=(x,y,k,a)=>({x,y,vx:rnd(-1.8,1.8),vy:-5,k,a,t:0,onG:null});
 function gainExp(v){P.exp+=v;msg(`経験値を獲得しました (+${v})`,'#ffe9a8');
- while(P.lv<200&&P.exp>=need(P.lv)){P.exp-=need(P.lv);P.lv++;P.ap+=5;{const g=P.job==='beginner'?(P.lv>=10?1:0):3;if(g){P.spt=(P.spt||0)+g;msg(`スキルポイント +${g}（K でスキル画面）`,'#b8f08a')}}const j=J();P.maxHp+=j.hp+ri(0,4);P.maxMp+=j.mp+ri(0,2);P.hp=mhp();P.mp=mmp();
+ while(P.lv<200&&P.exp>=need(P.lv)){P.exp-=need(P.lv);P.lv++;P.ap+=5;{const g=P.job==='beginner'?1:3;spGain(g,P.job==='beginner'?0:P.jt);msg(`スキルポイント +${g}（${P.job==='beginner'?'冒険者':P.jt+'次'}のスキル用・K でスキル画面）`,'#b8f08a')}const j=J();P.maxHp+=j.hp+ri(0,4);P.maxMp+=j.mp+ri(0,2);P.hp=mhp();P.mp=mmp();
   fx.push({k:'lv',x:pl.x,y:pl.y,t:0,max:110});SFX.lv();msg(`レベルアップ！ Lv.${P.lv} になりました（AP +5）`,'#ffd84a');
   if(P.jt<5&&P.lv===JREQ[P.jt+1])msg(`Lv.${P.lv}！ 導き手のもとで${P.jt+1}次転職ができます`,'#ffd84a')}
  save()}
@@ -1837,10 +1843,10 @@ function jobTalk(n){let t,acts='';
  openOv(n.n,`<div class="npc"><canvas id="pt"></canvas><div><p>${t}</p></div></div>${acts}`);portrait($('pt'),n);
  ov.querySelectorAll('[data-line]').forEach(b=>b.onclick=()=>advance(n,b.dataset.line));ov.querySelectorAll('[data-br]').forEach(b=>b.onclick=()=>advance(n,null,+b.dataset.br));if($('adv'))$('adv').onclick=()=>advance(n)}
 const skBrOkAt=x=>x.br!=null?P.br===x.br:(!x.wc||x.t<2||x.wc.some(c=>jWC().includes(c)));
-function advance(n,line,br){if(line){P.job=line;P.jt=1;P.br=null;const w=rollWeapon(STARTW[line]);if(P.eq.weapon)P.bag.push(P.eq.weapon);P.eq.weapon=w}
+function advance(n,line,br){if(line){P.job=line;P.jt=1;P.br=null;{let ex=0;for(const k of ['str','dex','int','luk']){ex+=Math.max(0,P[k]-4);P[k]=Math.min(P[k],4)}const j=LINES[line];for(let i=0;i<ex;i++)P[i%5===4?j.sec:j.prim]++;if(ex)msg(`転職に合わせて能力を振り直しました（${j.prim.toUpperCase()}中心）`,'#cfe8ff')}const w=rollWeapon(STARTW[line]);if(P.eq.weapon)P.bag.push(P.eq.weapon);P.eq.weapon=w}
  else if(br!=null){P.jt=2;P.br=br;if(P.eq.weapon&&!jWC().includes(WEAP[P.eq.weapon.b].wc)){P.bag.push(P.eq.weapon);P.eq.weapon=rollWeapon(jWC()[0]+'_0')}if(P.eq.shield&&!shieldOk()){P.bag.push(P.eq.shield);P.eq.shield=null}}
  else P.jt++;
- const L=LINES[P.job];P.maxHp+=L.hp*3*P.jt;P.maxMp+=L.mp*3*P.jt;P.hp=mhp();P.mp=mmp();P.ap+=5;bestSlots();refreshPad();
+ spGain(3,P.jt);msg(`${P.jt}次のスキル用にスキルポイント +3`,'#b8f08a');const L=LINES[P.job];P.maxHp+=L.hp*3*P.jt;P.maxMp+=L.mp*3*P.jt;P.hp=mhp();P.mp=mmp();P.ap+=5;bestSlots();refreshPad();
  fx.push({k:'lv',x:pl.x,y:pl.y,t:0,max:110});fx.push({k:'strip',s:'buff_gold',x:pl.x,y:pl.y+4,t:0,max:50,sc:1.4,follow:1});flash=.5;SFX.job();msg(`${P.jt}次転職！ ${jobName()} になりました`,'#ffd84a');save();
  const ns=SKILLS.filter(x=>x.line===P.job&&x.t===P.jt&&skBrOkAt(x));
  openOv(n.n,`<div class="npc"><canvas id="pt"></canvas><p>今日からお主は <b>${jobName()}</b> じゃ！${line?`餞別に「${wname()}」を持っていきなさい。`:''}<br>新しいスキル：${ns.map(x=>x.n).join('、')||'なし'}</p></div><p class="note">スキルは K キーのスキル画面で A・D・F・G キーに登録できます。AP +5 もどうぞ。</p><div class="acts"><button class="btn" id="ok">ありがとう！</button></div>`);portrait($('pt'),n);$('ok').onclick=closeOv}
@@ -2002,9 +2008,9 @@ function openMenu(tab){if(state!=='play'||pl.dead)return;if(P&&!mqDone()&&tab===
   const det=sx?(()=>{const l=slv(sx),wc=sx.wc?sx.wc.map(c=>WCN[c]).join('/'):sx.need==='shield'?'盾':'全武器',why=skWhy(sx);
    return `<div class="skdh"><i class="skic k-${sx.k}">${SKG[sx.k]||'技'}</i><div><b>${esc(sx.n)}</b> <span class="slvt">Lv ${l}/${SKMAX(sx)}</span><br><span class="note">${sx.k==='pass'?'常時効果':`MP ${skMp(sx)}`}・${wc}${why&&!lock?`・<span class="ngt">${why}</span>`:''}</span></div></div><p class="skdd">${skDesc(sx)}</p>
    ${lock?`<p class="note"><b>Lv${JREQ[skT]}で${skT}次転職すると覚えます。</b></p>`:sx.k==='pass'?'<p class="note">覚えるだけで効果があります（枠への登録は不要）。</p>':`<div class="skas"><span>スキル枠</span>${['A','D','F','G'].map((kk,i)=>`<button class="btn sm ${P.sk[i]===sx.id?'':'sub'}" data-as="${sx.id}" data-i="${i}">${kk}</button>`).join('')}<span class="note">好きなキーには キー設定(B)</span></div>`}`})():'<p class="note">この段階のスキルはありません。</p>';
-  body=`<div class="sktop"><div class="sktabs">${tiers.map(t=>`<button data-skt="${t}" class="${t===skT?'on':''}${t>P.jt?' lk':''}" title="${t?t+'次':'冒険者'}${t>P.jt?'（Lv'+JREQ[t]+'）':''}">${['●','Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ'][t]}</button>`).join('')}</div><div class="skpt"><span>SKILL POINT</span><b>${P.spt||0}</b></div></div>
+  body=`<div class="sktop"><div class="sktabs">${tiers.map(t=>`<button data-skt="${t}" class="${t===skT?'on':''}${t>P.jt?' lk':''}" title="${t?t+'次':'冒険者'}${t>P.jt?'（Lv'+JREQ[t]+'）':''}">${['●','Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ'][t]}</button>`).join('')}</div><div class="skpt"><span>SKILL POINT</span><b title="このタブ以下の段階に使えるSP">${spAvail(skT)}</b></div></div>
   <div class="skjob"><i class="skic job">${skT||'冒'}</i><b>${esc(jn)}</b><span>${skT?skT+'次':'基本'}${lock?`・Lv${JREQ[skT]}で解放`:''}</span></div>
-  <div class="skgrid">${cells.map(x=>{if(!x)return '<div class="skc emp"></div>';const l=slv(x),mx=SKMAX(x),ng=lock||skWhy(x);return `<div class="skc${x.id===skSel?' on':''}${ng?' ng':''}" data-sk="${x.id}" role="button" tabindex="0"><i class="skic k-${x.k}">${SKG[x.k]||'技'}</i><span class="skn">${esc(x.n)}</span><span class="skl">${l}<small>/${mx}</small>${x.k==='pass'?'<em>常時</em>':P.sk.includes(x.id)?`<em class="sl">${['A','D','F','G'][P.sk.indexOf(x.id)]}</em>`:''}</span>${lock?'':`<button class="up" data-up="${x.id}" ${P.spt>0&&l<mx?'':'disabled'} aria-label="${esc(x.n)}のレベルを上げる">▲</button>`}</div>`}).join('')}</div>
+  <div class="skgrid">${cells.map(x=>{if(!x)return '<div class="skc emp"></div>';const l=slv(x),mx=SKMAX(x),ng=lock||skWhy(x);return `<div class="skc${x.id===skSel?' on':''}${ng?' ng':''}" data-sk="${x.id}" role="button" tabindex="0"><i class="skic k-${x.k}">${SKG[x.k]||'技'}</i><span class="skn">${esc(x.n)}</span><span class="skl">${l}<small>/${mx}</small>${x.k==='pass'?'<em>常時</em>':P.sk.includes(x.id)?`<em class="sl">${['A','D','F','G'][P.sk.indexOf(x.id)]}</em>`:''}</span>${lock?'':`<button class="up" data-up="${x.id}" ${spAvail(skTier(x))>0&&l<mx?'':'disabled'} aria-label="${esc(x.n)}のレベルを上げる">▲</button>`}</div>`}).join('')}</div>
   <div class="skdet">${det}</div>${isB?'<p class="note">Lv10で1次転職すると、職業のスキルのタブが増えます。</p>':''}`}
  else if(tab==='eq'){const df=eqSum('def'),ps=P.eqps||0,EQL=[['ring',1,1],['earring',2,1],['head',6,1],['top',7,1],['pendant',1,2],['belt',2,2],['gloves',6,2],['bottom',7,2],['cape',1,3],[0,2,3],['shoes',6,3],[0,7,3],['weapon',1,4],['shield',2,4],[0,6,4],[0,7,4]];
   body=`<div class="etabs"><button data-et="eq" class="${eqTab==='eq'?'on':''}">装備</button><button data-et="pet" class="${eqTab==='pet'?'on':''}">ペット</button></div>${eqTab==='pet'?petPanel():`
@@ -2026,7 +2032,7 @@ function openMenu(tab){if(state!=='play'||pl.dead)return;if(P&&!mqDone()&&tab===
  if($('bsort'))$('bsort').onclick=()=>{const so=SLOTS.map(x=>x[0]);P.bag.sort((a,b)=>so.indexOf(itSlot(a))-so.indexOf(itSlot(b))||(b.t==='w'?WEAP[b.b].lv:b.tier||0)-(a.t==='w'?WEAP[a.b].lv:a.tier||0)||itRar(a)[0]-itRar(b)[0]);ivSel=null;save();openMenu(tab)};
  W.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{setAct(b.dataset.nav);openMenu('quest')});
  W.querySelectorAll('[data-sk]').forEach(c=>{c.onclick=e=>{if(e.target.closest('[data-up]'))return;skSel=c.dataset.sk;openMenu('skill')};c.onkeydown=e=>{if(e.key==='Enter'){skSel=c.dataset.sk;openMenu('skill')}}});
- W.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{skSel=b.dataset.up;const x=SKB[b.dataset.up];if(!(P.spt>0)||slv(x)>=SKMAX(x))return;P.slv[x.id]=slv(x)+1;P.spt--;beep(880,.08,'triangle',.05);save();openMenu('skill')});
+ W.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{skSel=b.dataset.up;const x=SKB[b.dataset.up];if(slv(x)>=SKMAX(x)||!spUse(skTier(x)))return;P.slv[x.id]=slv(x)+1;beep(880,.08,'triangle',.05);save();openMenu('skill')});
  W.querySelectorAll('[data-as]').forEach(b=>b.onclick=()=>{const id=b.dataset.as,i=+b.dataset.i;P.sk=P.sk.map(v=>v===id?null:v);P.sk[i]=id;save();refreshPad();openMenu('skill')});
  if(tab==='eq'){drawDoll($('dollc'));W.querySelectorAll('[data-es]').forEach(b=>{const k=b.dataset.es;b.onpointerdown=e=>{if(e.button)return;e.preventDefault();const it=P.eq[k];const show=()=>{W.querySelectorAll('.es.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');if(it)eqDetail(it,null,k);else{const bx=$('eqd_e');bx.hidden=true}};if(!it){show();return}itemDrag(b,e,{c:'eqs',sl:k},show)}});
   W.querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>{P.eqps=+b.dataset.pre;openMenu('eq')});if($('preSave'))$('preSave').onclick=()=>presetSave(P.eqps||0);if($('preApply'))$('preApply').onclick=()=>presetApply(P.eqps||0);
