@@ -347,94 +347,336 @@ const jobNameAt=t=>{if(P.job==='beginner'||t<=1)return LINES[P.job].names[t?1:0]
 const jobName=()=>jobNameAt(P.jt||0)||LINES[P.job].n;
 const WCN={onehand:'片手剣',twohand:'両手剣',spear:'槍',hammer:'ハンマー',dagger:'短剣',shuriken:'手裏剣',staff:'杖',mace:'メイス',bow:'弓',crossbow:'ボウガン',gun:'銃',fist:'素手'};
 const SKILLS=[
- {id:'bw0',line:'warrior',t:2,br:0,n:'闘魂',k:'buff',b:{atk:1.3,crit:.1},dur:5400,mp:18,fx:'buff_gold'},
- {id:'bw1',line:'warrior',t:2,br:1,n:'不動の構え',k:'buff',b:{def:1.8},dur:7200,mp:18,fx:'buff_blue'},
- {id:'bw1b',line:'warrior',t:4,br:1,n:'聖なる守護',k:'buff',b:{inv:1},dur:420,mp:40,fx:'buff_gold'},
- {id:'bw2',line:'warrior',t:2,br:2,n:'血の渇き',k:'buff',b:{drain:.04},dur:5400,mp:18,fx:'buff_violet'},
- {id:'bw2b',line:'warrior',t:4,br:2,n:'不死の誓い',k:'buff',b:{rev:1},dur:10800,mp:50,fx:'buff_violet'},
- {id:'bm0',line:'mage',t:2,br:0,n:'ポイズンミスト',k:'aoe',fx:'fire_flame_pillar',mp:16,mul:1.6,hits:1,max:8,r:200,off:110,dot:.4},
- {id:'bm0b',line:'mage',t:4,br:0,n:'毒炎の大爆発',k:'ground',fx:'fire_fire_dragon',mp:40,mul:2.6,hits:3,max:12,r:420,dot:.6},
- {id:'bm1',line:'mage',t:2,br:1,n:'フリーズ',k:'aoe',fx:'water_wave',mp:16,mul:1.5,hits:1,max:8,r:200,off:110,frz:150},
- {id:'bm1b',line:'mage',t:4,br:1,n:'サンダーストーム',k:'screen',fx:'metal_blades',fx2:'water_wave',mp:44,mul:2.2,hits:4,max:15,frz:90},
- {id:'bm2',line:'mage',t:2,br:2,n:'ヒール',k:'buff',b:{},heal:.35,dur:1,mp:20,fx:'buff_gold'},
- {id:'bm2b',line:'mage',t:3,br:2,n:'祝福',k:'buff',b:{exp:1.3,atk:1.15},dur:10800,mp:40,fx:'buff_gold'},
- {id:'ba0',line:'archer',t:2,br:0,n:'速射の心得',k:'buff',b:{aspd:1.5},dur:7200,mp:16,fx:'buff_gold'},
- {id:'ba1',line:'archer',t:2,br:1,n:'貫通矢',wc:['crossbow'],k:'proj',pj:'bolt',pr:6,mp:14,mul:2.6,c:1,pierce:1},
- {id:'ba2',line:'archer',t:2,br:2,n:'古弓三連',wc:['bow'],k:'proj',pj:'arrow',mp:14,mul:1.4,c:3},
- {id:'ba2b',line:'archer',t:3,br:2,n:'追跡の足取り',k:'buff',b:{spd:1.4,atk:1.15},dur:7200,mp:24,fx:'buff_gold'},
- {id:'bt0',line:'thief',t:2,br:0,n:'シャドーアイ',k:'buff',b:{crit:.25},dur:7200,mp:16,fx:'buff_violet'},
- {id:'bt1',line:'thief',t:2,br:1,n:'金貨爆破',wc:['dagger'],k:'aoe',fx:'fire_flame_pillar',mp:12,mul:3.2,hits:1,max:6,r:180,off:80,gold:3},
- {id:'bt2',line:'thief',t:2,br:2,n:'双刃乱舞',wc:['dagger'],k:'melee',fx:'slash_double',mp:14,mul:1.0,hits:6,max:3,rx:1.3},
- {id:'bt2b',line:'thief',t:4,br:2,n:'残像',k:'buff',b:{inv:1},dur:300,mp:36,fx:'buff_violet'},
- {id:'bp0',line:'pirate',t:2,br:0,n:'海竜の拳',wc:['fist'],k:'melee',fx:'water_water_dragon',mp:14,mul:2.6,hits:2,max:4,rx:1.6},
- {id:'bp0b',line:'pirate',t:2,br:0,n:'海竜の加護',k:'buff',b:{spd:1.3,atk:1.2},dur:7200,mp:20,fx:'buff_blue'},
- {id:'bp1',line:'pirate',t:2,br:1,n:'二丁乱射',wc:['gun'],k:'proj',pj:'bullet',mp:14,mul:1.2,c:4},
- {id:'bp2',line:'pirate',t:2,br:2,n:'キャノンショット',wc:['gun'],k:'big',fx:'fire_fireball',mp:18,mul:3.4,hits:1,max:6,rng:420},
  {id:'stone',line:'beginner',t:0,n:'いしなげ',k:'proj',pj:'earth_pebble',mp:3,mul:1.5,c:1},
  {id:'haste',line:'beginner',t:0,n:'移動スピードアップ',k:'buff',b:{spd:1.35},dur:3600,mp:8,fx:'buff_blue'},
- {id:'w1a',line:'warrior',t:1,n:'ブレイブスラッシュ',wc:['onehand','twohand'],k:'melee',fx:'slash_blue',mp:8,mul:2.2,hits:1,max:3,rx:1.4},
- {id:'w1b',line:'warrior',t:1,n:'ランスチャージ',wc:['spear'],k:'melee',fx:'slash_violet',mp:8,mul:2.0,hits:1,max:4,rx:1.6},
- {id:'w1c',line:'warrior',t:1,n:'グランドスマッシュ',wc:['hammer'],k:'aoe',fx:'earth_rock_burst',mp:10,mul:1.8,hits:1,max:5,r:150,off:70},
- {id:'w1d',line:'warrior',t:1,n:'シールドガード',need:'shield',k:'buff',b:{def:1.5},dur:7200,mp:15,fx:'buff_blue'},
- {id:'w2a',line:'warrior',t:2,n:'ダブルスラッシュ',wc:['onehand'],k:'melee',fx:'slash_double',mp:14,mul:1.9,hits:2,max:4,rx:1.5},
- {id:'w2b',line:'warrior',t:2,n:'ギガブレイク',wc:['twohand'],k:'melee',fx:'slash_violet',mp:16,mul:3.4,hits:1,max:6,rx:1.7,sc:1.3},
- {id:'w2c',line:'warrior',t:2,n:'スパイラルランス',wc:['spear'],k:'melee',fx:'slash_violet',mp:15,mul:2.2,hits:2,max:6,rx:1.8},
- {id:'w2d',line:'warrior',t:2,n:'アースクエイク',wc:['hammer'],k:'aoe',fx:'earth_rock_pillar',mp:16,mul:2.4,hits:1,max:8,r:240,off:90,multi:3},
- {id:'w2e',line:'warrior',t:2,n:'闘気',k:'buff',b:{atk:1.25},dur:7200,mp:20,fx:'buff_gold'},
- {id:'w3a',line:'warrior',t:3,n:'ソードリング',wc:['onehand','twohand'],k:'ground',fx:'metal_sword_ring',mp:24,mul:2.4,hits:3,max:6,r:320},
- {id:'w3b',line:'warrior',t:3,n:'ドラゴンファング',wc:['spear'],k:'big',fx:'fire_fire_dragon',mp:24,mul:3.0,hits:2,max:8,rng:420},
- {id:'w3c',line:'warrior',t:3,n:'ロックブレイク',wc:['hammer'],k:'ground',fx:'earth_rock_pillar',mp:24,mul:2.6,hits:3,max:8,r:300},
- {id:'w4a',line:'warrior',t:4,n:'ブレードストーム',wc:['onehand','twohand'],k:'ground',fx:'metal_blades',mp:36,mul:2.8,hits:4,max:10,r:380,sc:1.4},
- {id:'w4b',line:'warrior',t:4,n:'ホーリーランス',wc:['spear'],k:'big',fx:'water_water_dragon',mp:36,mul:3.3,hits:3,max:10,rng:520},
- {id:'w4c',line:'warrior',t:4,n:'ギガントプレス',wc:['hammer'],k:'ground',fx:'earth_rock_burst',mp:36,mul:3.0,hits:4,max:10,r:380,sc:1.5},
- {id:'w5',line:'warrior',t:5,n:'覇王斬',wc:['onehand','twohand','spear','hammer'],k:'screen',fx:'slash_violet',fx2:'metal_sword_ring',mp:60,mul:3.6,hits:5,max:15},
- {id:'t1a',line:'thief',t:1,n:'ダブルスタブ',wc:['dagger'],k:'melee',fx:'slash_blue',mp:7,mul:1.6,hits:2,max:1,rx:1.2},
- {id:'t1b',line:'thief',t:1,n:'ツインスター',wc:['shuriken'],k:'proj',pj:'shuriken',mp:7,mul:1.5,c:2},
- {id:'t1c',line:'thief',t:1,n:'ヘイスト',k:'buff',b:{spd:1.3,crit:.1},dur:7200,mp:15,fx:'buff_violet'},
- {id:'t2a',line:'thief',t:2,n:'疾風連撃',wc:['dagger'],k:'melee',fx:'slash_double',mp:13,mul:1.4,hits:4,max:3,rx:1.4},
- {id:'t2b',line:'thief',t:2,n:'トリプルスター',wc:['shuriken'],k:'proj',pj:'metal_crescent',mp:13,mul:1.7,c:3},
- {id:'t2c',line:'thief',t:2,n:'影分身',k:'buff',b:{atk:1.3},dur:7200,mp:20,fx:'buff_violet'},
- {id:'t3a',line:'thief',t:3,n:'乱れ桜',wc:['dagger'],k:'ground',fx:'metal_blades',mp:22,mul:1.6,hits:5,max:5,r:220},
- {id:'t3b',line:'thief',t:3,n:'手裏剣嵐',wc:['shuriken'],k:'proj',pj:'shuriken',mp:22,mul:1.8,c:5,pr:2},
- {id:'t4a',line:'thief',t:4,n:'闇夜斬',wc:['dagger'],k:'ground',fx:'slash_violet',mp:34,mul:1.8,hits:6,max:8,r:300,sc:1.2},
- {id:'t4b',line:'thief',t:4,n:'風魔手裏剣',wc:['shuriken'],k:'big',fx:'metal_crescent',mp:34,mul:2.6,hits:3,max:10,rng:480,sc:2.4},
- {id:'t5',line:'thief',t:5,n:'夜叉乱舞',wc:['dagger','shuriken'],k:'screen',fx:'metal_blades',fx2:'slash_double',mp:60,mul:2.0,hits:8,max:15},
- {id:'m1a',line:'mage',t:1,n:'ファイアボール',wc:['staff'],k:'proj',pj:'fire_fireball',mp:8,mul:2.0,c:1},
- {id:'m1b',line:'mage',t:1,n:'アースブレイク',wc:['mace'],k:'aoe',fx:'earth_rock_burst',mp:9,mul:2.0,hits:1,max:3,r:110,off:60},
- {id:'m1c',line:'mage',t:1,n:'マジックガード',need:'shield',k:'buff',b:{def:1.6},dur:7200,mp:15,fx:'buff_blue'},
- {id:'m2a',line:'mage',t:2,n:'フレイムピラー',wc:['staff'],k:'ground',fx:'fire_flame_pillar',mp:15,mul:2.4,hits:2,max:5,r:300},
- {id:'m2b',line:'mage',t:2,n:'アクアショット',wc:['mace'],k:'proj',pj:'water_water_ball',mp:14,mul:2.0,c:2,pr:2},
- {id:'m2c',line:'mage',t:2,n:'ブレス',k:'buff',b:{atk:1.25},dur:7200,mp:20,fx:'buff_gold'},
- {id:'m3a',line:'mage',t:3,n:'タイダルウェーブ',wc:['staff'],k:'ground',fx:'water_wave',mp:24,mul:2.6,hits:2,max:8,r:340,sc:1.3},
- {id:'m3b',line:'mage',t:3,n:'グレートツリー',wc:['mace'],k:'ground',fx:'wood_tree',mp:24,mul:2.4,hits:3,max:6,r:300},
- {id:'m4a',line:'mage',t:4,n:'ファイアドラゴン',wc:['staff'],k:'big',fx:'fire_fire_dragon',mp:36,mul:3.1,hits:3,max:10,rng:520,sc:1.6},
- {id:'m4b',line:'mage',t:4,n:'ウォータードラゴン',wc:['mace'],k:'big',fx:'water_water_dragon',mp:36,mul:3.1,hits:3,max:10,rng:520,sc:1.6},
- {id:'m5',line:'mage',t:5,n:'星詠みの審判',wc:['staff','mace'],k:'screen',fx:'metal_sword_ring',fx2:'fire_flame_pillar',mp:64,mul:3.3,hits:6,max:15},
- {id:'a1a',line:'archer',t:1,n:'ダブルショット',wc:['bow'],k:'proj',pj:'arrow',mp:7,mul:1.6,c:2},
- {id:'a1b',line:'archer',t:1,n:'アイアンボルト',wc:['crossbow'],k:'proj',pj:'bolt',mp:8,mul:2.1,c:1,pr:3},
- {id:'a1c',line:'archer',t:1,n:'集中',k:'buff',b:{atk:1.2,crit:.1},dur:7200,mp:15,fx:'buff_gold'},
- {id:'a2a',line:'archer',t:2,n:'アローレイン',wc:['bow'],k:'ground',fx:'metal_blades',mp:14,mul:2.0,hits:3,max:6,r:340},
- {id:'a2b',line:'archer',t:2,n:'ピアシングボルト',wc:['crossbow'],k:'proj',pj:'bolt',mp:14,mul:2.6,hits:2,c:1,pr:99},
- {id:'a3a',line:'archer',t:3,n:'リーフストーム',wc:['bow'],k:'proj',pj:'wood_leaf',mp:22,mul:2.3,c:3,pr:3},
- {id:'a3b',line:'archer',t:3,n:'バインドボルト',wc:['crossbow'],k:'ground',fx:'wood_vine',mp:22,mul:2.4,hits:3,max:6,r:340},
- {id:'a4a',line:'archer',t:4,n:'ドラゴンアロー',wc:['bow'],k:'big',fx:'fire_fire_dragon',mp:34,mul:3.2,hits:3,max:10,rng:600,sc:1.5},
- {id:'a4b',line:'archer',t:4,n:'ハリケーンボルト',wc:['crossbow'],k:'proj',pj:'bolt',mp:34,mul:1.9,c:6,pr:99},
- {id:'a5',line:'archer',t:5,n:'神弓・天穿',wc:['bow','crossbow'],k:'screen',fx:'wood_tree',fx2:'metal_blades',mp:60,mul:3.2,hits:6,max:15},
- {id:'p1a',line:'pirate',t:1,n:'ダブルバレット',wc:['gun'],k:'proj',pj:'bullet',mp:7,mul:1.6,c:2},
- {id:'p1b',line:'pirate',t:1,n:'ナックルブロー',wc:['fist'],k:'melee',fx:'slash_blue',mp:7,mul:2.0,hits:2,max:2,rx:1.3},
- {id:'p2a',line:'pirate',t:2,n:'ブラストショット',wc:['gun'],k:'proj',pj:'fire_fireball',mp:14,mul:2.6,c:1,pr:3},
- {id:'p2b',line:'pirate',t:2,n:'旋風拳',wc:['fist'],k:'melee',fx:'slash_double',mp:14,mul:1.6,hits:3,max:5,rx:1.6},
- {id:'p2c',line:'pirate',t:2,n:'海の加護',k:'buff',b:{atk:1.15,def:1.3},dur:7200,mp:20,fx:'buff_blue'},
- {id:'p3a',line:'pirate',t:3,n:'ラピッドファイア',wc:['gun'],k:'proj',pj:'bullet',mp:22,mul:1.5,c:5,pr:2},
- {id:'p3b',line:'pirate',t:3,n:'衝撃波',wc:['fist'],k:'ground',fx:'water_wave',mp:22,mul:2.4,hits:2,max:8,r:300},
- {id:'p4a',line:'pirate',t:4,n:'キャノンバースト',wc:['gun'],k:'ground',fx:'earth_rock_burst',mp:34,mul:3.0,hits:3,max:10,r:420,sc:1.5},
- {id:'p4b',line:'pirate',t:4,n:'龍拳',wc:['fist'],k:'big',fx:'water_water_dragon',mp:34,mul:3.1,hits:3,max:10,rng:480,sc:1.6},
- {id:'p5',line:'pirate',t:5,n:'海王の大号令',wc:['gun','fist'],k:'screen',fx:'water_water_dragon',fx2:'water_wave',mp:60,mul:3.3,hits:6,max:15}];
+ {"id":"w_10","line":"warrior","t":1,"n":"強打","k":"melee","mp":7,"mul":2.0,"hits":1,"max":1,"rx":1.3,"fx":"slash_blue"},
+ {"id":"w_11","line":"warrior","t":1,"n":"旋風斬","k":"melee","mp":7,"mul":1.4,"hits":1,"max":4,"rx":1.6,"fx":"slash_double"},
+ {"id":"w_12","line":"warrior","t":1,"n":"闘志の雄叫び","k":"buff","b":{"atk":1.12},"dur":10800,"mp":14,"fx":"buff_gold"},
+ {"id":"w_13","line":"warrior","t":1,"n":"踏み込み","k":"move","mv":"dash","dist":170,"mp":6,"cd":1},
+ {"id":"w_14","line":"warrior","t":1,"n":"鉄の体","k":"pass","p":{"def":0.15,"hp":0.1},"mx":10},
+ {"id":"w_15","line":"warrior","t":1,"n":"武器の心得","k":"pass","p":{"atk":0.06,"mast":0.15},"mx":10},
+ {"id":"t_10","line":"thief","t":1,"n":"二連投げ","k":"proj","mp":7,"wc":["shuriken"],"pj":"shuriken","mul":1.2,"c":2},
+ {"id":"t_11","line":"thief","t":1,"n":"二段突き","k":"melee","mp":7,"wc":["dagger"],"mul":1.3,"hits":2,"max":1,"rx":1.2,"fx":"slash_blue"},
+ {"id":"t_12","line":"thief","t":1,"n":"見切り","k":"buff","b":{"eva":0.12},"dur":10800,"mp":14,"fx":"buff_violet"},
+ {"id":"t_13","line":"thief","t":1,"n":"影跳び","k":"move","mv":"blink","dist":170,"mp":6,"cd":1},
+ {"id":"t_14","line":"thief","t":1,"n":"身のこなし","k":"pass","p":{"eva":0.06,"spd":0.06},"mx":10},
+ {"id":"t_15","line":"thief","t":1,"n":"急所の心得","k":"pass","p":{"crit":0.06,"mast":0.12},"mx":10},
+ {"id":"m_10","line":"mage","t":1,"n":"魔弾","k":"proj","mp":7,"pj":"water_water_ball","mul":1.9,"c":1},
+ {"id":"m_11","line":"mage","t":1,"n":"火花","k":"aoe","mp":7,"mul":1.3,"hits":1,"max":4,"r":110,"off":80,"fx":"fire_flame_pillar"},
+ {"id":"m_12","line":"mage","t":1,"n":"魔力の盾","k":"buff","b":{"barr":2},"dur":3600,"mp":14,"fx":"buff_blue","cd":20},
+ {"id":"m_13","line":"mage","t":1,"n":"転移","k":"move","mv":"blink","dist":200,"mp":6,"cd":1},
+ {"id":"m_14","line":"mage","t":1,"n":"瞑想","k":"pass","p":{"mp":0.2},"mx":10},
+ {"id":"m_15","line":"mage","t":1,"n":"魔力の心得","k":"pass","p":{"atk":0.06,"mast":0.15},"mx":10},
+ {"id":"a_10","line":"archer","t":1,"n":"二連射","k":"proj","mp":7,"pj":"arrow","mul":1.1,"c":2},
+ {"id":"a_11","line":"archer","t":1,"n":"狙い射ち","k":"proj","mp":7,"pj":"arrow","mul":2.2,"c":1,"pr":2},
+ {"id":"a_12","line":"archer","t":1,"n":"集中","k":"buff","b":{"crit":0.1},"dur":10800,"mp":14,"fx":"buff_violet"},
+ {"id":"a_13","line":"archer","t":1,"n":"後ろ跳び","k":"move","mv":"back","dist":180,"mp":6,"cd":1},
+ {"id":"a_14","line":"archer","t":1,"n":"鷹の目","k":"pass","p":{"crit":0.06},"mx":10},
+ {"id":"a_15","line":"archer","t":1,"n":"弓の心得","k":"pass","p":{"atk":0.06,"mast":0.15},"mx":10},
+ {"id":"p_10","line":"pirate","t":1,"n":"二連発","k":"proj","mp":7,"wc":["gun"],"pj":"bullet","mul":1.2,"c":2},
+ {"id":"p_11","line":"pirate","t":1,"n":"連打","k":"melee","mp":7,"wc":["fist"],"mul":1.0,"hits":3,"max":1,"rx":1.2,"fx":"slash_blue"},
+ {"id":"p_12","line":"pirate","t":1,"n":"海の勇気","k":"buff","b":{"atk":1.1,"spd":1.1},"dur":10800,"mp":14,"fx":"buff_gold"},
+ {"id":"p_13","line":"pirate","t":1,"n":"二段跳び","k":"move","mv":"jump","dist":0,"mp":6,"cd":1},
+ {"id":"p_14","line":"pirate","t":1,"n":"船乗りの体","k":"pass","p":{"hp":0.12,"spd":0.05},"mx":10},
+ {"id":"p_15","line":"pirate","t":1,"n":"荒波の心得","k":"pass","p":{"atk":0.06,"mast":0.15},"mx":10},
+ {"id":"w0_20","line":"warrior","t":2,"n":"連撃斬","br":0,"k":"melee","mp":14,"wc":["onehand","twohand","hammer"],"mul":1.6,"hits":2,"max":3,"rx":1.4,"fx":"slash_double"},
+ {"id":"w0_21","line":"warrior","t":2,"n":"大旋風","br":0,"k":"aoe","mp":18,"wc":["onehand","twohand","hammer"],"mul":1.6,"hits":1,"max":6,"r":160,"off":60,"fx":"metal_blades"},
+ {"id":"w0_22","line":"warrior","t":2,"n":"闘魂","br":0,"k":"buff","b":{"atk":1.25,"crit":0.08},"dur":7200,"mp":20,"fx":"buff_gold"},
+ {"id":"w0_23","line":"warrior","t":2,"n":"剣の極み","br":0,"k":"pass","p":{"atk":0.12,"crit":0.05},"mx":10},
+ {"id":"w0_24","line":"warrior","t":2,"n":"闘気の蓄え","br":0,"k":"pass","p":{"gauge":0.5},"mx":10},
+ {"id":"w0_30","line":"warrior","t":3,"n":"怒涛の斬撃","br":0,"k":"melee","mp":22,"wc":["onehand","twohand","hammer"],"mul":2.2,"hits":3,"max":4,"rx":1.5,"fx":"slash_violet"},
+ {"id":"w0_31","line":"warrior","t":3,"n":"闘魂解放","br":0,"k":"melee","mp":26,"wc":["onehand","twohand","hammer"],"mul":2.4,"hits":4,"max":6,"rx":1.7,"fx":"metal_sword_ring","gu":1,"sc":1.2},
+ {"id":"w0_32","line":"warrior","t":3,"n":"鋼の意志","br":0,"k":"buff","b":{"def":1.4},"dur":7200,"mp":26,"fx":"buff_blue"},
+ {"id":"w0_33","line":"warrior","t":3,"n":"突進斬り","br":0,"k":"move","mv":"dash","dist":230,"mp":10,"cd":1},
+ {"id":"w0_34","line":"warrior","t":3,"n":"闘将の心得","br":0,"k":"pass","p":{"atk":0.1,"hp":0.1},"mx":10},
+ {"id":"w0_40","line":"warrior","t":4,"n":"覇王の剣舞","br":0,"k":"ground","mp":38,"wc":["onehand","twohand","hammer"],"mul":2.6,"hits":4,"max":10,"r":380,"fx":"metal_sword_ring","sc":1.4},
+ {"id":"w0_41","line":"warrior","t":4,"n":"天地崩し","br":0,"k":"screen","mp":48,"wc":["onehand","twohand","hammer"],"mul":2.6,"hits":5,"max":15,"fx":"earth_rock_burst","fx2":"slash_violet","cd":20},
+ {"id":"w0_42","line":"warrior","t":4,"n":"血風の傷","br":0,"k":"aoe","mp":38,"wc":["onehand","twohand","hammer"],"mul":1.8,"hits":2,"max":8,"r":200,"off":80,"fx":"slash_blue","dot":0.5},
+ {"id":"w0_43","line":"warrior","t":4,"n":"覇気解放","br":0,"k":"buff","b":{"atk":1.35},"dur":2400,"mp":32,"fx":"buff_gold","cd":120},
+ {"id":"w0_44","line":"warrior","t":4,"n":"覇王の心得","br":0,"k":"pass","p":{"atk":0.15,"crit":0.08,"mast":0.15},"mx":15},
+ {"id":"w0_45","line":"warrior","t":4,"n":"不屈","br":0,"k":"pass","p":{"def":0.15,"hp":0.15},"mx":15},
+ {"id":"w0_50","line":"warrior","t":5,"n":"天覇・絶刃","br":0,"k":"screen","mp":74,"wc":["onehand","twohand","hammer"],"mul":3.6,"hits":6,"max":20,"fx":"metal_blades","fx2":"metal_sword_ring","cd":45},
+ {"id":"w0_51","line":"warrior","t":5,"n":"天覇の闘気","br":0,"k":"buff","b":{"atk":1.45,"crit":0.15},"dur":3600,"mp":38,"fx":"buff_gold","cd":180},
+ {"id":"w0_52","line":"warrior","t":5,"n":"天覇の極意","br":0,"k":"pass","p":{"atk":0.2,"crit":0.08},"mx":15},
+ {"id":"w1_20","line":"warrior","t":2,"n":"盾打ち","br":1,"k":"melee","mp":14,"wc":["onehand","hammer"],"mul":2.0,"hits":1,"max":3,"rx":1.3,"fx":"slash_blue","frz":60},
+ {"id":"w1_21","line":"warrior","t":2,"n":"聖なる一撃","br":1,"k":"aoe","mp":18,"wc":["onehand","hammer"],"mul":1.7,"hits":1,"max":6,"r":150,"off":60,"fx":"water_wave"},
+ {"id":"w1_22","line":"warrior","t":2,"n":"不動の構え","br":1,"k":"buff","b":{"def":1.7},"dur":7200,"mp":20,"fx":"buff_blue"},
+ {"id":"w1_23","line":"warrior","t":2,"n":"盾の心得","br":1,"k":"pass","p":{"def":0.2,"hp":0.1},"mx":10},
+ {"id":"w1_24","line":"warrior","t":2,"n":"騎士の誇り","br":1,"k":"pass","p":{"atk":0.1,"mast":0.15},"mx":10},
+ {"id":"w1_30","line":"warrior","t":3,"n":"雷光の剣","br":1,"k":"melee","mp":26,"wc":["onehand","hammer"],"mul":2.0,"hits":3,"max":5,"rx":1.5,"fx":"slash_blue","frz":30},
+ {"id":"w1_31","line":"warrior","t":3,"n":"聖印","br":1,"k":"aoe","mp":26,"wc":["onehand","hammer"],"mul":2.0,"hits":1,"max":6,"r":180,"off":80,"fx":"fire_flame_pillar","dot":0.35},
+ {"id":"w1_32","line":"warrior","t":3,"n":"守りの障壁","br":1,"k":"buff","b":{"barr":3},"dur":1800,"mp":26,"fx":"buff_blue","cd":30},
+ {"id":"w1_33","line":"warrior","t":3,"n":"守護騎士の心得","br":1,"k":"pass","p":{"def":0.15,"hp":0.15},"mx":10},
+ {"id":"w1_34","line":"warrior","t":3,"n":"盾の突進","br":1,"k":"move","mv":"dash","dist":200,"mp":10,"cd":1},
+ {"id":"w1_40","line":"warrior","t":4,"n":"天罰の鉄槌","br":1,"k":"ground","mp":38,"wc":["onehand","hammer"],"mul":2.8,"hits":4,"max":10,"r":360,"fx":"earth_rock_pillar"},
+ {"id":"w1_41","line":"warrior","t":4,"n":"聖剣召喚","br":1,"k":"sum","pj":"metal_crescent","mul":2.0,"dur":1800,"cd":60,"mp":42},
+ {"id":"w1_42","line":"warrior","t":4,"n":"聖なる守護","br":1,"k":"buff","b":{"inv":1},"dur":420,"mp":32,"fx":"buff_gold","cd":90},
+ {"id":"w1_43","line":"warrior","t":4,"n":"聖盾の加護","br":1,"k":"buff","b":{"def":1.5,"atk":1.2},"dur":3600,"mp":32,"fx":"buff_blue","cd":120},
+ {"id":"w1_44","line":"warrior","t":4,"n":"聖盾卿の心得","br":1,"k":"pass","p":{"atk":0.12,"def":0.2,"mast":0.15},"mx":15},
+ {"id":"w1_45","line":"warrior","t":4,"n":"鉄壁","br":1,"k":"pass","p":{"hp":0.2},"mx":15},
+ {"id":"w1_50","line":"warrior","t":5,"n":"天盾・審判","br":1,"k":"screen","mp":74,"wc":["onehand","hammer"],"mul":3.4,"hits":6,"max":20,"fx":"metal_sword_ring","fx2":"water_wave","cd":45},
+ {"id":"w1_51","line":"warrior","t":5,"n":"天盾の領域","br":1,"k":"buff","b":{"barr":6,"def":1.5},"dur":2400,"mp":38,"fx":"buff_blue","cd":150},
+ {"id":"w1_52","line":"warrior","t":5,"n":"天盾の極意","br":1,"k":"pass","p":{"def":0.2,"atk":0.15},"mx":15},
+ {"id":"w2_20","line":"warrior","t":2,"n":"螺旋突き","br":2,"k":"melee","mp":14,"wc":["spear"],"mul":1.7,"hits":2,"max":4,"rx":1.8,"fx":"slash_violet"},
+ {"id":"w2_21","line":"warrior","t":2,"n":"薙ぎ払い","br":2,"k":"aoe","mp":18,"wc":["spear"],"mul":1.6,"hits":1,"max":6,"r":180,"off":70,"fx":"slash_blue"},
+ {"id":"w2_22","line":"warrior","t":2,"n":"血の渇き","br":2,"k":"buff","b":{"drain":0.04},"dur":7200,"mp":20,"fx":"buff_violet"},
+ {"id":"w2_23","line":"warrior","t":2,"n":"槍の心得","br":2,"k":"pass","p":{"atk":0.12,"mast":0.15},"mx":10},
+ {"id":"w2_24","line":"warrior","t":2,"n":"鍛えた肉体","br":2,"k":"pass","p":{"hp":0.15},"mx":10},
+ {"id":"w2_30","line":"warrior","t":3,"n":"黒槍穿ち","br":2,"k":"melee","mp":26,"wc":["spear"],"mul":2.2,"hits":3,"max":6,"rx":1.9,"fx":"slash_violet"},
+ {"id":"w2_31","line":"warrior","t":3,"n":"命喰らい","br":2,"k":"aoe","mp":26,"wc":["spear"],"mul":2.0,"hits":1,"max":6,"r":180,"off":80,"fx":"fire_flame_pillar","ls":0.1},
+ {"id":"w2_32","line":"warrior","t":3,"n":"闇の衣","br":2,"k":"buff","b":{"def":1.3,"drain":0.03},"dur":7200,"mp":26,"fx":"buff_blue"},
+ {"id":"w2_33","line":"warrior","t":3,"n":"影走り","br":2,"k":"move","mv":"dash","dist":210,"mp":10,"cd":1},
+ {"id":"w2_34","line":"warrior","t":3,"n":"黒槍士の心得","br":2,"k":"pass","p":{"crit":0.08,"atk":0.1},"mx":10},
+ {"id":"w2_40","line":"warrior","t":4,"n":"冥府の槍","br":2,"k":"big","mp":38,"wc":["spear"],"mul":3.0,"hits":3,"max":10,"rng":520,"fx":"water_water_dragon"},
+ {"id":"w2_41","line":"warrior","t":4,"n":"冥界の門","br":2,"k":"screen","mp":48,"wc":["spear"],"mul":2.6,"hits":4,"max":15,"fx":"wood_vine","fx2":"fire_flame_pillar","cd":20},
+ {"id":"w2_42","line":"warrior","t":4,"n":"冥獣召喚","br":2,"k":"sum","pj":"fire_fireball","mul":1.8,"dur":2400,"cd":60,"mp":42,"heal":0.01},
+ {"id":"w2_43","line":"warrior","t":4,"n":"不死の誓い","br":2,"k":"buff","b":{"rev":1},"dur":10800,"mp":32,"fx":"buff_violet","cd":300},
+ {"id":"w2_44","line":"warrior","t":4,"n":"冥槍卿の心得","br":2,"k":"pass","p":{"atk":0.15,"mast":0.15},"mx":15},
+ {"id":"w2_45","line":"warrior","t":4,"n":"生命の契約","br":2,"k":"pass","p":{"hp":0.2,"drain":0.02},"mx":15},
+ {"id":"w2_50","line":"warrior","t":5,"n":"天冥・深淵槍","br":2,"k":"screen","mp":74,"wc":["spear"],"mul":3.6,"hits":6,"max":20,"fx":"water_water_dragon","fx2":"wood_vine","cd":45},
+ {"id":"w2_51","line":"warrior","t":5,"n":"天冥の覚醒","br":2,"k":"buff","b":{"atk":1.4,"drain":0.05},"dur":3600,"mp":38,"fx":"buff_gold","cd":180},
+ {"id":"w2_52","line":"warrior","t":5,"n":"天冥の極意","br":2,"k":"pass","p":{"atk":0.2,"hp":0.12},"mx":15},
+ {"id":"m0_20","line":"mage","t":2,"n":"炎の矢","br":0,"k":"proj","mp":14,"pj":"fire_fireball","mul":2.1,"c":1},
+ {"id":"m0_21","line":"mage","t":2,"n":"毒霧","br":0,"k":"aoe","mp":18,"mul":1.5,"hits":1,"max":8,"r":200,"off":110,"fx":"fire_flame_pillar","dot":0.4},
+ {"id":"m0_22","line":"mage","t":2,"n":"魔力増幅","br":0,"k":"buff","b":{"atk":1.25},"dur":7200,"mp":20,"fx":"buff_gold"},
+ {"id":"m0_23","line":"mage","t":2,"n":"炎毒の心得","br":0,"k":"pass","p":{"atk":0.12,"mast":0.15},"mx":10},
+ {"id":"m0_24","line":"mage","t":2,"n":"呪いの知識","br":0,"k":"pass","p":{"dot":0.3},"mx":10},
+ {"id":"m0_30","line":"mage","t":3,"n":"爆炎","br":0,"k":"aoe","mp":26,"mul":2.4,"hits":1,"max":8,"r":220,"off":120,"fx":"fire_flame_pillar","dot":0.3},
+ {"id":"m0_31","line":"mage","t":3,"n":"毒沼","br":0,"k":"ground","mp":26,"mul":1.4,"hits":2,"max":8,"r":300,"fx":"wood_vine","dot":0.5},
+ {"id":"m0_32","line":"mage","t":3,"n":"炎の衣","br":0,"k":"buff","b":{"barr":3},"dur":2400,"mp":26,"fx":"buff_blue","cd":30},
+ {"id":"m0_33","line":"mage","t":3,"n":"遠転移","br":0,"k":"move","mv":"blink","dist":260,"mp":10,"cd":1},
+ {"id":"m0_34","line":"mage","t":3,"n":"炎毒導師の心得","br":0,"k":"pass","p":{"atk":0.1,"crit":0.05},"mx":10},
+ {"id":"m0_40","line":"mage","t":4,"n":"毒炎の大爆発","br":0,"k":"ground","mp":38,"mul":2.4,"hits":3,"max":12,"r":420,"fx":"fire_fire_dragon","dot":0.6},
+ {"id":"m0_41","line":"mage","t":4,"n":"流星の火","br":0,"k":"screen","mp":48,"mul":2.6,"hits":4,"max":15,"fx":"fire_fire_dragon","fx2":"fire_fireball","cd":25},
+ {"id":"m0_42","line":"mage","t":4,"n":"炎の精霊","br":0,"k":"sum","pj":"fire_fireball","mul":1.9,"dur":2400,"cd":60,"mp":42},
+ {"id":"m0_43","line":"mage","t":4,"n":"魔力暴走","br":0,"k":"buff","b":{"atk":1.35},"dur":2400,"mp":32,"fx":"buff_gold","cd":120},
+ {"id":"m0_44","line":"mage","t":4,"n":"焔毒の心得","br":0,"k":"pass","p":{"atk":0.15,"dot":0.3},"mx":15},
+ {"id":"m0_45","line":"mage","t":4,"n":"魔力の泉","br":0,"k":"pass","p":{"mp":0.25},"mx":15},
+ {"id":"m0_50","line":"mage","t":5,"n":"天焔・終焉の業火","br":0,"k":"screen","mp":74,"mul":3.6,"hits":6,"max":20,"fx":"fire_fire_dragon","fx2":"fire_flame_pillar","cd":45,"dot":0.5},
+ {"id":"m0_51","line":"mage","t":5,"n":"天焔の覚醒","br":0,"k":"buff","b":{"atk":1.45},"dur":3600,"mp":38,"fx":"buff_gold","cd":180},
+ {"id":"m0_52","line":"mage","t":5,"n":"天焔の極意","br":0,"k":"pass","p":{"atk":0.2,"dot":0.3},"mx":15},
+ {"id":"m1_20","line":"mage","t":2,"n":"氷の礫","br":1,"k":"proj","mp":14,"pj":"water_water_ball","mul":1.9,"c":1,"frz":40},
+ {"id":"m1_21","line":"mage","t":2,"n":"凍てつく息","br":1,"k":"aoe","mp":18,"mul":1.4,"hits":1,"max":8,"r":200,"off":110,"fx":"water_wave","frz":150},
+ {"id":"m1_22","line":"mage","t":2,"n":"雷の加護","br":1,"k":"buff","b":{"atk":1.25},"dur":7200,"mp":20,"fx":"buff_gold"},
+ {"id":"m1_23","line":"mage","t":2,"n":"氷雷の心得","br":1,"k":"pass","p":{"atk":0.12,"mast":0.15},"mx":10},
+ {"id":"m1_24","line":"mage","t":2,"n":"冷気の知識","br":1,"k":"pass","p":{"frz":0.4},"mx":10},
+ {"id":"m1_30","line":"mage","t":3,"n":"連鎖雷","br":1,"k":"chain","mp":26,"mul":2.2,"hits":1,"max":6,"r":320,"fx":"metal_blades"},
+ {"id":"m1_31","line":"mage","t":3,"n":"氷柱落とし","br":1,"k":"aoe","mp":26,"mul":2.2,"hits":1,"max":8,"r":220,"off":120,"fx":"water_wave","frz":90},
+ {"id":"m1_32","line":"mage","t":3,"n":"魔力の守り","br":1,"k":"buff","b":{"mpsh":0.5},"dur":7200,"mp":26,"fx":"buff_blue"},
+ {"id":"m1_33","line":"mage","t":3,"n":"遠転移","br":1,"k":"move","mv":"blink","dist":260,"mp":10,"cd":1},
+ {"id":"m1_34","line":"mage","t":3,"n":"氷雷導師の心得","br":1,"k":"pass","p":{"atk":0.1,"crit":0.05},"mx":10},
+ {"id":"m1_40","line":"mage","t":4,"n":"雷嵐","br":1,"k":"screen","mp":48,"mul":2.0,"hits":4,"max":15,"fx":"metal_blades","fx2":"water_wave","frz":90},
+ {"id":"m1_41","line":"mage","t":4,"n":"氷の嵐","br":1,"k":"ground","mp":38,"mul":2.4,"hits":4,"max":12,"r":400,"fx":"water_wave","frz":120,"cd":12},
+ {"id":"m1_42","line":"mage","t":4,"n":"氷の精霊","br":1,"k":"sum","pj":"water_water_ball","mul":1.7,"dur":2400,"cd":60,"mp":42,"frz":30},
+ {"id":"m1_43","line":"mage","t":4,"n":"魔力暴走","br":1,"k":"buff","b":{"atk":1.35},"dur":2400,"mp":32,"fx":"buff_gold","cd":120},
+ {"id":"m1_44","line":"mage","t":4,"n":"氷雷の極み","br":1,"k":"pass","p":{"atk":0.15,"crit":0.08},"mx":15},
+ {"id":"m1_45","line":"mage","t":4,"n":"魔力の泉","br":1,"k":"pass","p":{"mp":0.25},"mx":15},
+ {"id":"m1_50","line":"mage","t":5,"n":"天氷・絶対零度","br":1,"k":"screen","mp":74,"mul":3.4,"hits":6,"max":20,"fx":"water_wave","fx2":"water_water_ball","cd":45,"frz":180},
+ {"id":"m1_51","line":"mage","t":5,"n":"天氷の覚醒","br":1,"k":"buff","b":{"atk":1.45},"dur":3600,"mp":38,"fx":"buff_gold","cd":180},
+ {"id":"m1_52","line":"mage","t":5,"n":"天氷の極意","br":1,"k":"pass","p":{"atk":0.2,"frz":0.3},"mx":15},
+ {"id":"m2_20","line":"mage","t":2,"n":"聖なる矢","br":2,"k":"proj","mp":14,"pj":"metal_crescent","mul":1.9,"c":1},
+ {"id":"m2_21","line":"mage","t":2,"n":"癒しの光","br":2,"k":"buff","b":{},"dur":60,"mp":20,"fx":"buff_gold","cd":4,"heal":0.35},
+ {"id":"m2_22","line":"mage","t":2,"n":"聖なる輝き","br":2,"k":"aoe","mp":18,"mul":1.6,"hits":1,"max":6,"r":170,"off":90,"fx":"water_wave"},
+ {"id":"m2_23","line":"mage","t":2,"n":"祈りの心得","br":2,"k":"pass","p":{"mp":0.15,"atk":0.1},"mx":10},
+ {"id":"m2_24","line":"mage","t":2,"n":"慈愛の心","br":2,"k":"pass","p":{"heal":0.4},"mx":10},
+ {"id":"m2_30","line":"mage","t":3,"n":"祝福","br":2,"k":"buff","b":{"exp":1.3,"atk":1.15},"dur":10800,"mp":26,"fx":"buff_gold"},
+ {"id":"m2_31","line":"mage","t":3,"n":"聖なる障壁","br":2,"k":"buff","b":{"barr":4},"dur":2400,"mp":26,"fx":"buff_blue","cd":30},
+ {"id":"m2_32","line":"mage","t":3,"n":"裁きの光","br":2,"k":"ground","mp":26,"mul":2.2,"hits":2,"max":8,"r":300,"fx":"metal_sword_ring"},
+ {"id":"m2_33","line":"mage","t":3,"n":"遠転移","br":2,"k":"move","mv":"blink","dist":260,"mp":10,"cd":1},
+ {"id":"m2_34","line":"mage","t":3,"n":"祈祷師の心得","br":2,"k":"pass","p":{"atk":0.1,"def":0.1},"mx":10},
+ {"id":"m2_40","line":"mage","t":4,"n":"天使の裁き","br":2,"k":"screen","mp":48,"mul":2.6,"hits":4,"max":15,"fx":"metal_sword_ring","fx2":"water_wave","cd":25},
+ {"id":"m2_41","line":"mage","t":4,"n":"天使召喚","br":2,"k":"sum","pj":"metal_crescent","mul":1.8,"dur":2400,"cd":60,"mp":42,"heal":0.02},
+ {"id":"m2_42","line":"mage","t":4,"n":"復活の祈り","br":2,"k":"buff","b":{"rev":1},"dur":10800,"mp":32,"fx":"buff_violet","cd":300},
+ {"id":"m2_43","line":"mage","t":4,"n":"大司祭の加護","br":2,"k":"buff","b":{"atk":1.25,"def":1.3},"dur":3600,"mp":32,"fx":"buff_gold","cd":120},
+ {"id":"m2_44","line":"mage","t":4,"n":"大司祭の心得","br":2,"k":"pass","p":{"atk":0.15,"mp":0.2},"mx":15},
+ {"id":"m2_45","line":"mage","t":4,"n":"聖域","br":2,"k":"pass","p":{"def":0.15,"hp":0.1},"mx":15},
+ {"id":"m2_50","line":"mage","t":5,"n":"天司祭・神罰","br":2,"k":"screen","mp":74,"mul":3.4,"hits":6,"max":20,"fx":"metal_sword_ring","fx2":"water_wave","cd":45},
+ {"id":"m2_51","line":"mage","t":5,"n":"天司祭の祝祷","br":2,"k":"buff","b":{"exp":1.5,"atk":1.3},"dur":7200,"mp":38,"fx":"buff_gold","cd":300},
+ {"id":"m2_52","line":"mage","t":5,"n":"天司祭の極意","br":2,"k":"pass","p":{"atk":0.2,"heal":0.3},"mx":15},
+ {"id":"a0_20","line":"archer","t":2,"n":"速射","br":0,"k":"proj","mp":14,"wc":["bow"],"pj":"arrow","mul":1.1,"c":3},
+ {"id":"a0_21","line":"archer","t":2,"n":"矢の雨","br":0,"k":"ground","mp":18,"wc":["bow"],"mul":1.4,"hits":2,"max":8,"r":320,"fx":"wood_leaf"},
+ {"id":"a0_22","line":"archer","t":2,"n":"速射の心得","br":0,"k":"buff","b":{"aspd":1.4},"dur":7200,"mp":20,"fx":"buff_gold"},
+ {"id":"a0_23","line":"archer","t":2,"n":"弓の極み","br":0,"k":"pass","p":{"atk":0.12,"mast":0.15},"mx":10},
+ {"id":"a0_24","line":"archer","t":2,"n":"狩人の勘","br":0,"k":"pass","p":{"crit":0.08},"mx":10},
+ {"id":"a0_30","line":"archer","t":3,"n":"爆裂矢","br":0,"k":"proj","mp":22,"wc":["bow"],"pj":"fire_fireball","mul":2.6,"c":1,"pr":3},
+ {"id":"a0_31","line":"archer","t":3,"n":"連射","br":0,"k":"proj","mp":22,"wc":["bow"],"pj":"arrow","mul":1.1,"c":5},
+ {"id":"a0_32","line":"archer","t":3,"n":"鷹の召喚","br":0,"k":"sum","pj":"arrow","mul":1.5,"dur":2400,"cd":60,"mp":34},
+ {"id":"a0_33","line":"archer","t":3,"n":"空中跳び","br":0,"k":"move","mv":"jump","dist":0,"mp":10,"cd":1},
+ {"id":"a0_34","line":"archer","t":3,"n":"野伏の心得","br":0,"k":"pass","p":{"atk":0.1,"aspd":0.1},"mx":10},
+ {"id":"a0_40","line":"archer","t":4,"n":"嵐の矢","br":0,"k":"proj","mp":34,"wc":["bow"],"pj":"arrow","mul":1.0,"c":8},
+ {"id":"a0_41","line":"archer","t":4,"n":"天穿つ矢雨","br":0,"k":"screen","mp":48,"wc":["bow"],"mul":2.4,"hits":5,"max":15,"fx":"wood_leaf","fx2":"metal_crescent","cd":25},
+ {"id":"a0_42","line":"archer","t":4,"n":"火の鳥召喚","br":0,"k":"sum","pj":"fire_fireball","mul":2.2,"dur":2400,"cd":60,"mp":42},
+ {"id":"a0_43","line":"archer","t":4,"n":"弓聖の集中","br":0,"k":"buff","b":{"atk":1.3,"crit":0.12},"dur":2400,"mp":32,"fx":"buff_gold","cd":120},
+ {"id":"a0_44","line":"archer","t":4,"n":"弓聖の心得","br":0,"k":"pass","p":{"atk":0.15,"crit":0.08},"mx":15},
+ {"id":"a0_45","line":"archer","t":4,"n":"回避の極み","br":0,"k":"pass","p":{"eva":0.1},"mx":15},
+ {"id":"a0_50","line":"archer","t":5,"n":"天弓・流星群","br":0,"k":"screen","mp":74,"wc":["bow"],"mul":3.4,"hits":6,"max":20,"fx":"metal_crescent","fx2":"wood_leaf","cd":45},
+ {"id":"a0_51","line":"archer","t":5,"n":"天弓の覚醒","br":0,"k":"buff","b":{"aspd":1.5,"atk":1.25},"dur":3600,"mp":38,"fx":"buff_gold","cd":180},
+ {"id":"a0_52","line":"archer","t":5,"n":"天弓の極意","br":0,"k":"pass","p":{"atk":0.2,"crit":0.08},"mx":15},
+ {"id":"a1_20","line":"archer","t":2,"n":"貫通矢","br":1,"k":"proj","mp":14,"wc":["crossbow"],"pj":"bolt","mul":2.4,"c":1,"pr":6},
+ {"id":"a1_21","line":"archer","t":2,"n":"強弩撃ち","br":1,"k":"proj","mp":14,"wc":["crossbow"],"pj":"bolt","mul":2.2,"c":1,"pr":2},
+ {"id":"a1_22","line":"archer","t":2,"n":"炸裂ボルト","br":1,"k":"aoe","mp":18,"wc":["crossbow"],"mul":1.6,"hits":1,"max":6,"r":160,"off":200,"fx":"fire_flame_pillar"},
+ {"id":"a1_23","line":"archer","t":2,"n":"弩の極み","br":1,"k":"pass","p":{"atk":0.12,"mast":0.15},"mx":10},
+ {"id":"a1_24","line":"archer","t":2,"n":"狙撃の構え","br":1,"k":"pass","p":{"crit":0.1},"mx":10},
+ {"id":"a1_30","line":"archer","t":3,"n":"三連貫通","br":1,"k":"proj","mp":22,"wc":["crossbow"],"pj":"bolt","mul":1.6,"c":3,"pr":5},
+ {"id":"a1_31","line":"archer","t":3,"n":"氷の弩霊","br":1,"k":"sum","pj":"water_water_ball","mul":1.6,"dur":2400,"cd":60,"mp":34,"frz":40},
+ {"id":"a1_32","line":"archer","t":3,"n":"集中照準","br":1,"k":"buff","b":{"crit":0.18,"atk":1.15},"dur":7200,"mp":26,"fx":"buff_violet"},
+ {"id":"a1_33","line":"archer","t":3,"n":"後方跳躍","br":1,"k":"move","mv":"back","dist":220,"mp":10,"cd":1},
+ {"id":"a1_34","line":"archer","t":3,"n":"狙撃手の心得","br":1,"k":"pass","p":{"atk":0.1,"crit":0.05},"mx":10},
+ {"id":"a1_40","line":"archer","t":4,"n":"貫穿の一矢","br":1,"k":"proj","mp":34,"wc":["crossbow"],"pj":"bolt","mul":4.6,"c":1,"pr":10,"cd":6},
+ {"id":"a1_41","line":"archer","t":4,"n":"破片の矢","br":1,"k":"proj","mp":34,"wc":["crossbow"],"pj":"bolt","mul":2.2,"c":2,"pr":6},
+ {"id":"a1_42","line":"archer","t":4,"n":"天墜の雨","br":1,"k":"screen","mp":48,"wc":["crossbow"],"mul":2.4,"hits":5,"max":15,"fx":"metal_crescent","fx2":"water_wave","cd":25},
+ {"id":"a1_43","line":"archer","t":4,"n":"弩聖の構え","br":1,"k":"buff","b":{"atk":1.35},"dur":2400,"mp":32,"fx":"buff_gold","cd":120},
+ {"id":"a1_44","line":"archer","t":4,"n":"弩聖の心得","br":1,"k":"pass","p":{"atk":0.15,"crit":0.08},"mx":15},
+ {"id":"a1_45","line":"archer","t":4,"n":"鋭い感覚","br":1,"k":"pass","p":{"eva":0.1,"crit":0.05},"mx":15},
+ {"id":"a1_50","line":"archer","t":5,"n":"天弩・極光矢","br":1,"k":"screen","mp":74,"wc":["crossbow"],"mul":3.4,"hits":6,"max":20,"fx":"metal_crescent","fx2":"metal_blades","cd":45},
+ {"id":"a1_51","line":"archer","t":5,"n":"天弩の覚醒","br":1,"k":"buff","b":{"atk":1.4,"crit":0.15},"dur":3600,"mp":38,"fx":"buff_gold","cd":180},
+ {"id":"a1_52","line":"archer","t":5,"n":"天弩の極意","br":1,"k":"pass","p":{"atk":0.2,"crit":0.08},"mx":15},
+ {"id":"a2_20","line":"archer","t":2,"n":"古弓三連","br":2,"k":"proj","mp":14,"wc":["bow"],"pj":"arrow","mul":1.3,"c":3},
+ {"id":"a2_21","line":"archer","t":2,"n":"遺物の矢","br":2,"k":"proj","mp":14,"wc":["bow"],"pj":"arrow","mul":2.0,"c":1},
+ {"id":"a2_22","line":"archer","t":2,"n":"遺物解放","br":2,"k":"aoe","mp":18,"wc":["bow"],"mul":2.8,"hits":1,"max":8,"r":220,"off":120,"fx":"wood_tree","gu":30},
+ {"id":"a2_23","line":"archer","t":2,"n":"古弓の心得","br":2,"k":"pass","p":{"atk":0.12,"mast":0.15},"mx":10},
+ {"id":"a2_24","line":"archer","t":2,"n":"遺物の共鳴","br":2,"k":"pass","p":{"gauge":0.5},"mx":10},
+ {"id":"a2_30","line":"archer","t":3,"n":"追跡の足取り","br":2,"k":"buff","b":{"spd":1.35,"atk":1.12},"dur":7200,"mp":26,"fx":"buff_blue"},
+ {"id":"a2_31","line":"archer","t":3,"n":"呪縛の矢","br":2,"k":"proj","mp":22,"wc":["bow"],"pj":"arrow","mul":1.8,"c":2,"dot":0.35},
+ {"id":"a2_32","line":"archer","t":3,"n":"遺物の嵐","br":2,"k":"ground","mp":26,"wc":["bow"],"mul":2.2,"hits":3,"max":8,"r":320,"fx":"wood_leaf","gu":30},
+ {"id":"a2_33","line":"archer","t":3,"n":"古の跳躍","br":2,"k":"move","mv":"jump","dist":0,"mp":10,"cd":1},
+ {"id":"a2_34","line":"archer","t":3,"n":"追跡者の心得","br":2,"k":"pass","p":{"atk":0.1,"spd":0.08},"mx":10},
+ {"id":"a2_40","line":"archer","t":4,"n":"遺物の大解放","br":2,"k":"screen","mp":48,"wc":["bow"],"mul":3.0,"hits":5,"max":15,"fx":"wood_tree","fx2":"wood_vine","gu":60,"cd":15},
+ {"id":"a2_41","line":"archer","t":4,"n":"遺物の守り手","br":2,"k":"sum","pj":"wood_leaf","mul":1.8,"dur":2400,"cd":60,"mp":42},
+ {"id":"a2_42","line":"archer","t":4,"n":"古弓・四連","br":2,"k":"proj","mp":34,"wc":["bow"],"pj":"arrow","mul":1.4,"c":4},
+ {"id":"a2_43","line":"archer","t":4,"n":"導き手の加護","br":2,"k":"buff","b":{"atk":1.3,"spd":1.2},"dur":2400,"mp":32,"fx":"buff_gold","cd":120},
+ {"id":"a2_44","line":"archer","t":4,"n":"導き手の心得","br":2,"k":"pass","p":{"atk":0.15,"crit":0.06},"mx":15},
+ {"id":"a2_45","line":"archer","t":4,"n":"遺物の真価","br":2,"k":"pass","p":{"gauge":0.5,"atk":0.08},"mx":15},
+ {"id":"a2_50","line":"archer","t":5,"n":"天導・古の審判","br":2,"k":"screen","mp":74,"wc":["bow"],"mul":3.4,"hits":6,"max":20,"fx":"wood_tree","fx2":"wood_leaf","cd":45},
+ {"id":"a2_51","line":"archer","t":5,"n":"天導の覚醒","br":2,"k":"buff","b":{"atk":1.4,"spd":1.2},"dur":3600,"mp":38,"fx":"buff_gold","cd":180},
+ {"id":"a2_52","line":"archer","t":5,"n":"天導の極意","br":2,"k":"pass","p":{"atk":0.2,"gauge":0.3},"mx":15},
+ {"id":"t0_20","line":"thief","t":2,"n":"三連投げ","br":0,"k":"proj","mp":14,"wc":["shuriken"],"pj":"shuriken","mul":1.2,"c":3},
+ {"id":"t0_21","line":"thief","t":2,"n":"手裏剣の雨","br":0,"k":"ground","mp":18,"wc":["shuriken"],"mul":1.3,"hits":3,"max":6,"r":300,"fx":"metal_crescent"},
+ {"id":"t0_22","line":"thief","t":2,"n":"影の眼","br":0,"k":"buff","b":{"crit":0.22},"dur":7200,"mp":20,"fx":"buff_violet"},
+ {"id":"t0_23","line":"thief","t":2,"n":"投擲の心得","br":0,"k":"pass","p":{"atk":0.12,"mast":0.15},"mx":10},
+ {"id":"t0_24","line":"thief","t":2,"n":"急所狙い","br":0,"k":"pass","p":{"crit":0.1},"mx":10},
+ {"id":"t0_30","line":"thief","t":3,"n":"影の印","br":0,"k":"proj","mp":22,"wc":["shuriken"],"pj":"shuriken","mul":1.6,"c":2,"dot":0.3},
+ {"id":"t0_31","line":"thief","t":3,"n":"四方手裏剣","br":0,"k":"proj","mp":22,"wc":["shuriken"],"pj":"metal_crescent","mul":1.3,"c":4},
+ {"id":"t0_32","line":"thief","t":3,"n":"影分身","br":0,"k":"sum","pj":"shuriken","mul":1.5,"dur":2400,"cd":60,"mp":34},
+ {"id":"t0_33","line":"thief","t":3,"n":"遠影跳び","br":0,"k":"move","mv":"blink","dist":220,"mp":10,"cd":1},
+ {"id":"t0_34","line":"thief","t":3,"n":"隠れ投刃の心得","br":0,"k":"pass","p":{"atk":0.1,"eva":0.08},"mx":10},
+ {"id":"t0_40","line":"thief","t":4,"n":"夜嵐の手裏剣","br":0,"k":"proj","mp":34,"wc":["shuriken"],"pj":"shuriken","mul":1.2,"c":6},
+ {"id":"t0_41","line":"thief","t":4,"n":"夜刃・月光","br":0,"k":"screen","mp":48,"wc":["shuriken"],"mul":2.6,"hits":5,"max":15,"fx":"metal_crescent","fx2":"slash_violet","cd":25},
+ {"id":"t0_42","line":"thief","t":4,"n":"隠密","br":0,"k":"buff","b":{"eva":0.6},"dur":900,"mp":32,"fx":"buff_violet","cd":60},
+ {"id":"t0_43","line":"thief","t":4,"n":"夜刃王の覚悟","br":0,"k":"buff","b":{"atk":1.3,"crit":0.12},"dur":2400,"mp":32,"fx":"buff_gold","cd":120},
+ {"id":"t0_44","line":"thief","t":4,"n":"夜刃王の心得","br":0,"k":"pass","p":{"atk":0.15,"crit":0.08},"mx":15},
+ {"id":"t0_45","line":"thief","t":4,"n":"毒の刃","br":0,"k":"pass","p":{"dot":0.4},"mx":15},
+ {"id":"t0_50","line":"thief","t":5,"n":"天夜・千本桜","br":0,"k":"screen","mp":74,"wc":["shuriken"],"mul":3.4,"hits":6,"max":20,"fx":"metal_crescent","fx2":"metal_blades","cd":45},
+ {"id":"t0_51","line":"thief","t":5,"n":"天夜の覚醒","br":0,"k":"buff","b":{"atk":1.4,"crit":0.15},"dur":3600,"mp":38,"fx":"buff_gold","cd":180},
+ {"id":"t0_52","line":"thief","t":5,"n":"天夜の極意","br":0,"k":"pass","p":{"atk":0.2,"crit":0.08},"mx":15},
+ {"id":"t1_20","line":"thief","t":2,"n":"急所突き","br":1,"k":"melee","mp":14,"wc":["dagger"],"mul":1.9,"hits":2,"max":3,"rx":1.3,"fx":"slash_violet"},
+ {"id":"t1_21","line":"thief","t":2,"n":"金貨爆破","br":1,"k":"aoe","mp":18,"wc":["dagger"],"mul":3.0,"hits":1,"max":6,"r":180,"off":80,"fx":"fire_flame_pillar","gold":3},
+ {"id":"t1_22","line":"thief","t":2,"n":"影走り","br":1,"k":"move","mv":"dash","dist":210,"mp":8,"cd":1},
+ {"id":"t1_23","line":"thief","t":2,"n":"短剣の心得","br":1,"k":"pass","p":{"atk":0.12,"mast":0.15},"mx":10},
+ {"id":"t1_24","line":"thief","t":2,"n":"盗みの技","br":1,"k":"pass","p":{"gold":0.25},"mx":10},
+ {"id":"t1_30","line":"thief","t":3,"n":"影斬り","br":1,"k":"melee","mp":26,"wc":["dagger"],"mul":1.8,"hits":4,"max":5,"rx":1.5,"fx":"slash_violet"},
+ {"id":"t1_31","line":"thief","t":3,"n":"背後強襲","br":1,"k":"melee","mp":22,"wc":["dagger"],"mul":3.0,"hits":2,"max":3,"rx":2.6,"fx":"slash_double"},
+ {"id":"t1_32","line":"thief","t":3,"n":"影隠れ","br":1,"k":"buff","b":{"eva":0.45},"dur":900,"mp":26,"fx":"buff_violet","cd":60},
+ {"id":"t1_33","line":"thief","t":3,"n":"影の名手の心得","br":1,"k":"pass","p":{"atk":0.1,"crit":0.06},"mx":10},
+ {"id":"t1_34","line":"thief","t":3,"n":"財宝の嗅覚","br":1,"k":"pass","p":{"gold":0.25},"mx":10},
+ {"id":"t1_40","line":"thief","t":4,"n":"影王の乱舞","br":1,"k":"ground","mp":38,"wc":["dagger"],"mul":2.4,"hits":5,"max":10,"r":320,"fx":"metal_blades"},
+ {"id":"t1_41","line":"thief","t":4,"n":"金貨の雨","br":1,"k":"screen","mp":48,"wc":["dagger"],"mul":3.0,"hits":5,"max":15,"fx":"metal_crescent","fx2":"earth_pebble","gold":6,"cd":25},
+ {"id":"t1_42","line":"thief","t":4,"n":"影の分身","br":1,"k":"sum","pj":"metal_crescent","mul":1.7,"dur":2400,"cd":60,"mp":42},
+ {"id":"t1_43","line":"thief","t":4,"n":"影王の構え","br":1,"k":"buff","b":{"atk":1.3,"crit":0.1},"dur":2400,"mp":32,"fx":"buff_gold","cd":120},
+ {"id":"t1_44","line":"thief","t":4,"n":"影王の心得","br":1,"k":"pass","p":{"atk":0.15,"crit":0.06},"mx":15},
+ {"id":"t1_45","line":"thief","t":4,"n":"強靭な影","br":1,"k":"pass","p":{"hp":0.15,"def":0.1},"mx":15},
+ {"id":"t1_50","line":"thief","t":5,"n":"天影・黄金乱舞","br":1,"k":"screen","mp":74,"wc":["dagger"],"mul":3.6,"hits":6,"max":20,"fx":"metal_blades","fx2":"earth_pebble","cd":45},
+ {"id":"t1_51","line":"thief","t":5,"n":"天影の覚醒","br":1,"k":"buff","b":{"atk":1.4,"eva":0.2},"dur":3600,"mp":38,"fx":"buff_gold","cd":180},
+ {"id":"t1_52","line":"thief","t":5,"n":"天影の極意","br":1,"k":"pass","p":{"atk":0.2,"gold":0.2},"mx":15},
+ {"id":"t2_20","line":"thief","t":2,"n":"双刃乱舞","br":2,"k":"melee","mp":14,"wc":["dagger"],"mul":0.9,"hits":6,"max":3,"rx":1.3,"fx":"slash_double"},
+ {"id":"t2_21","line":"thief","t":2,"n":"旋刃","br":2,"k":"aoe","mp":18,"wc":["dagger"],"mul":1.4,"hits":2,"max":6,"r":160,"off":40,"fx":"slash_double"},
+ {"id":"t2_22","line":"thief","t":2,"n":"刃の舞","br":2,"k":"buff","b":{"atk":1.15,"aspd":1.2},"dur":7200,"mp":20,"fx":"buff_gold"},
+ {"id":"t2_23","line":"thief","t":2,"n":"二刀の心得","br":2,"k":"pass","p":{"atk":0.12,"aspd":0.08},"mx":10},
+ {"id":"t2_24","line":"thief","t":2,"n":"身軽","br":2,"k":"pass","p":{"eva":0.08,"spd":0.1},"mx":10},
+ {"id":"t2_30","line":"thief","t":3,"n":"双刃旋風","br":2,"k":"ground","mp":26,"wc":["dagger"],"mul":1.7,"hits":4,"max":8,"r":260,"fx":"metal_blades"},
+ {"id":"t2_31","line":"thief","t":3,"n":"流血の刃","br":2,"k":"melee","mp":22,"wc":["dagger"],"mul":2.0,"hits":3,"max":4,"rx":1.4,"fx":"slash_violet","dot":0.4},
+ {"id":"t2_32","line":"thief","t":3,"n":"残影","br":2,"k":"sum","pj":"metal_crescent","mul":1.5,"dur":2400,"cd":60,"mp":34},
+ {"id":"t2_33","line":"thief","t":3,"n":"舞い上がり","br":2,"k":"move","mv":"jump","dist":0,"mp":10,"cd":1},
+ {"id":"t2_34","line":"thief","t":3,"n":"双刃の舞手の心得","br":2,"k":"pass","p":{"atk":0.1,"crit":0.06},"mx":10},
+ {"id":"t2_40","line":"thief","t":4,"n":"残像","br":2,"k":"buff","b":{"inv":1},"dur":300,"mp":32,"fx":"buff_gold","cd":60},
+ {"id":"t2_41","line":"thief","t":4,"n":"千刃","br":2,"k":"ground","mp":38,"wc":["dagger"],"mul":2.2,"hits":6,"max":10,"r":360,"fx":"metal_blades"},
+ {"id":"t2_42","line":"thief","t":4,"n":"命削りの一閃","br":2,"k":"screen","mp":48,"wc":["dagger"],"mul":3.4,"hits":4,"max":15,"fx":"slash_violet","fx2":"metal_blades","hpc":0.2,"cd":20},
+ {"id":"t2_43","line":"thief","t":4,"n":"双刃王の舞","br":2,"k":"buff","b":{"atk":1.3,"aspd":1.25},"dur":2400,"mp":32,"fx":"buff_gold","cd":120},
+ {"id":"t2_44","line":"thief","t":4,"n":"双刃王の心得","br":2,"k":"pass","p":{"atk":0.15,"aspd":0.08},"mx":15},
+ {"id":"t2_45","line":"thief","t":4,"n":"刃の極み","br":2,"k":"pass","p":{"crit":0.1},"mx":15},
+ {"id":"t2_50","line":"thief","t":5,"n":"天双・刃の嵐","br":2,"k":"screen","mp":74,"wc":["dagger"],"mul":3.4,"hits":8,"max":20,"fx":"metal_blades","fx2":"slash_double","cd":45},
+ {"id":"t2_51","line":"thief","t":5,"n":"天双の覚醒","br":2,"k":"buff","b":{"atk":1.4,"aspd":1.3},"dur":3600,"mp":38,"fx":"buff_gold","cd":180},
+ {"id":"t2_52","line":"thief","t":5,"n":"天双の極意","br":2,"k":"pass","p":{"atk":0.2,"eva":0.06},"mx":15},
+ {"id":"p0_20","line":"pirate","t":2,"n":"海竜の拳","br":0,"k":"melee","mp":14,"wc":["fist"],"mul":2.2,"hits":2,"max":4,"rx":1.6,"fx":"water_water_dragon"},
+ {"id":"p0_21","line":"pirate","t":2,"n":"海竜の加護","br":0,"k":"buff","b":{"spd":1.25,"atk":1.15},"dur":7200,"mp":20,"fx":"buff_blue"},
+ {"id":"p0_22","line":"pirate","t":2,"n":"連打・改","br":0,"k":"melee","mp":14,"wc":["fist"],"mul":1.2,"hits":4,"max":2,"rx":1.3,"fx":"slash_blue"},
+ {"id":"p0_23","line":"pirate","t":2,"n":"拳の心得","br":0,"k":"pass","p":{"atk":0.12,"mast":0.15},"mx":10},
+ {"id":"p0_24","line":"pirate","t":2,"n":"気の蓄え","br":0,"k":"pass","p":{"gauge":0.5},"mx":10},
+ {"id":"p0_30","line":"pirate","t":3,"n":"竜巻蹴り","br":0,"k":"aoe","mp":26,"wc":["fist"],"mul":1.9,"hits":2,"max":6,"r":180,"off":40,"fx":"water_wave"},
+ {"id":"p0_31","line":"pirate","t":3,"n":"海竜突進","br":0,"k":"move","mv":"dash","dist":260,"mp":10,"cd":1},
+ {"id":"p0_32","line":"pirate","t":3,"n":"気功解放","br":0,"k":"ground","mp":26,"wc":["fist"],"mul":2.6,"hits":3,"max":8,"r":300,"fx":"water_water_dragon","gu":50},
+ {"id":"p0_33","line":"pirate","t":3,"n":"波の衣","br":0,"k":"buff","b":{"def":1.3,"eva":0.1},"dur":7200,"mp":26,"fx":"buff_blue"},
+ {"id":"p0_34","line":"pirate","t":3,"n":"海竜拳士の心得","br":0,"k":"pass","p":{"atk":0.1,"hp":0.1},"mx":10},
+ {"id":"p0_40","line":"pirate","t":4,"n":"海竜覚醒","br":0,"k":"buff","b":{"atk":1.45,"spd":1.2},"dur":1800,"mp":32,"fx":"buff_gold","cd":90,"gu":100},
+ {"id":"p0_41","line":"pirate","t":4,"n":"怒涛の海竜拳","br":0,"k":"melee","mp":38,"wc":["fist"],"mul":2.6,"hits":5,"max":6,"rx":1.8,"fx":"water_water_dragon"},
+ {"id":"p0_42","line":"pirate","t":4,"n":"大海嘯","br":0,"k":"screen","mp":48,"wc":["fist"],"mul":2.6,"hits":5,"max":15,"fx":"water_wave","fx2":"water_water_dragon","cd":25},
+ {"id":"p0_43","line":"pirate","t":4,"n":"海竜の分身","br":0,"k":"sum","pj":"water_water_ball","mul":1.7,"dur":2400,"cd":60,"mp":42},
+ {"id":"p0_44","line":"pirate","t":4,"n":"海竜王の心得","br":0,"k":"pass","p":{"atk":0.15,"crit":0.06},"mx":15},
+ {"id":"p0_45","line":"pirate","t":4,"n":"荒波の体","br":0,"k":"pass","p":{"hp":0.2},"mx":15},
+ {"id":"p0_50","line":"pirate","t":5,"n":"天竜・海神拳","br":0,"k":"screen","mp":74,"wc":["fist"],"mul":3.6,"hits":6,"max":20,"fx":"water_water_dragon","fx2":"water_wave","cd":45},
+ {"id":"p0_51","line":"pirate","t":5,"n":"天竜の覚醒","br":0,"k":"buff","b":{"atk":1.45},"dur":3600,"mp":38,"fx":"buff_gold","cd":180},
+ {"id":"p0_52","line":"pirate","t":5,"n":"天竜の極意","br":0,"k":"pass","p":{"atk":0.2,"hp":0.1},"mx":15},
+ {"id":"p1_20","line":"pirate","t":2,"n":"二丁乱射","br":1,"k":"proj","mp":14,"wc":["gun"],"pj":"bullet","mul":1.1,"c":4},
+ {"id":"p1_21","line":"pirate","t":2,"n":"炸裂弾","br":1,"k":"aoe","mp":18,"wc":["gun"],"mul":1.6,"hits":1,"max":6,"r":150,"off":200,"fx":"fire_flame_pillar"},
+ {"id":"p1_22","line":"pirate","t":2,"n":"幸運の賽","br":1,"k":"buff","b":{"dice":1},"dur":3600,"mp":20,"fx":"buff_gold","cd":60},
+ {"id":"p1_23","line":"pirate","t":2,"n":"銃の心得","br":1,"k":"pass","p":{"atk":0.12,"mast":0.15},"mx":10},
+ {"id":"p1_24","line":"pirate","t":2,"n":"早撃ち","br":1,"k":"pass","p":{"aspd":0.1},"mx":10},
+ {"id":"p1_30","line":"pirate","t":3,"n":"目印弾","br":1,"k":"proj","mp":22,"wc":["gun"],"pj":"bullet","mul":1.8,"c":1,"dot":0.3},
+ {"id":"p1_31","line":"pirate","t":3,"n":"連装射撃","br":1,"k":"proj","mp":22,"wc":["gun"],"pj":"bullet","mul":1.0,"c":5},
+ {"id":"p1_32","line":"pirate","t":3,"n":"船員召喚","br":1,"k":"sum","pj":"bullet","mul":1.5,"dur":2400,"cd":60,"mp":34},
+ {"id":"p1_33","line":"pirate","t":3,"n":"後方ダッシュ","br":1,"k":"move","mv":"back","dist":220,"mp":10,"cd":1},
+ {"id":"p1_34","line":"pirate","t":3,"n":"二丁銃士の心得","br":1,"k":"pass","p":{"atk":0.1,"crit":0.05},"mx":10},
+ {"id":"p1_40","line":"pirate","t":4,"n":"船長の号令","br":1,"k":"buff","b":{"atk":1.3,"crit":0.1},"dur":2400,"mp":32,"fx":"buff_gold","cd":120},
+ {"id":"p1_41","line":"pirate","t":4,"n":"一斉砲撃","br":1,"k":"screen","mp":48,"wc":["gun"],"mul":2.6,"hits":5,"max":15,"fx":"fire_fireball","fx2":"earth_rock_burst","cd":25},
+ {"id":"p1_42","line":"pirate","t":4,"n":"艦船召喚","br":1,"k":"sum","pj":"fire_fireball","mul":2.2,"dur":1800,"cd":90,"mp":42},
+ {"id":"p1_43","line":"pirate","t":4,"n":"狙い撃ち・極","br":1,"k":"proj","mp":34,"wc":["gun"],"pj":"bullet","mul":4.4,"c":1,"pr":6,"cd":6},
+ {"id":"p1_44","line":"pirate","t":4,"n":"船長の心得","br":1,"k":"pass","p":{"atk":0.15,"crit":0.06},"mx":15},
+ {"id":"p1_45","line":"pirate","t":4,"n":"海の男","br":1,"k":"pass","p":{"hp":0.15,"def":0.1},"mx":15},
+ {"id":"p1_50","line":"pirate","t":5,"n":"天船・大艦隊","br":1,"k":"screen","mp":74,"wc":["gun"],"mul":3.4,"hits":6,"max":20,"fx":"fire_fireball","fx2":"earth_rock_burst","cd":45},
+ {"id":"p1_51","line":"pirate","t":5,"n":"天船の覚醒","br":1,"k":"buff","b":{"atk":1.4,"crit":0.12},"dur":3600,"mp":38,"fx":"buff_gold","cd":180},
+ {"id":"p1_52","line":"pirate","t":5,"n":"天船の極意","br":1,"k":"pass","p":{"atk":0.2,"crit":0.06},"mx":15},
+ {"id":"p2_20","line":"pirate","t":2,"n":"大砲撃ち","br":2,"k":"big","mp":18,"wc":["gun"],"mul":2.6,"hits":1,"max":6,"rng":420,"fx":"fire_fireball"},
+ {"id":"p2_21","line":"pirate","t":2,"n":"大砲連撃","br":2,"k":"big","mp":18,"wc":["gun"],"mul":1.6,"hits":2,"max":6,"rng":360,"fx":"fire_fireball"},
+ {"id":"p2_22","line":"pirate","t":2,"n":"おさる召喚","br":2,"k":"sum","pj":"earth_pebble","mul":1.3,"dur":3600,"cd":60,"mp":26},
+ {"id":"p2_23","line":"pirate","t":2,"n":"砲の心得","br":2,"k":"pass","p":{"atk":0.12,"mast":0.15},"mx":10},
+ {"id":"p2_24","line":"pirate","t":2,"n":"頑強な体","br":2,"k":"pass","p":{"hp":0.12,"def":0.1},"mx":10},
+ {"id":"p2_30","line":"pirate","t":3,"n":"炸裂砲","br":2,"k":"aoe","mp":26,"wc":["gun"],"mul":2.3,"hits":1,"max":8,"r":220,"off":160,"fx":"earth_rock_burst"},
+ {"id":"p2_31","line":"pirate","t":3,"n":"反動跳び","br":2,"k":"move","mv":"jump","dist":0,"mp":10,"cd":1},
+ {"id":"p2_32","line":"pirate","t":3,"n":"幸運の樽","br":2,"k":"buff","b":{"dice":1},"dur":3600,"mp":26,"fx":"buff_gold","cd":60},
+ {"id":"p2_33","line":"pirate","t":3,"n":"拡散弾","br":2,"k":"proj","mp":22,"wc":["gun"],"pj":"fire_fireball","mul":1.5,"c":3},
+ {"id":"p2_34","line":"pirate","t":3,"n":"砲撃士の心得","br":2,"k":"pass","p":{"atk":0.1,"crit":0.05},"mx":10},
+ {"id":"p2_40","line":"pirate","t":4,"n":"巨砲の一撃","br":2,"k":"big","mp":38,"wc":["gun"],"mul":3.0,"hits":3,"max":10,"rng":480,"fx":"fire_fire_dragon"},
+ {"id":"p2_41","line":"pirate","t":4,"n":"砲撃の嵐","br":2,"k":"screen","mp":48,"wc":["gun"],"mul":2.8,"hits":5,"max":15,"fx":"earth_rock_burst","fx2":"fire_fireball","cd":25},
+ {"id":"p2_42","line":"pirate","t":4,"n":"おさる大隊","br":2,"k":"sum","pj":"earth_pebble","mul":2.0,"dur":2400,"cd":60,"mp":42},
+ {"id":"p2_43","line":"pirate","t":4,"n":"大砲王の構え","br":2,"k":"buff","b":{"atk":1.35},"dur":2400,"mp":32,"fx":"buff_gold","cd":120},
+ {"id":"p2_44","line":"pirate","t":4,"n":"大砲王の心得","br":2,"k":"pass","p":{"atk":0.15,"crit":0.06},"mx":15},
+ {"id":"p2_45","line":"pirate","t":4,"n":"重装","br":2,"k":"pass","p":{"def":0.2},"mx":15},
+ {"id":"p2_50","line":"pirate","t":5,"n":"天砲・天地鳴動","br":2,"k":"screen","mp":74,"wc":["gun"],"mul":3.6,"hits":6,"max":20,"fx":"earth_rock_burst","fx2":"fire_fire_dragon","cd":45},
+ {"id":"p2_51","line":"pirate","t":5,"n":"天砲の覚醒","br":2,"k":"buff","b":{"atk":1.45},"dur":3600,"mp":38,"fx":"buff_gold","cd":180},
+ {"id":"p2_52","line":"pirate","t":5,"n":"天砲の極意","br":2,"k":"pass","p":{"atk":0.2,"def":0.1},"mx":15}];
 const SKB={};SKILLS.forEach(x=>SKB[x.id]=x);
-const BUFN={spd:'移動',atk:'攻撃',def:'防御',crit:'会心'};
-function skDesc(x){const L=P?slv(x):1;if(x.k==='buff')return `${Math.round(x.dur*(1+.05*(L-1))/60)}秒間、`+Object.entries(x.b).map(([k,v])=>k==='crit'?`クリティカル率+${Math.round(v*(1+.05*(L-1))*100)}%`:`${BUFN[k]}${Math.round((v-1)*(1+.04*(L-1))*100)}%アップ`).join('・');
- const kind={melee:'前方の敵',aoe:'前方の範囲',ground:'周囲の敵の足元から攻撃',screen:'画面内のすべての敵',proj:x.c>1?`${x.c}発の弾を飛ばし、当たった敵`:'弾を飛ばし、当たった敵',big:'前方へ突き進み、触れた敵'}[x.k];
- return `${kind}${x.max?`（最大${x.max}体）`:''}に威力${Math.round(x.mul*(P?skMul(x):1)*100)}%${x.hits>1?`×${x.hits}回`:''}${x.pr>1?`・${x.pr>9?'すべて':x.pr+'体'}貫通`:''}`}
+const BUFN={spd:'移動速度',atk:'攻撃',def:'防御',crit:'会心',aspd:'攻撃速度',exp:'経験値'};
+const PSN={atk:'攻撃',def:'被ダメージ軽減',crit:'クリティカル率',hp:'最大HP',mp:'最大MP',spd:'移動速度',mast:'最低ダメージ',aspd:'攻撃速度',eva:'回避率',dot:'持続ダメージ',frz:'凍結時間',gold:'獲得ゴル',heal:'回復量',gauge:'ゲージ増加',drain:'HP吸収'};
+function skDesc(x){const L=P?slv(x):1,cd=x.cd&&x.k!=='move'?`（再使用${x.cd}秒）`:'';
+ if(x.k==='pass'){const f=P?L/SKMAX(x):.1;return '常時：'+Object.entries(x.p).map(([k,v])=>`${PSN[k]||k}+${Math.round(v*f*1000)/10}%`).join('・')+`（最大で${Object.entries(x.p).map(([k,v])=>`+${Math.round(v*100)}%`).join('・')}）`}
+ if(x.k==='move')return {blink:`前方へ${x.dist}px瞬間移動`,dash:`前方へ素早く${x.dist}px突進`,back:`後ろへ${x.dist}px跳びのく`,jump:'空中でもう一段高く跳ぶ'}[x.mv];
+ if(x.k==='sum')return `${Math.round(x.dur/60)}秒間、お供を呼び出して近くの敵を自動で攻撃（威力${Math.round(x.mul*(P?skMul(x):1)*100)}%${x.frz?'・凍結':''}${x.heal?'・攻撃のたびにHP回復':''}）${cd}`;
+ if(x.k==='buff'){if(x.b.dice)return `賽を振り、${Math.round(x.dur/60)}秒間ランダムな強化（攻撃・防御・会心・経験値・移動のどれか／はずれもある）${cd}`;
+  const parts=Object.entries(x.b).map(([k,v])=>k==='crit'?`クリティカル率+${Math.round(v*(1+.03*(L-1))*100)}%`:k==='eva'?`回避率+${Math.round(Math.min(.8,v*(1+.03*(L-1)))*100)}%`:k==='drain'?`与ダメージの${Math.round(v*(1+.03*(L-1))*1000)/10}%をHP吸収`:k==='inv'?'ダメージを受けない':k==='rev'?'倒れても一度だけHP50%で復活':k==='barr'?`攻撃を${v}回まで防ぐ`:k==='mpsh'?`被ダメージの${Math.round(v*100)}%をMPで肩代わり`:`${BUFN[k]||k}${Math.round((v-1)*(1+.04*(L-1))*100)}%アップ`);
+  if(x.heal)parts.unshift(`HPを${Math.round(x.heal*(1+.03*(L-1))*100)}%回復`);return (x.dur>60?`${Math.round(x.dur*(1+.05*(L-1))/60)}秒間、`:'')+parts.join('・')+(x.gu?`（${(GTYPE()||['ゲージ'])[0]}${x.gu}消費）`:'')+cd}
+ const kind={melee:'前方の敵',aoe:'前方の範囲',ground:'周囲の敵の足元から攻撃',screen:'画面内のすべての敵',chain:'敵から敵へ連鎖する雷で',proj:x.c>1?`${x.c}発の弾を飛ばし、当たった敵`:'弾を飛ばし、当たった敵',big:'前方へ突き進み、触れた敵'}[x.k];
+ const ex=[x.pr>1?`${x.pr>9?'すべて':x.pr+'体'}貫通`:'',x.dot?'毒・出血の持続ダメージ':'',x.frz?'凍結させて止める':'',x.ls?`与ダメージの${Math.round(x.ls*100)}%をHP吸収`:'',x.gold?`ゴルを${x.gold}×Lv消費`:'',x.hpc?`HPを${Math.round(x.hpc*100)}%消費`:'',x.gu?((GTYPE()||[])[1]===10?'闘魂をすべて使い、1つにつき威力+12%':`${(GTYPE()||['ゲージ'])[0]}${x.gu}消費`):''].filter(Boolean).join('・');
+ return `${kind}${x.max>1?`（最大${x.max}体）`:''}に威力${Math.round(x.mul*(P?skMul(x):1)*100)}%${x.hits>1?`×${x.hits}回`:''}${ex?'・'+ex:''}${cd}`}
 const MS={"blob":{"w":71,"h":69,"ax":35,"ay":67,"n":7,"bw":31,"bh":30},"rabbit":{"w":74,"h":82,"ax":37,"ay":80,"n":7,"bw":33,"bh":36},"mush":{"w":90,"h":91,"ax":45,"ay":89,"n":7,"bw":41,"bh":40},"kabu":{"w":83,"h":82,"ax":42,"ay":80,"n":7,"bw":38,"bh":36},"flower":{"w":120,"h":100,"ax":60,"ay":98,"n":7,"bw":54,"bh":44},"mandra":{"w":82,"h":82,"ax":41,"ay":80,"n":7,"bw":37,"bh":36},"bee":{"w":84,"h":82,"ax":42,"ay":80,"n":7,"bw":37,"bh":36},"boar":{"w":134,"h":101,"ax":67,"ay":99,"n":7,"bw":61,"bh":44},"bat":{"w":140,"h":90,"ax":71,"ay":88,"n":7,"bw":64,"bh":38},"spider":{"w":130,"h":93,"ax":65,"ay":91,"n":7,"bw":59,"bh":40},"golem":{"w":186,"h":143,"ax":93,"ay":140,"n":7,"bw":85,"bh":62},"skel":{"w":101,"h":122,"ax":50,"ay":119,"n":7,"bw":45,"bh":54},"ghost":{"w":105,"h":104,"ax":52,"ay":102,"n":7,"bw":47,"bh":46}};
 const MOBS={
  blob:{n:'ぷるりん',lv:1,hp:15,exp:4,atk:5,gold:[1,6],spd:.55,dr:[['hp',.12]]},
@@ -581,7 +823,7 @@ function levelTo(t){t=Math.max(1,Math.min(200,Math.floor(t)||P.lv));if(t===P.lv)
   const sp=P.job==='beginner'?Math.max(0,P.lv-9)-Math.max(0,t-9):d*3;P.spt=Math.max(0,(P.spt||0)-sp);
   P.maxHp=Math.max(50,P.maxHp-d*(j.hp+2));P.maxMp=Math.max(10,P.maxMp-d*(j.mp+1));P.lv=t;P.hp=Math.min(P.hp,mhp());P.mp=Math.min(P.mp,mmp())}
  P.exp=0;msg(`Lv.${P.lv} になりました（デバッグ）`,'#ffd84a');if(P.jt<5&&P.lv>=JREQ[P.jt+1])msg('導き手のもとで転職ができます','#ffd84a');save()}
-function setJob(job,jt,br){if(!LINES[job])return;jt=job==='beginner'?0:Math.max(1,Math.min(5,jt|0));P.job=job;P.jt=jt;P.br=jt>=2?(br|0):null;skT=null;
+function setJob(job,jt,br){if(!LINES[job])return;SUMS.length=0;GA.v=0;jt=job==='beginner'?0:Math.max(1,Math.min(5,jt|0));P.job=job;P.jt=jt;P.br=jt>=2?(br|0):null;skT=null;
  if(P.eq.weapon&&!jobOk(P.eq.weapon)){if(P.bag.length<BAGMAX)P.bag.push(P.eq.weapon);P.eq.weapon=null}if(!P.eq.weapon&&STARTW[job])P.eq.weapon=rollWeapon(STARTW[job]);
  if(P.eq.shield&&!shieldOk()){if(P.bag.length<BAGMAX)P.bag.push(P.eq.shield);P.eq.shield=null}if(job==='beginner')P.sk=['stone','haste',null,null];else bestSlots();refreshPad();msg(`${jobName()}（${jt}次）に変更しました（デバッグ）`,'#ffd84a');save()}
 function setGold(g){P.gold=Math.max(0,Math.min(999999999,Math.floor(g)||0));save()}
@@ -747,7 +989,7 @@ const canEquip=it=>P.lv>=itLv(it)&&jobOk(it)&&(it.t!=='a'||ARM[it.b].slot!=='shi
 const eqs=()=>Object.values(P.eq||{}).filter(Boolean);
 const eqSum=k=>eqs().reduce((a,it)=>a+itStat(it,k),0);
 const es=k=>P[k]+eqSum(k);
-const mhp=()=>P.maxHp+eqSum('hp'),mmp=()=>P.maxMp+eqSum('mp');
+const mhp=()=>Math.round((P.maxHp+eqSum('hp'))*(1+PSV('hp'))),mmp=()=>Math.round((P.maxMp+eqSum('mp'))*(1+PSV('mp')));
 const curW=()=>P.eq&&P.eq.weapon?WEAP[P.eq.weapon.b]:FIST;
 const wname=()=>P.eq&&P.eq.weapon?itName(P.eq.weapon)+(P.eq.weapon.up?' +'+P.eq.weapon.up:''):'素手';
 const itPrice=it=>it.t==='w'?wPrice(WEAP[it.b]):120+(it.tier+1)**2*220;
@@ -755,12 +997,14 @@ const sellPrice=it=>Math.floor(itPrice(it)/4)+it.bon*15+(it.up||0)*100;
 const STARTW={warrior:'onehand_0',mage:'staff_0',archer:'bow_0',thief:'dagger_0',pirate:'gun_0'};
 function ensureEq(){if(P.eq)return;P.eq={};P.bag=[];if(STARTW[P.job]){const w=rollWeapon(STARTW[P.job]);w.up=Math.min(14,P.wlv||0);P.eq.weapon=w}}
 const OLDW={sword:'onehand_0',axe:'hammer_0',spear:'spear_0',hammer:'hammer_1',battle_axe:'hammer_2',polearm:'spear_1',staff:'staff_0',crystal_staff:'staff_1',star_wand:'staff_2',spellbook:'staff_3',orb_wand:'mace_0',bow:'bow_0',bow2:'bow_1',bow3:'bow_2',claw:'shuriken_0',claw2:'shuriken_2',dagger:'dagger_0',dagger2:'dagger_2'};
-const SKMAX=x=>x.t?20:10,slv=x=>(P.slv&&P.slv[x.id])||1,skMul=x=>1+.08*(slv(x)-1),skMp=x=>Math.round(x.mp*(1+.03*(slv(x)-1)));
+const SKMAX=x=>x.mx||(x.t>=5?10:x.t>=4?30:x.t>=2?20:10),slv=x=>(P.slv&&P.slv[x.id])||1,skMul=x=>1+.08*(slv(x)-1),skMp=x=>Math.round(x.mp*(1+.03*(slv(x)-1)));
 const skBrOk=x=>{if(x.line==='beginner'||x.t<2)return true;if(x.br!=null)return P.br===x.br;return !x.wc||x.wc.some(c=>jWC().includes(c))};
+let _psT=-1,_ps={};function PSV(k){if(!P)return 0;if(_psT!==time){_psT=time;_ps={};for(const x of learned())if(x.k==='pass'){const f=slv(x)/SKMAX(x);for(const kk in x.p)_ps[kk]=(_ps[kk]||0)+x.p[kk]*f}}return _ps[k]||0}
+const CDS={},SUMS=[],GA={v:0};const GTYPE=()=>P&&P.jt>=2?({warrior0:['闘魂',10],archer2:['遺物',100],pirate0:['気',100]})[P.job+(P.br||0)]:null;
 const learned=()=>SKILLS.filter(x=>x.line==='beginner'||x.line===P.job&&x.t<=P.jt&&skBrOk(x));
-function bestSlots(){const own=learned().filter(x=>x.line===P.job);const atk=own.filter(x=>x.k!=='buff'&&!skWhy(x)).sort((a,b)=>b.t-a.t),bf=own.filter(x=>x.k==='buff').sort((a,b)=>b.t-a.t);const pick=[...atk.slice(0,3),...bf.slice(0,1)];for(const x of [...atk.slice(3),{id:'haste'},{id:'stone'}])if(pick.length<4)pick.push(x);P.sk=pick.slice(0,4).map(x=>x.id)}
+function bestSlots(){const own=learned().filter(x=>x.line===P.job);const atk=own.filter(x=>!['buff','pass','move','sum'].includes(x.k)&&!skWhy(x)&&!x.gu&&!x.cd).sort((a,b)=>b.t-a.t),bf=own.filter(x=>x.k==='buff'&&!x.cd).sort((a,b)=>b.t-a.t);const pick=[...atk.slice(0,3),...bf.slice(0,1)];for(const x of [...atk.slice(3),{id:'haste'},{id:'stone'}])if(pick.length<4)pick.push(x);P.sk=pick.slice(0,4).map(x=>x.id)}
 function autoSlots(){P.sk=(P.sk||[]).slice(0,4);while(P.sk.length<4)P.sk.push(null);for(const x of learned().slice().reverse()){if(P.sk.includes(x.id))continue;const i=P.sk.indexOf(null);if(i<0)break;P.sk[i]=x.id}}
-function migrate(){if(P.job!=='beginner'&&P.jt>=2&&P.br==null){const wc=P.eq&&P.eq.weapon?WEAP[P.eq.weapon.b].wc:null;const i=BR[P.job].findIndex(b=>b.wc.includes(wc));P.br=i<0?0:i}P.key=P.key||{};P.sq=P.sq||{};P.ek=P.ek||{};P.opt=P.opt||{ahp:0,amp:0};if(P.tut==null)P.tut=99;if(!P.qs){P.qs={0:{i:P.q>=2?3:P.q>=1?1:0,a:false,c:0}}}P.inv=P.inv||{};IKEYS.forEach(k=>{if(P.inv[k]==null)P.inv[k]=0});if(P.spt==null){P.slv=P.slv||{};P.spt=P.job==='beginner'?Math.max(0,P.lv-9):21+3*Math.max(0,P.lv-30)}if(!P.slv)P.slv={};if(!P.mv){P.map=MIG[P.map]??0;const v={};for(const k in P.vis||{})if(MIG[k]!=null)v[MIG[k]]=1;P.vis=v;P.town=P.vis[5]&&P.map>=5?5:0;P.mv=2}if(P.jt==null)P.jt=P.job==='beginner'?0:1;const fix=it=>{if(!it||it.t!=='w'||WEAP[it.b])return it;if(OLDW[it.b]){it.b=OLDW[it.b];it.st.atk=Math.max(it.st.atk,WEAP[it.b].atk);return it}return null};
+function migrate(){{let rf=0;for(const id in (P.slv||{}))if(!SKB[id]){rf+=Math.max(0,P.slv[id]-1);delete P.slv[id]}if(rf){P.spt=(P.spt||0)+rf;P._rf=rf}if(P.sk&&P.sk.some(id=>id&&!SKB[id])){P.sk=P.sk.map(id=>SKB[id]?id:null);if(P.job!=='beginner')bestSlots();else P.sk=['stone','haste',null,null]}}if(P.job!=='beginner'&&P.jt>=2&&P.br==null){const wc=P.eq&&P.eq.weapon?WEAP[P.eq.weapon.b].wc:null;const i=BR[P.job].findIndex(b=>b.wc.includes(wc));P.br=i<0?0:i}P.key=P.key||{};P.sq=P.sq||{};P.ek=P.ek||{};P.opt=P.opt||{ahp:0,amp:0};if(P.tut==null)P.tut=99;if(!P.qs){P.qs={0:{i:P.q>=2?3:P.q>=1?1:0,a:false,c:0}}}P.inv=P.inv||{};IKEYS.forEach(k=>{if(P.inv[k]==null)P.inv[k]=0});if(P.spt==null){P.slv=P.slv||{};P.spt=P.job==='beginner'?Math.max(0,P.lv-9):21+3*Math.max(0,P.lv-30)}if(!P.slv)P.slv={};if(!P.mv){P.map=MIG[P.map]??0;const v={};for(const k in P.vis||{})if(MIG[k]!=null)v[MIG[k]]=1;P.vis=v;P.town=P.vis[5]&&P.map>=5?5:0;P.mv=2}if(P.jt==null)P.jt=P.job==='beginner'?0:1;const fix=it=>{if(!it||it.t!=='w'||WEAP[it.b])return it;if(OLDW[it.b]){it.b=OLDW[it.b];it.st.atk=Math.max(it.st.atk,WEAP[it.b].atk);return it}return null};
  P.bag=(P.bag||[]).map(fix).filter(Boolean);for(const k in P.eq)P.eq[k]=fix(P.eq[k]);if(P.eq.weapon&&!jobOk(P.eq.weapon)){P.bag.push(P.eq.weapon);P.eq.weapon=null}
  if(P.eq.shield&&!shieldOk()){P.bag.push(P.eq.shield);P.eq.shield=null}autoSlots()}
 function giveItem(it,quiet){if(P.bag.length>=BAGMAX){msg('かばんがいっぱいです','#ffb0b0');return false}P.bag.push(it);if(!quiet){const r=itRar(it);msg(`${itName(it)} を手に入れました（${r[1]}）`,r[0]>=.75?'#ffd76a':'#d8f0b0')}return true}
@@ -829,12 +1073,12 @@ document.addEventListener('dblclick',e=>e.preventDefault());
 
 /* ---------- プレイヤー計算 ---------- */
 const J=()=>JOBS[P.job];
-function dmgRange(){const j=J(),b=es(j.prim)*1.4+es(j.sec)*.5,mx=Math.floor(b*(1+eqSum('atk')/30)*(1+P.lv*.03))+2;return [Math.floor(mx*.55),mx]}
+function dmgRange(){const j=J(),b=es(j.prim)*1.4+es(j.sec)*.5,mx=Math.floor(b*(1+eqSum('atk')/30)*(1+P.lv*.03))+2;const mn=Math.floor(mx*.55);return [Math.floor(mn+(mx-mn)*Math.min(.9,PSV('mast'))),mx]}
 function msg(t,c='#fff'){msgs.push({t,c,life:360});if(msgs.length>6)msgs.shift()}
 function newChar(){const nm=($('nm').value||'').trim().slice(0,8)||'ぼうけんしゃ';
  P={name:nm,hair:hairSel,lv:1,exp:0,job:'beginner',...roll,ap:0,hp:50,mp:10,maxHp:50,maxMp:10,wlv:0,gold:50,inv:{hp:5,mp:3},mat:{},jt:0,sk:['stone','haste',null,null],tut:0,opt:{ahp:30,amp:0},spt:0,slv:{},mv:2,town:0,map:0,q:0,qc:0,qa:false};}
-function logout(){if(!P)return;if(AU.on)toggleAuto(false);save();closeOv();for(const k in buffs)delete buffs[k];down.clear();tap.clear();pl.dead=false;pl.climb=null;state='title';selI=cur;selPg=Math.floor(cur/8);P=null;cur=-1;loadMap(0,null);playBgm(BGMK.town);$('title').hidden=false;show('scS')}
-function startGame(idx){const s=idx!=null&&idx>=0&&slots[idx];if(s){P=s;cur=idx;if(!P.inv)P.inv={hp:0,mp:0};if(!P.mat)P.mat={}}else{newChar();slots.push(P);cur=slots.length-1}ensureEq();migrate();refreshPad();
+function logout(){if(!P)return;SUMS.length=0;GA.v=0;if(AU.on)toggleAuto(false);save();closeOv();for(const k in buffs)delete buffs[k];down.clear();tap.clear();pl.dead=false;pl.climb=null;state='title';selI=cur;selPg=Math.floor(cur/8);P=null;cur=-1;loadMap(0,null);playBgm(BGMK.town);$('title').hidden=false;show('scS')}
+function startGame(idx){GA.v=0;SUMS.length=0;for(const k in CDS)delete CDS[k];for(const k in buffs)delete buffs[k];const s=idx!=null&&idx>=0&&slots[idx];if(s){P=s;cur=idx;if(!P.inv)P.inv={hp:0,mp:0};if(!P.mat)P.mat={}}else{newChar();slots.push(P);cur=slots.length-1}ensureEq();migrate();refreshPad();
  $('title').hidden=true;state='play';['attack','hit','item_pickup','level_up','job_change'].forEach(loadS);loadMap(P.map||0,null);if(!s){msg('ハーブ村へようこそ！ 長老ルーベに話しかけてみよう','#ffe27a');msg('NPCの前で ↑ を押す（またはタップ）と会話できます','#cfe8ff')}save()}
 function loadMap(i,tp){mapI=i;waves=[];map=MAPS[i];mobs=[];projs=[];drops=[];fx=[];nums=[];
  kitLoad(map);if(tp==null){if(map.kit){pl.x=map.por[0].x+40;pl.y=map.por[0].y}else{pl.x=map.npc.length?map.npc[0].x-120:200;pl.y=G}}else{const p=map.por[tp];pl.x=p.x;pl.y=p.y}
@@ -851,7 +1095,7 @@ function platBelow(x,y){let best=null;for(const p of map.plat)if(x>=p.x-4&&x<=p.
 /* ---------- 戦闘 ---------- */
 function attack(skill){const j=J(),sk=skill?j.skill:null;
  if(sk){if(P.mp<sk.mp){msg('MPが足りません','#9fd0ff');pl.atkT=20;return}P.mp-=sk.mp}
- const w=curW();pl.atkT=(sk?34:w.cd)/(buffs.aspd?buffs.aspd.v:1);pl.anim=16;const kind=sk?sk.kind:w.kind;pl.ak=kind==='melee'?'melee':'cast';
+ const w=curW();pl.atkT=(sk?34:w.cd)/(buffs.aspd?buffs.aspd.v:1)/(1+PSV('aspd'));pl.anim=16;const kind=sk?sk.kind:w.kind;pl.ak=kind==='melee'?'melee':'cast';
  if(kind==='melee'){const rng=sk?Math.max(sk.range||0,w.rng*1.3):w.rng;
   const ts=mobs.filter(m=>!m.dead&&(m.x-pl.x)*pl.dir>-14&&(m.x-pl.x)*pl.dir<rng+m.w/2&&Math.abs((m.y-m.h/2)-(pl.y-28))<m.h/2+34).sort((a,b)=>Math.abs(a.x-pl.x)-Math.abs(b.x-pl.x)).slice(0,sk?sk.max:1);
   ts.forEach((m,i)=>hitMob(m,sk?sk.mul:1,i));fx.push({k:'slash',x:pl.x+pl.dir*(sk?50:Math.min(70,rng*.4)),y:pl.y-30,dir:pl.dir,t:0,max:12,big:!!sk});SFX.swing()}
@@ -861,31 +1105,43 @@ function attack(skill){const j=J(),sk=skill?j.skill:null;
 let buffs={},hq=[],shake=0,flash=0;
 function front(rng,wide){return mobs.filter(m=>!m.dead&&(m.x-pl.x)*pl.dir>-20&&(m.x-pl.x)*pl.dir<rng+m.w/2&&Math.abs((m.y-m.h/2)-(pl.y-28))<m.h/2+(wide?90:40)).sort((a,b)=>Math.abs(a.x-pl.x)-Math.abs(b.x-pl.x))}
 function skWhy(x){if(x.need==='shield'&&!P.eq.shield)return '盾を装備していません';if(x.wc&&!x.wc.includes(curW().wc))return `${x.wc.map(c=>WCN[c]).join('・')}が必要です`;return ''}
-function castSkill(x){const why=skWhy(x);if(why){msg(`${x.n}：${why}`,'#ffb0b0');pl.atkT=14;return}
- const MPc=skMp(x),SM=skMul(x),SL=slv(x);if(P.mp<MPc){msg('MPが足りません','#9fd0ff');pl.atkT=14;return}P.mp-=MPc;const T=x.t||0,grow=1+T*.12,w=curW();
+function castSkill(x){if(x.k==='pass')return;const why=skWhy(x);if(why){msg(`${x.n}：${why}`,'#ffb0b0');pl.atkT=14;return}
+ if(x.cd&&CDS[x.id]>time){if(tap.size)msg(`${x.n}：あと${Math.ceil((CDS[x.id]-time)/60)}秒`,'#c8d0e0');pl.atkT=8;return}
+ if(x.gu&&GA.v<x.gu){msg(`${x.n}：${(GTYPE()||['ゲージ'])[0]}が足りません`,'#c8d0e0');pl.atkT=10;return}
+ const MPc=skMp(x),SL=slv(x);let SM=skMul(x);if(P.mp<MPc){msg('MPが足りません','#9fd0ff');pl.atkT=14;return}P.mp-=MPc;const T=x.t||0,grow=1+T*.12,w=curW();
+ if(x.cd)CDS[x.id]=time+x.cd*60;if(x.gu){const gt=GTYPE();if(gt&&gt[1]===10){SM*=1+.12*GA.v;GA.v=0}else GA.v-=x.gu}
+ if(x.hpc){const c=Math.floor(P.hp*x.hpc);P.hp=Math.max(1,P.hp-c)}
+ if(x.k==='move'){const dir=x.mv==='back'?-pl.dir:pl.dir;fx.push({k:'strip',s:'buff_blue',x:pl.x,y:pl.y+4,t:0,max:20,sc:.9});
+  if(x.mv==='blink'){let nx=pl.x;for(let i=0;i<x.dist;i+=8){const tx=clamp(nx+dir*8,14,map.W-14);if(inWall(tx,pl.y))break;nx=tx}pl.x=nx;if(pl.onG&&(pl.x<pl.onG.x-4||pl.x>pl.onG.x+pl.onG.w+4))pl.onG=null;pl.climb=null}
+  else if(x.mv==='jump'){pl.climb=null;pl.onG=null;pl.vy=-11.5;pl.vx=pl.dir*3}
+  else{pl.climb=null;pl.kb=14;pl.vx=dir*x.dist/14;if(!pl.onG)pl.vy=Math.min(pl.vy,-2)}
+  fx.push({k:'strip',s:'buff_blue',x:pl.x,y:pl.y+4,t:0,max:20,sc:.9});SFX.jump();pl.atkT=10;return}
+ if(x.k==='sum'){for(let i=SUMS.length-1;i>=0;i--)if(SUMS[i].id===x.id)SUMS.splice(i,1);while(SUMS.length>=3)SUMS.shift();SUMS.push({id:x.id,n:x.n,pj:x.pj,mul:x.mul*SM,t:x.dur,cd:30,frz:x.frz||0,heal:x.heal||0,ph:Math.random()*6,x:pl.x-pl.dir*40,y:pl.y-70});fx.push({k:'strip',s:'buff_gold',x:pl.x,y:pl.y+4,t:0,max:30,sc:1.1,follow:1});msg(`${x.n}！`,'#cfe8ff');SFX.pot();pl.atkT=20;return}
+ if(x.k==='buff'&&x.b&&x.b.dice){const R=[['攻撃アップ',{atk:1.3}],['防御アップ',{def:1.5}],['会心アップ',{crit:.2}],['経験値アップ',{exp:1.3}],['移動アップ',{spd:1.3}],['はずれ…',{}]],r=R[ri(0,R.length-1)];for(const [k,v] of Object.entries(r[1]))buffs[k]={v,until:time+x.dur,n:x.n+'：'+r[0]};msg(`${x.n}：${r[0]}`,'#ffe27a');fx.push({k:'strip',s:'buff_gold',x:pl.x,y:pl.y+4,t:0,max:40,sc:1.1,follow:1});SFX.pot();pl.atkT=20;return}
  if(x.gold){const g=x.gold*P.lv;if(P.gold<g){P.mp+=MPc;msg(`${x.n}：お金が足りません（${g}ゴル）`,'#ffb0b0');pl.atkT=14;return}P.gold-=g}
- if(x.k==='buff'){if(x.heal){const hv=Math.round(mhp()*x.heal*(1+.03*(SL-1)));P.hp=Math.min(mhp(),P.hp+hv);addNum(pl.x,pl.y-62,'+'+hv,3,-2);fx.push({k:'heal',x:pl.x,y:pl.y,t:0,max:30,c:'#7dff9a'})}for(const [k,v] of Object.entries(x.b))buffs[k]={v:k==='crit'||k==='drain'?v*(1+.05*(SL-1)):k==='inv'||k==='rev'?v:1+(v-1)*(1+.04*(SL-1)),until:time+x.dur*(1+.05*(SL-1)),n:x.n};fx.push({k:'strip',s:x.fx,x:pl.x,y:pl.y+4,t:0,max:40,sc:1.1,follow:1});msg(`${x.n}！`,'#cfe8ff');SFX.pot();pl.atkT=20;return}
- pl.atkT=(24+T*2)/(buffs.aspd?buffs.aspd.v:1);pl.anim=16;pl.ak='melee';if(T>=4){shake=Math.max(shake,6+T*2);flash=.3}
+ if(x.k==='buff'){if(x.heal){const hv=Math.round(mhp()*x.heal*(1+.03*(SL-1))*(1+PSV('heal')));P.hp=Math.min(mhp(),P.hp+hv);addNum(pl.x,pl.y-62,'+'+hv,3,-2);fx.push({k:'heal',x:pl.x,y:pl.y,t:0,max:30,c:'#7dff9a'})}for(const [k,v] of Object.entries(x.b))buffs[k]={v:k==='crit'||k==='drain'||k==='eva'||k==='mpsh'?Math.min(k==='eva'?.8:9,v*(1+.03*(SL-1))):k==='inv'||k==='rev'||k==='barr'?v:1+(v-1)*(1+.04*(SL-1)),until:time+x.dur*(1+.05*(SL-1)),n:x.n};fx.push({k:'strip',s:x.fx,x:pl.x,y:pl.y+4,t:0,max:40,sc:1.1,follow:1});msg(`${x.n}！`,'#cfe8ff');SFX.pot();pl.atkT=20;return}
+ pl.atkT=(24+T*2)/(buffs.aspd?buffs.aspd.v:1)/(1+PSV('aspd'));pl.anim=16;pl.ak='melee';if(T>=4){shake=Math.max(shake,6+T*2);flash=.3}
  let ts=[];
  if(x.k==='melee'){const rng=(w.rng||50)*x.rx;ts=front(rng).slice(0,x.max);fx.push({k:'strip',s:x.fx,x:pl.x+pl.dir*Math.min(rng*.45,95),y:pl.y-4,dir:pl.dir,t:0,max:16,sc:(x.sc||1)*grow*.85})}
  else if(x.k==='aoe'){const cx=pl.x+pl.dir*x.off;ts=mobs.filter(m=>!m.dead&&Math.abs(m.x-cx)<x.r+m.w/2&&Math.abs(m.y-pl.y)<130).slice(0,x.max);fx.push({k:'strip',s:x.fx,x:cx,y:pl.y+4,t:0,max:22,sc:(x.sc||1)*grow*1.1});for(let i=1;i<(x.multi||1);i++)fx.push({k:'strip',s:x.fx,x:cx+pl.dir*i*75,y:pl.y+4,t:-i*5,max:22,sc:grow})}
+ else if(x.k==='chain'){let cur=front(x.r,true)[0];const got=new Set();while(cur&&ts.length<x.max){ts.push(cur);got.add(cur);fx.push({k:'strip',s:x.fx,x:cur.x,y:cur.y+4,t:-ts.length*3,max:22,sc:grow});let nb=null,bd=220;for(const m of mobs){if(m.dead||got.has(m))continue;const dd=Math.hypot(m.x-cur.x,m.y-cur.y);if(dd<bd){bd=dd;nb=m}}cur=nb}}
  else if(x.k==='ground'||x.k==='screen'){ts=(x.k==='screen'?mobs.filter(m=>!m.dead&&Math.abs(m.x-(cam.x+VW/2))<VW/2+40):front(x.r,true)).slice(0,x.max);
   for(const m of ts)fx.push({k:'strip',s:x.fx,x:m.x,y:m.y+4,t:0,max:24,sc:(x.sc||1)*grow*(m.h>60?1.3:1)});
   if(!ts.length)fx.push({k:'strip',s:x.fx,x:pl.x+pl.dir*120,y:pl.y+4,t:0,max:24,sc:(x.sc||1)*grow});
   if(x.k==='screen'){for(let i=0;i<7;i++)fx.push({k:'strip',s:x.fx2,x:cam.x+VW*(i+.5)/7,y:pl.y+4-ri(0,90),t:-i*4,max:28,sc:1.7});flash=.6;shake=18}}
- else if(x.k==='proj'){const c=x.c||1,sp=(J().spd||8)*1.1;if(x.pj==='bullet')fx.push({k:'muz',s:'bullet',x:pl.x+pl.dir*30,y:pl.y-32,dir:pl.dir,t:0,max:9});for(let i=0;i<c;i++)projs.push({x:pl.x+pl.dir*(18-i*16),y:pl.y-30+(c>1?(i-(c-1)/2)*8:0),vx:pl.dir*sp,k:x.pj,mul:x.mul*SM,hits:x.hits||1,pr:x.pr||1,hit:new Set(),life:Math.max(360,w.rng||0)/sp,rot:0,sc:grow});SFX.swing();return}
+ else if(x.k==='proj'){const c=x.c||1,sp=(J().spd||8)*1.1;if(x.pj==='bullet')fx.push({k:'muz',s:'bullet',x:pl.x+pl.dir*30,y:pl.y-32,dir:pl.dir,t:0,max:9});for(let i=0;i<c;i++)projs.push({x:pl.x+pl.dir*(18-i*16),y:pl.y-30+(c>1?(i-(c-1)/2)*8:0),vx:pl.dir*sp,k:x.pj,mul:x.mul*SM,hits:x.hits||1,pr:x.pr||1,hit:new Set(),life:Math.max(360,w.rng||0)/sp,rot:0,sc:grow,dot:x.dot?x.mul*SM*x.dot*(1+PSV('dot')):0,frz:x.frz?x.frz*(1+PSV('frz')):0});SFX.swing();return}
  else if(x.k==='big'){projs.push({x:pl.x+pl.dir*30,y:pl.y-30,vx:pl.dir*6.5,k:x.fx,big:1,mul:x.mul*SM,hits:x.hits,pr:x.max,hit:new Set(),life:x.rng/6.5,rot:0,sc:(x.sc||1.4)*grow});SFX.swing();beep(200,.4,'sawtooth',.05,80);return}
- ts.forEach(m=>{for(let h=0;h<(x.hits||1);h++)hq.push({m,mul:x.mul*SM,t:4+h*7})});if(x.dot||x.frz){const [mn,mx]=dmgRange(),dv=Math.max(1,Math.round((mn+mx)/2*x.mul*SM*(x.dot||0)));ts.forEach(m=>{if(x.dot)m.dot={v:dv,n:5,t:60};if(x.frz&&!MOBS[m.type].boss)m.frz=x.frz})}SFX.swing();if(T>=3)beep(160,.3,'sawtooth',.05,60)}
+ ts.forEach(m=>{for(let h=0;h<(x.hits||1);h++)hq.push({m,mul:x.mul*SM,t:4+h*7,ls:x.ls||0})});if(x.dot||x.frz){const [mn,mx]=dmgRange(),dv=Math.max(1,Math.round((mn+mx)/2*x.mul*SM*(x.dot||0)*(1+PSV('dot'))));ts.forEach(m=>{if(x.dot)m.dot={v:dv,n:5,t:60};if(x.frz&&!MOBS[m.type].boss)m.frz=x.frz*(1+PSV('frz'))})}SFX.swing();if(T>=3)beep(160,.3,'sawtooth',.05,60)}
 function hitMob(m,mul,stack=0){const d=MOBS[m.type],[mn,mx]=dmgRange();
  const missP=clamp((d.lv-P.lv)*.02,0,.4);m.aggro=400;m.hitT=24;
  if(Math.random()<missP){addNum(m.x,m.y-m.h-6,'MISS',0,m.id);return}
- const crit=Math.random()<(J().crit||.05)+(buffs.crit?buffs.crit.v:0);let v=Math.round(rnd(mn,mx)*mul*(crit?1.6:1)*(buffs.atk?buffs.atk.v:1));v=Math.max(1,v);
- m.hp-=v;addNum(m.x,m.y-m.h-6,v,crit?2:0,m.id);if(buffs.drain&&P.hp<mhp())P.hp=Math.min(mhp(),P.hp+Math.ceil(v*buffs.drain.v));fx.push({k:'spark',x:m.x,y:m.y-m.h/2,t:0,max:10});SFX.hit();
+ const crit=Math.random()<(J().crit||.05)+(buffs.crit?buffs.crit.v:0)+PSV('crit');let v=Math.round(rnd(mn,mx)*mul*(crit?1.6:1)*(buffs.atk?buffs.atk.v:1)*(1+PSV('atk')));v=Math.max(1,v);{const gt=GTYPE();if(gt)GA.v=Math.min(gt[1],GA.v+(gt[1]===10?.34:3)*(1+PSV('gauge')))}
+ m.hp-=v;addNum(m.x,m.y-m.h-6,v,crit?2:0,m.id);{const dr=(buffs.drain?buffs.drain.v:0)+PSV('drain');if(dr&&P.hp<mhp())P.hp=Math.min(mhp(),P.hp+Math.ceil(v*dr))}fx.push({k:'spark',x:m.x,y:m.y-m.h/2,t:0,max:10});SFX.hit();
  if(!d.fly&&!d.boss&&m.plat)m.x=clamp(m.x+Math.sign(m.x-pl.x||1)*8,m.plat.x+m.w/2,m.plat.x+m.plat.w-m.w/2);
- if(m.hp<=0)kill(m)}
+ if(m.hp<=0)kill(m);return v}
 function addNum(x,y,v,type,id){const st=nums.filter(n=>n.id===id&&n.t<14).length;nums.push({x,y:y-st*26,v,type,id,t:0})}
 function kill(m){const d=MOBS[m.type];m.dead=true;m.deadT=d.boss?60:30;gainExp(Math.round(d.exp*(buffs.exp?buffs.exp.v:1)));if(d.boss){bossCd=3600;for(let i=0;i<6;i++)drops.push(mkDrop(m.x+rnd(-40,40),m.y-60,'gold',ri(400,900)));for(let i=0;i<4;i++)drops.push(mkDrop(m.x,m.y-60,i%2?'hp':'mp',1));msg('黒角のミノタウロスを倒した！','#ffd84a');banner={t:'BOSS 撃破！',life:180};SFX.lv()}
- drops.push(mkDrop(m.x,m.y-m.h/2,'gold',ri(d.gold[0],d.gold[1])));if(Math.random()<(d.boss?1:.05)){for(let i=0;i<(d.boss?2:1);i++)drops.push(mkDrop(m.x,m.y-m.h/2,'eq',genEquip(d.lv)))}if(DROP[m.type]){const c=d.boss?3:Math.random()<.4?1:0;for(let i=0;i<c;i++)drops.push(mkDrop(m.x,m.y-m.h/2,'mat',DROP[m.type]))}d.dr.forEach(([k,p])=>{if(Math.random()<p)drops.push(mkDrop(m.x,m.y-m.h/2,k,1))});
+ drops.push(mkDrop(m.x,m.y-m.h/2,'gold',Math.round(ri(d.gold[0],d.gold[1])*(1+PSV('gold')))));if(Math.random()<(d.boss?1:.05)){for(let i=0;i<(d.boss?2:1);i++)drops.push(mkDrop(m.x,m.y-m.h/2,'eq',genEquip(d.lv)))}if(DROP[m.type]){const c=d.boss?3:Math.random()<.4?1:0;for(let i=0;i<c;i++)drops.push(mkDrop(m.x,m.y-m.h/2,'mat',DROP[m.type]))}d.dr.forEach(([k,p])=>{if(Math.random()<p)drops.push(mkDrop(m.x,m.y-m.h/2,k,1))});
  if(d.elite){P.ek=P.ek||{};P.ek[m.type]=1;eCd[mapI]=time+60*60*4;for(let i=0;i<2;i++)drops.push(mkDrop(m.x+rnd(-30,30),m.y-60,'eq',genEquip(d.lv+3)));for(let i=0;i<3;i++)drops.push(mkDrop(m.x,m.y-60,'mat',DROP[m.type]));msg(`${d.n}を倒した！`,'#ffd84a');banner={t:d.n+' 撃破！',life:150};SFX.lv()}
  P.tk=(P.tk||0)+1;qKill(m.type);sqKill(m.type)}
 const mkDrop=(x,y,k,a)=>({x,y,vx:rnd(-1.8,1.8),vy:-5,k,a,t:0,onG:null});
@@ -894,7 +1150,7 @@ function gainExp(v){P.exp+=v;msg(`経験値を獲得しました (+${v})`,'#ffe9
   fx.push({k:'lv',x:pl.x,y:pl.y,t:0,max:110});SFX.lv();msg(`レベルアップ！ Lv.${P.lv} になりました（AP +5）`,'#ffd84a');
   if(P.jt<5&&P.lv===JREQ[P.jt+1])msg(`Lv.${P.lv}！ 導き手のもとで${P.jt+1}次転職ができます`,'#ffd84a')}
  save()}
-function hurt(atk,fx_){if(pl.inv>0||pl.dead)return;if(buffs.inv){pl.inv=30;addNum(pl.x,pl.y-62,'MISS',0,-1);return}const v=Math.max(1,Math.round(atk*rnd(.85,1.15)-P.lv*.4-eqSum('def')*.6*(buffs.def?buffs.def.v:1)));P.hp-=v;addNum(pl.x,pl.y-62,v,1,-1);pl.inv=90;pl.dmgT=16;SFX.hurt();
+function hurt(atk,fx_){if(pl.inv>0||pl.dead)return;if(buffs.inv||Math.random()<PSV('eva')+(buffs.eva?buffs.eva.v:0)){pl.inv=30;addNum(pl.x,pl.y-62,'MISS',0,-1);return}if(buffs.barr){buffs.barr.v--;if(buffs.barr.v<=0)delete buffs.barr;pl.inv=40;addNum(pl.x,pl.y-62,'GUARD',0,-1);return}let v=Math.max(1,Math.round((atk*rnd(.85,1.15)-P.lv*.4-eqSum('def')*.6*(buffs.def?buffs.def.v:1))/(1+PSV('def'))));if(buffs.mpsh){const mm=Math.min(P.mp,Math.round(v*buffs.mpsh.v));P.mp-=mm;v-=mm}v=Math.max(1,v);P.hp-=v;addNum(pl.x,pl.y-62,v,1,-1);pl.inv=90;pl.dmgT=16;SFX.hurt();
  if(!pl.climb){pl.vx=(pl.x<fx_?-1:1)*3;pl.vy=-4;pl.onG=null;pl.kb=20}
  if(P.hp<=0&&buffs.rev){delete buffs.rev;P.hp=Math.ceil(mhp()*.5);pl.inv=180;msg('不死の誓いで踏みとどまった！','#ffd84a');fx.push({k:'strip',s:'buff_gold',x:pl.x,y:pl.y+4,t:0,max:50,sc:1.4,follow:1});return}
  if(P.hp<=0){P.hp=0;die()}}
@@ -913,12 +1169,12 @@ function update(d){time+=d;if(state==='play'&&P&&!pl.dead&&P.opt){P._apT=(P._apT
  fx.forEach(f=>f.t+=d);fx=fx.filter(f=>f.t<f.max);nums.forEach(n=>n.t+=d);nums=nums.filter(n=>n.t<70);
  if(state==='title'){cam.x=(Math.sin(time*.004)*.5+.5)*(map.W-VW);cam.y=map.H-(VH-HUD);return}
  if(!ov.hidden)return;
- for(const h of hq){h.t-=d;if(h.t<=0&&!h.m.dead)hitMob(h.m,h.mul)}hq=hq.filter(h=>h.t>0&&!h.m.dead);
+ for(const h of hq){h.t-=d;if(h.t<=0&&!h.m.dead){const v=hitMob(h.m,h.mul);if(h.ls&&v)P.hp=Math.min(mhp(),P.hp+Math.ceil(v*h.ls))}}hq=hq.filter(h=>h.t>0&&!h.m.dead);
  for(const k in buffs)if(time>buffs[k].until){msg(`${buffs[k].n} の効果が切れました`,'#c8d0e0');delete buffs[k]}
  if(shake>0)shake=Math.max(0,shake-.6*d);if(flash>0)flash=Math.max(0,flash-.03*d);
  if(P.hp>mhp())P.hp=mhp();if(P.mp>mmp())P.mp=mmp();
  autoAI(d);if(!pl.dead)updPlayer(d);
- updMobs(d);updProjs(d);updDrops(d);
+ updMobs(d);updProjs(d);updDrops(d);updSums(d);
  if((spT+=d)>180){spT=0;if(map.el&&!(eCd[mapI]>time)&&!mobs.some(m=>m.type===map.el&&!m.dead)){spawn(map.el);msg(`${MOBS[map.el].n} が現れた！`,'#ffd76a')}map.sp.forEach(([t,c])=>{const miss=Math.round(c*(map.spx||1))-mobs.filter(m=>m.type===t&&!m.dead).length;if(miss>0){if(MOBS[t].boss){if(bossCd>0)return;bossAnn();spawn(t);return}for(let k=0;k<Math.min(miss,3);k++)spawn(t)}})}
  if(bossCd>0)bossCd-=d;
  if(Math.floor(time/30)!==Math.floor((time-d)/30)){const k=mobs.some(m=>MOBS[m.type].boss&&!m.dead)?'boss':BGMK[map.th];if(k!==wantB||curB&&curB.paused&&snd)playBgm(k)}
@@ -954,8 +1210,8 @@ function autoAI(d){if(!AU.on)return;for(const k of AU.held)down.delete(k);AU.hel
   if(Math.abs(dx)>r*.85){H(dx>0?'right':'left');return}
   if(p.dir!==dir&&!(p.anim>0)){H(dir>0?'right':'left');return}
   if(p.atkT>0)return;
-  for(let i=0;i<4;i++){const x=SKB[P.sk[i]];if(x&&x.k==='buff'&&Object.keys(x.b).some(k=>!buffs[k])&&P.mp>=skMp(x)&&!skWhy(x)){T('sk'+(i+1));return}}
-  const atkSk=[0,1,2,3].filter(i=>{const x=SKB[P.sk[i]];return x&&x.k!=='buff'&&!skWhy(x)&&P.mp>=skMp(x)+mmp()*.08});
+  for(let i=0;i<4;i++){const x=SKB[P.sk[i]];if(!x||skWhy(x)||P.mp<skMp(x)||x.cd&&CDS[x.id]>time||x.gu&&GA.v<x.gu)continue;if(x.k==='buff'&&(x.heal?P.hp<mhp()*.6:Object.keys(x.b).some(k=>!buffs[k]))||x.k==='sum'&&!SUMS.some(s=>s.id===x.id)){T('sk'+(i+1));return}}
+  const atkSk=[0,1,2,3].filter(i=>{const x=SKB[P.sk[i]];return x&&!['buff','pass','move','sum'].includes(x.k)&&!skWhy(x)&&P.mp>=skMp(x)+mmp()*.08&&!(x.cd&&CDS[x.id]>time)&&!(x.gu&&GA.v<x.gu)});
   if(atkSk.length){const i=atkSk[AU.sk++%atkSk.length];H('sk'+(i+1))}else H('atk');return}
  if(dy<-40&&dy>-110&&Math.abs(dx)<200&&!p.climb){H(dx>0?'right':'left');if(p.onG&&Math.abs(dx)<170)T('jump');return}
  if(dy<-40){// 上へ：はしごを探す
@@ -981,11 +1237,11 @@ function updPlayer(d){const p=pl,L=down.has('left'),R=down.has('right'),U=down.h
  if((U||D)&&p.kb<=0)for(const l of map.lad){if(Math.abs(p.x-l.x)>14)continue;
   if(U&&p.y>l.top+3&&p.y<=l.bottom+1&&!(p.onG&&p.y<l.bottom-3)){p.climb=l;p.x=l.x;p.onG=null;return}
   if(D&&p.onG&&Math.abs(p.y-l.top)<3&&!down.has('jump')){p.climb=l;p.x=l.x;p.onG=null;p.y+=3;return}}
- const sp=2.7*(buffs.spd?buffs.spd.v:1);
+ const sp=2.7*(buffs.spd?buffs.spd.v:1)*(1+PSV('spd'));
  if(p.kb>0){}else if(p.anim>0&&p.onG)p.vx=0;else if(L){p.vx=-sp;p.dir=-1}else if(R){p.vx=sp;p.dir=1}else p.vx=p.onG?0:p.vx*.96;
  if(tap.has('jump')&&p.onG){if(D&&!p.onG.solid){p.drop=16;p.dropP=p.onG;p.onG=null;p.y+=2;p.vy=1}else{p.vy=-9.4;p.onG=null;SFX.jump()}}
  if(down.has('atk')&&p.atkT<=0)attack(false);
- for(let i=1;i<=4;i++){const k='sk'+i;if(!down.has(k)||p.atkT>0)continue;const x=SKB[P.sk[i-1]];if(x&&(x.k!=='buff'||tap.has(k)))castSkill(x);else if(!x&&tap.has(k))msg('スキルが登録されていません（K でスキル画面）','#ffb0b0')}
+ for(let i=1;i<=4;i++){const k='sk'+i;if(!down.has(k)||p.atkT>0)continue;const x=SKB[P.sk[i-1]];if(x&&(!['buff','sum','move'].includes(x.k)||tap.has(k)))castSkill(x);else if(!x&&tap.has(k))msg('スキルが登録されていません（K でスキル画面）','#ffb0b0')}
  {const ox=p.x;p.x=clamp(p.x+p.vx*d,14,map.W-14);const wq=inWall(p.x,p.y);if(wq&&!inWall(ox,p.y))p.x=ox<wq.x?wq.x-6:wq.x+wq.w+6}if(p.vx&&p.onG)p.walk+=d;
  if(p.y>map.H+80){const o=map.por[0];p.x=o.x;p.y=o.y;p.vy=0;p.onG=null;msg('足をすべらせて戻されました','#ffb0b0')}
  if(p.onG){if(p.x<p.onG.x-4||p.x>p.onG.x+p.onG.w+4)p.onG=null;else{p.y=p.onG.y;p.vy=0}}
@@ -1008,8 +1264,13 @@ function updMobs(d){for(const m of mobs){const df=MOBS[m.type];m.walk+=d;
  if(!pl.dead&&Math.abs(m.x-pl.x)<m.w/2+8&&pl.y>m.y-m.h+2&&pl.y-50<m.y)hurt(df.atk,m.x)}
  mobs=mobs.filter(m=>!m.dead||m.deadT>0);
  for(const w of waves){w.t+=d;w.x+=w.dir*5*d;if(!w.hit&&!pl.dead&&Math.abs(w.x-pl.x)<46&&pl.y>w.y-70){w.hit=1;const b=mobs.find(m=>MOBS[m.type].boss);hurt(MOBS.boss.atk*1.3,w.x-w.dir*40)}}waves=waves.filter(w=>w.t<60&&w.x>0&&w.x<map.W)}
+function updSums(d){for(const s of SUMS){s.t-=d;s.cd-=d;s.ph+=.06*d;const tx=pl.x-pl.dir*46,ty=pl.y-72;s.x+=(tx-s.x)*Math.min(1,.08*d);s.y+=(ty-s.y)*Math.min(1,.08*d);
+  if(s.cd<=0&&!pl.dead){let t=null,bd=440;for(const m of mobs){if(m.dead)continue;const dd=Math.abs(m.x-s.x);if(dd<bd&&Math.abs(m.y-pl.y)<90){bd=dd;t=m}}
+   if(t){s.cd=60;const dir=t.x>s.x?1:-1;projs.push({x:s.x,y:pl.y-30,vx:dir*7,k:s.pj,mul:s.mul,hits:1,pr:1,hit:new Set(),life:70,rot:0,sc:.9,frz:s.frz});if(s.heal)P.hp=Math.min(mhp(),P.hp+Math.ceil(mhp()*s.heal))}else s.cd=15}}
+ for(let i=SUMS.length-1;i>=0;i--)if(SUMS[i].t<=0){msg(`${SUMS[i].n} が帰っていった`,'#c8d0e0');SUMS.splice(i,1)}}
+function drawSums(){for(const s of SUMS){const x=s.x-cam.x,y=s.y-cam.y+Math.sin(s.ph)*5;const g=ctx.createRadialGradient(x,y,2,x,y,18);g.addColorStop(0,'rgba(255,255,230,.95)');g.addColorStop(.5,{fire_fireball:'rgba(255,140,60,.7)',water_water_ball:'rgba(120,200,255,.7)',wood_leaf:'rgba(140,220,100,.7)',earth_pebble:'rgba(200,160,110,.75)'}[s.pj]||'rgba(255,220,120,.7)');g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,18,0,7);ctx.fill();ctx.strokeStyle='rgba(255,240,200,.8)';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(x,y,11+Math.sin(s.ph*2)*2,0,7);ctx.stroke()}}
 function updProjs(d){for(const q of projs){q.x+=q.vx*d;q.life-=d;q.rot+=.4*d;q.age=(q.age||0)+d;
- for(const m of mobs){if(m.dead||q.hit&&q.hit.has(m.id))continue;const rr2=q.big?40:6;if(Math.abs(m.x-q.x)<m.w/2+rr2&&q.y>m.y-m.h-(q.big?40:8)&&q.y<m.y+(q.big?40:6)){if(q.hit){q.hit.add(m.id);for(let h=1;h<(q.hits||1);h++)hq.push({m,mul:q.mul,t:h*6})}hitMob(m,q.mul);q.pr=(q.pr||1)-1;if(q.pr<=0){q.life=0;if(PJ[q.k])fx.push({k:'pji',s:q.k,x:q.x,y:q.y,dir:Math.sign(q.vx),t:0,max:12});else if(SK[q.k])fx.push({k:'dis',s:q.k,x:q.x,y:q.y,dir:Math.sign(q.vx),t:0,max:14});break}}}}
+ for(const m of mobs){if(m.dead||q.hit&&q.hit.has(m.id))continue;const rr2=q.big?40:6;if(Math.abs(m.x-q.x)<m.w/2+rr2&&q.y>m.y-m.h-(q.big?40:8)&&q.y<m.y+(q.big?40:6)){if(q.hit){q.hit.add(m.id);for(let h=1;h<(q.hits||1);h++)hq.push({m,mul:q.mul,t:h*6})}hitMob(m,q.mul);if(q.dot&&!m.dead){const [mn,mx]=dmgRange();m.dot={v:Math.max(1,Math.round((mn+mx)/2*q.dot)),n:5,t:60}}if(q.frz&&!m.dead&&!MOBS[m.type].boss)m.frz=q.frz;q.pr=(q.pr||1)-1;if(q.pr<=0){q.life=0;if(PJ[q.k])fx.push({k:'pji',s:q.k,x:q.x,y:q.y,dir:Math.sign(q.vx),t:0,max:12});else if(SK[q.k])fx.push({k:'dis',s:q.k,x:q.x,y:q.y,dir:Math.sign(q.vx),t:0,max:14});break}}}}
  projs=projs.filter(q=>q.life>0)}
 function updDrops(d){for(const o of drops){o.t+=d;
  if(!o.onG){const py=o.y;o.vy=Math.min(o.vy+.35*d,9);o.y+=o.vy*d;o.x=clamp(o.x+o.vx*d,10,map.W-10);
@@ -1199,9 +1460,10 @@ function drawMini(){const mw0=Math.min(170,VW*.26),s=Math.min(mw0/map.W,Math.min
 function drawMsgs(){let y=VH-HUD-10;ctx.font=`800 12px ${FONT}`;ctx.textAlign='left';for(let i=msgs.length-1;i>=0;i--){const m=msgs[i];ctx.globalAlpha=Math.min(1,m.life/60);const w=ctx.measureText(m.t).width;ctx.fillStyle='rgba(40,20,5,.55)';rr(6,y-13,w+10,17,4);ctx.fill();ctx.fillStyle=m.c;ctx.fillText(m.t,11,y);y-=19}ctx.globalAlpha=1;
  if(P&&state==='play'){ctx.font=`800 12px ${FONT}`;ctx.textAlign='right';const t=`${P.gold.toLocaleString()} ゴル`,w=ctx.measureText(t).width+34;const gy=48/SC;ctx.fillStyle='rgba(40,22,8,.78)';rr(VW-10-w,gy,w,22,7);ctx.fill();ctx.strokeStyle='#e8b54a';ctx.lineWidth=1.2;ctx.stroke();if(ok('gol_coin'))ctx.drawImage(IMG.gol_coin,VW-6-w,gy+3,16,16);ctx.fillStyle='#ffd76a';ctx.fillText(t,VW-17,gy+16)}
  if(banner){ctx.globalAlpha=Math.min(1,banner.life/30);ctx.font=`900 26px ${FONT}`;ctx.textAlign='center';ctx.lineWidth=6;ctx.strokeStyle='#4a2608';ctx.lineJoin='round';ctx.strokeText(banner.t,VW/2,70);const bg2=ctx.createLinearGradient(0,48,0,72);bg2.addColorStop(0,'#fff8d0');bg2.addColorStop(1,'#ffc04a');ctx.fillStyle=bg2;ctx.fillText(banner.t,VW/2,70);ctx.globalAlpha=1}}
-function render(){ctx.clearRect(0,0,VW,VH);ctx.save();ctx.beginPath();ctx.rect(0,0,VW,VH-HUD);ctx.clip();if(shake>0)ctx.translate(rnd(-shake,shake)*.5,rnd(-shake,shake)*.5);drawBG();drawTerrain();drawNPCs();drawDrops();mobs.forEach(drawMob);drawWaves();drawPlayer();drawProjs();drawFx();drawNums();ctx.restore();
- if(flash>0){ctx.fillStyle=`rgba(255,250,230,${flash})`;ctx.fillRect(0,0,VW,VH-HUD)}drawMini();drawMsgs();drawBoss();drawGuide();if(AU.on&&state==='play'){ctx.font=`900 12px ${FONT}`;ctx.textAlign='center';const t='AUTO',x=pl.x-cam.x,y=pl.y-cam.y-96;ctx.fillStyle='rgba(60,30,5,.75)';rr(x-26,y-12,52,18,8);ctx.fill();ctx.fillStyle='#ffd76a';ctx.fillText(t,x,y+2)}drawSkillBar();drawHUD()}
-function drawSkillBar(){if(state!=='play'||!P)return;const keys=['A','D','F','G'],bw=40,x0=VW-10-bw*4-9,y=72/SC+10;for(let i=0;i<4;i++){const x=x0+i*(bw+3),sk=SKB[P.sk[i]];ctx.fillStyle='rgba(40,22,8,.78)';rr(x,y,bw,30,6);ctx.fill();ctx.strokeStyle=sk&&!skWhy(sk)&&P.mp>=sk.mp?'#e8b54a':'#7a5a3a';ctx.lineWidth=1.3;ctx.stroke();ctx.font=`900 9px ${FONT}`;ctx.textAlign='left';ctx.fillStyle='#ffd76a';ctx.fillText(keys[i],x+3,y+10);ctx.textAlign='center';ctx.font=`800 9px ${FONT}`;ctx.fillStyle=sk?'#fff8e6':'#8a7a6a';ctx.fillText(sk?sk.n.slice(0,4):'—',x+bw/2,y+24)}
+function render(){ctx.clearRect(0,0,VW,VH);ctx.save();ctx.beginPath();ctx.rect(0,0,VW,VH-HUD);ctx.clip();if(shake>0)ctx.translate(rnd(-shake,shake)*.5,rnd(-shake,shake)*.5);drawBG();drawTerrain();drawNPCs();drawDrops();mobs.forEach(drawMob);drawWaves();drawSums();drawPlayer();drawProjs();drawFx();drawNums();ctx.restore();
+ if(flash>0){ctx.fillStyle=`rgba(255,250,230,${flash})`;ctx.fillRect(0,0,VW,VH-HUD)}drawMini();drawMsgs();drawBoss();drawGuide();drawGauge();if(AU.on&&state==='play'){ctx.font=`900 12px ${FONT}`;ctx.textAlign='center';const t='AUTO',x=pl.x-cam.x,y=pl.y-cam.y-96;ctx.fillStyle='rgba(60,30,5,.75)';rr(x-26,y-12,52,18,8);ctx.fill();ctx.fillStyle='#ffd76a';ctx.fillText(t,x,y+2)}drawSkillBar();drawHUD()}
+function drawGauge(){const gt=GTYPE();if(state!=='play'||!gt)return;const w=120,x=VW/2-w/2,y=VH-HUD-22;ctx.fillStyle='rgba(40,22,8,.8)';rr(x-4,y-3,w+8,16,6);ctx.fill();ctx.fillStyle='#3a2a1a';ctx.fillRect(x,y+2,w,7);ctx.fillStyle=GA.v>=gt[1]?'#ffd040':'#f08a30';ctx.fillRect(x,y+2,w*GA.v/gt[1],7);ctx.font=`900 9px ${FONT}`;ctx.textAlign='center';ctx.fillStyle='#fff8e6';ctx.fillText(`${gt[0]} ${Math.floor(GA.v)}/${gt[1]}`,VW/2,y+9)}
+function drawSkillBar(){if(state!=='play'||!P)return;const keys=['A','D','F','G'],bw=40,x0=VW-10-bw*4-9,y=72/SC+10;for(let i=0;i<4;i++){const x=x0+i*(bw+3),sk=SKB[P.sk[i]];ctx.fillStyle='rgba(40,22,8,.78)';rr(x,y,bw,30,6);ctx.fill();ctx.strokeStyle=sk&&!skWhy(sk)&&P.mp>=sk.mp?'#e8b54a':'#7a5a3a';ctx.lineWidth=1.3;ctx.stroke();ctx.font=`900 9px ${FONT}`;ctx.textAlign='left';ctx.fillStyle='#ffd76a';ctx.fillText(keys[i],x+3,y+10);ctx.textAlign='center';ctx.font=`800 9px ${FONT}`;ctx.fillStyle=sk?'#fff8e6':'#8a7a6a';ctx.fillText(sk?sk.n.slice(0,4):'—',x+bw/2,y+24);if(sk&&sk.cd&&CDS[sk.id]>time){const r=(CDS[sk.id]-time)/(sk.cd*60);ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(x,y+30*(1-r),bw,30*r);ctx.fillStyle='#fff';ctx.font=`900 11px ${FONT}`;ctx.fillText(Math.ceil((CDS[sk.id]-time)/60),x+bw/2,y+19)}}
  let by=y+38;ctx.textAlign='right';ctx.font=`800 10px ${FONT}`;for(const k in buffs){const t=`${buffs[k].n} ${Math.ceil((buffs[k].until-time)/60)}s`,w2=ctx.measureText(t).width+28;ctx.fillStyle='rgba(30,60,90,.75)';rr(VW-10-w2,by,w2,18,6);ctx.fill();const bi=IMG['ic_buff_'+{spd:'movement',atk:'attack',def:'defense',crit:'critical'}[k]];if(bi&&bi.ok)ctx.drawImage(bi,VW-8-w2,by+1,16,16);ctx.fillStyle='#cfe8ff';ctx.fillText(t,VW-15,by+13);by+=21}}
 function drawBoss(){if(state!=='play')return;const b=mobs.find(m=>MOBS[m.type].boss&&!m.dead);if(!b)return;const w=Math.min(420,VW-220),x=(VW-w)/2,y=40;ctx.fillStyle='rgba(40,12,8,.85)';rr(x-8,y-19,w+16,38,8);ctx.fill();ctx.strokeStyle='#e8b54a';ctx.lineWidth=1.5;ctx.stroke();ctx.font=`900 12px ${FONT}`;ctx.textAlign='left';ctx.fillStyle='#ffd76a';ctx.fillText(`BOSS  ${MOBS[b.type].n}  Lv.${MOBS[b.type].lv}`,x,y-4);ctx.fillStyle='#300';ctx.fillRect(x,y+2,w,9);const g=ctx.createLinearGradient(0,y,0,y+10);g.addColorStop(0,'#ff6a6a');g.addColorStop(1,'#a01020');ctx.fillStyle=g;ctx.fillRect(x,y+2,w*b.hp/b.maxHp,9)}
 
@@ -1347,7 +1609,7 @@ function openMenu(tab){if(state!=='play'||pl.dead)return;const j=J(),[mn,mx]=dmg
   function t0(x){return x.line==='beginner'?0:x.t}
   body=`<div class="spb"><span>スキルポイント</span><b>${P.spt||0}</b></div><div class="stabs">${tiers.map(t=>`<button data-skt="${t}" class="${t===skT?'on':''}${t>P.jt?' lk':''}">${tn(t)}${t>P.jt?'<small>Lv'+JREQ[t]+'</small>':''}</button>`).join('')}</div>
   <p class="note">${skT===0?'冒険者のスキル。どの職業になっても使えます。':`${esc(skT>=2&&P.jt<2?'2次で選ぶ道によって変わります。共通':jobNameAt(skT))}（${skT}次）のスキル。`}${lock?`<b>Lv${JREQ[skT]}で${skT}次転職すると覚えます。</b>`:'＋でスキルレベルを上げると威力・効果時間が伸びます。'}</p>`+
-  (lst.length?lst.map(x=>{if(lock)return `<div class="skr ng"><div><b>${x.n}</b> <span class="note">MP ${x.mp}・${x.wc?x.wc.map(c=>WCN[c]).join('/'):x.need==='shield'?'盾':'全武器'}</span><br><span class="note">${skDesc(x)}</span></div></div>`;const why=skWhy(x),l=slv(x),mx=SKMAX(x);return `<div class="skr${why?' ng':''}"><div><b>${x.n}</b><span class="slvt">Lv ${l}/${mx}</span> <span class="note">MP ${skMp(x)}・${x.wc?x.wc.map(c=>WCN[c]).join('/'):x.need==='shield'?'盾':'全武器'}</span><br><span class="note">${skDesc(x)}</span></div><div class="sl"><button class="btn sm up" data-up="${x.id}" ${P.spt>0&&l<mx?'':'disabled'} aria-label="${x.n}のレベルを上げる">＋</button>${['A','D','F','G'].map((kk,i)=>`<button class="btn sm ${P.sk[i]===x.id?'':'sub'}" data-as="${x.id}" data-i="${i}">${kk}</button>`).join('')}</div></div>`}).join(''):'<p class="note">この段階のスキルはありません。</p>')+(isB?'<p class="note">Lv10で1次転職すると、職業のスキルのタブが増えます。</p>':'')}
+  (lst.length?lst.map(x=>{if(lock)return `<div class="skr ng"><div><b>${x.n}</b> <span class="note">MP ${x.mp}・${x.wc?x.wc.map(c=>WCN[c]).join('/'):x.need==='shield'?'盾':'全武器'}</span><br><span class="note">${skDesc(x)}</span></div></div>`;const why=skWhy(x),l=slv(x),mx=SKMAX(x);return `<div class="skr${why?' ng':''}"><div><b>${x.n}</b><span class="slvt">Lv ${l}/${mx}</span> <span class="note">MP ${skMp(x)}・${x.wc?x.wc.map(c=>WCN[c]).join('/'):x.need==='shield'?'盾':'全武器'}</span><br><span class="note">${skDesc(x)}</span></div><div class="sl"><button class="btn sm up" data-up="${x.id}" ${P.spt>0&&l<mx?'':'disabled'} aria-label="${x.n}のレベルを上げる">＋</button>${x.k==='pass'?'<span class="tg">常時</span>':['A','D','F','G'].map((kk,i)=>`<button class="btn sm ${P.sk[i]===x.id?'':'sub'}" data-as="${x.id}" data-i="${i}">${kk}</button>`).join('')}</div></div>`}).join(''):'<p class="note">この段階のスキルはありません。</p>')+(isB?'<p class="note">Lv10で1次転職すると、職業のスキルのタブが増えます。</p>':'')}
  else if(tab==='eq'){const df=eqSum('def');body=`<div class="eqtop"><canvas id="dollc"></canvas><div class="eqst"><div><b>攻撃力</b><span>${mn}〜${mx}</span></div><div><b>防御力</b><span>${df}</span></div><div><b>最大HP</b><span>${mhp()}</span></div><div><b>最大MP</b><span>${mmp()}</span></div>${['str','dex','int','luk'].map(k=>`<div><b>${k.toUpperCase()}</b><span>${P[k]}${eqSum(k)?`<em>+${eqSum(k)}</em>`:''}</span></div>`).join('')}<div><b>攻撃方法</b><span>${curW().kind==='melee'?'近接 '+curW().rng:'遠距離 '+curW().rng}</span></div></div></div>
   <h3 class="sec">装備中</h3><div class="slots">${SLOTS.map(([k,l])=>{const it=P.eq[k];return `<button class="slot${it?'':' emp'}" data-eq="${k}"${it?` style="--rc:${itRar(it)[2]}"`:''}>${it?`<img src="${itIcon(it)}" alt="">`:''}<span>${l}</span></button>`}).join('')}</div>
   <h3 class="sec">かばん（${P.bag.length}/${BAGMAX}）${P.bag.length>1?' <button class="btn sm sub" id="bsort">並べ替え</button>':''}</h3>${P.bag.length?`<div class="mats">${P.bag.map((it,i)=>`<button class="mat eqi${canEquip(it)?'':' ng'}" data-bag="${i}" style="--rc:${itRar(it)[2]}"><img src="${itIcon(it)}" alt=""><i>${it.up?'+'+it.up:''}</i></button>`).join('')}</div>`:'<p class="note">かばんは空です。モンスターがときどき装備を落とします。鍛冶屋でも買えます。</p>'}
