@@ -872,7 +872,7 @@ function update(d){time+=d;if(state==='play'&&P&&!pl.dead&&P.opt){P._apT=(P._apT
  if(P.hp>mhp())P.hp=mhp();if(P.mp>mmp())P.mp=mmp();
  autoAI(d);if(!pl.dead)updPlayer(d);
  updMobs(d);updProjs(d);updDrops(d);
- if((spT+=d)>240){spT=0;if(map.el&&!(eCd[mapI]>time)&&!mobs.some(m=>m.type===map.el&&!m.dead)){spawn(map.el);msg(`${MOBS[map.el].n} が現れた！`,'#ffd76a')}map.sp.forEach(([t,c])=>{if(mobs.filter(m=>m.type===t&&!m.dead).length<Math.round(c*(map.spx||1))){if(MOBS[t].boss){if(bossCd>0)return;bossAnn()}spawn(t)}})}
+ if((spT+=d)>180){spT=0;if(map.el&&!(eCd[mapI]>time)&&!mobs.some(m=>m.type===map.el&&!m.dead)){spawn(map.el);msg(`${MOBS[map.el].n} が現れた！`,'#ffd76a')}map.sp.forEach(([t,c])=>{const miss=Math.round(c*(map.spx||1))-mobs.filter(m=>m.type===t&&!m.dead).length;if(miss>0){if(MOBS[t].boss){if(bossCd>0)return;bossAnn();spawn(t);return}for(let k=0;k<Math.min(miss,3);k++)spawn(t)}})}
  if(bossCd>0)bossCd-=d;
  if(Math.floor(time/30)!==Math.floor((time-d)/30)){const k=mobs.some(m=>MOBS[m.type].boss&&!m.dead)?'boss':BGMK[map.th];if(k!==wantB||curB&&curB.paused&&snd)playBgm(k)}
  if((saveT+=d)>1200){saveT=0;save()}
@@ -887,8 +887,14 @@ function autoAI(d){if(!AU.on)return;for(const k of AU.held)down.delete(k);AU.hel
  for(const [m,t] of AU.ban)if(t<time)AU.ban.delete(m);
  // まず近くのドロップ
  let tg=null,best=1e9;for(const o of drops){if(o.got||o.t<25)continue;const dx=Math.abs(o.x-p.x),dy=Math.abs(o.y-p.y);if(dx<260&&dy<40&&dx<best){best=dx;tg={x:o.x,y:o.y,drop:1}}}
- const keep=AU.tgt&&!AU.tgt.drop&&!AU.tgt.dead&&!AU.ban.has(AU.tgt)&&mobs.includes(AU.tgt);if(!tg&&keep)tg=AU.tgt;
- if(!tg){for(const m of mobs){if(m.dead||AU.ban.has(m))continue;const md=MOBS[m.type];if((md.elite||md.boss)&&P.lv<md.lv+3)continue;const dy=m.y-p.y,c=Math.abs(m.x-p.x)+Math.abs(dy)*2.5+(Math.abs(dy)>40?250:0)+(m===AU.tgt?-120:0);if(c<best){best=c;tg=m}}}
+ const r0=(w.kind==='melee'?w.rng:Math.min(w.rng||300,340));
+ const ok_=m=>{if(m.dead||AU.ban.has(m)||!mobs.includes(m))return false;const md=MOBS[m.type];return !((md.elite||md.boss)&&P.lv<md.lv+3)};
+ const cost=m=>{const dy=m.y-p.y,ady=Math.abs(dy);return Math.abs(m.x-p.x)+ady*1.4+(ady>40?140:0)};
+ if(!tg){// 届く範囲の敵がいれば最優先
+  let near=null,nb=1e9;for(const m of mobs){if(!ok_(m))continue;const adx=Math.abs(m.x-p.x);if(Math.abs(m.y-p.y)<=40&&adx<r0+(m.w||30)/2&&adx<nb){nb=adx;near=m}}
+  if(near)tg=near;else{let bm=null;for(const m of mobs){if(!ok_(m))continue;const c=cost(m);if(c<best){best=c;bm=m}}
+   const cur=AU.tgt&&!AU.tgt.drop&&ok_(AU.tgt)?AU.tgt:null;tg=cur&&bm&&cost(bm)>cost(cur)*.7?cur:bm}}
+ if(tg&&!tg.drop){if(tg!==AU.tgt){AU.tt=0;AU.thp=tg.hp}else{if(tg.hp<AU.thp){AU.thp=tg.hp;AU.tt=0}else if((AU.tt=(AU.tt||0)+d)>480){AU.ban.set(tg,time+600);AU.tt=0}}}
  if(!tg){if((AU.jt-=d)<=0){AU.jt=200;msg('近くにモンスターがいません','#cfe8ff')}return}
  if(tg!==AU.tgt){AU.tgt=tg;AU.lad=null;AU.st=0}
  const dx=tg.x-p.x,dy=tg.y-p.y,dir=dx>0?1:-1;
