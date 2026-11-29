@@ -526,6 +526,11 @@ function sqTalk(n,q){const st=sqS(q.id),pr=sqProg(q);let t,acts='';
  if($('sqdone'))$('sqdone').onclick=()=>{const nd=q.need||{};for(const k in nd.key||{})P.key[k]-=nd.key[k];for(const k in nd.mat||{})P.mat[k]-=nd.mat[k];const r=q.rw;st.s=2;
   for(const k in r.key||{})P.key[k]=keyN(k)+r.key[k];for(const k in r.items||{})P.inv[k]=invN(k)+r.items[k];if(r.gold)P.gold+=r.gold;for(let i=0;i<(r.eq||0);i++)giveItem(genEquip(Math.max(P.lv,q.req.lv||1)+5));if(r.title){P.titles=P.titles||[];if(!P.titles.includes(r.title))P.titles.push(r.title);banner={t:`称号「${r.title}」を手に入れた！`,life:220}}
   openOv(n.n,`<div class="npc"><canvas id="pt"></canvas><div><p>${q.done}</p></div></div><div class="acts"><button class="btn" id="sqx">ありがとう</button></div>`);portrait($('pt'),n);$('sqx').onclick=closeOv;SFX.lv();msg(`「${q.n}」達成！`,'#ffd84a');const e=sqExp(q);if(e)gainExp(e);save()}}
+const TOWNI=[0,3,5,8,11];
+const taxiFare=(a,b)=>{const N=MAPS.length,d=Math.abs(a-b);return Math.min(d,N-d)*80};
+function taxi(n){const rows=TOWNI.map(t=>{const v=P.vis&&P.vis[t]||t===0,here=t===mapI,f=taxiFare(mapI,t);return `<div class="row"><b>${v?MAPS[t].n:'？？？'}</b><span class="note">${here?'現在地':v?'':'まだ行ったことがない町'}</span><span class="v">${here||!v?'':f.toLocaleString()+' ゴル'}</span><button class="btn sm" data-tx="${t}" ${here||!v||P.gold<f?'disabled':''}>乗る</button></div>`}).join('');
+ openOv(n.n,`<div class="npc"><canvas id="pt"></canvas><p>まいど！ ひだまりタクシーだよ。一度行った町なら、島のどこへでもひとっ走りさ。<br><b>所持金：${P.gold.toLocaleString()} ゴル</b></p></div>${rows}<p class="note">料金は町どうしの距離で決まります。</p>`);portrait($('pt'),n);
+ ov.querySelectorAll('[data-tx]').forEach(b=>b.onclick=()=>{const t=+b.dataset.tx,f=taxiFare(mapI,t);if(P.gold<f)return;P.gold-=f;closeOv();SFX.portal();loadMap(t,null);msg(`ひだまりタクシーで ${MAPS[t].n} に着きました（${f} ゴル）`,'#cfe8ff');save()})}
 function talk(n){const h=sqHere(n);if(h.length)return sqTalk(n,h[0]);return talkBase(n)}
 const qGiver=i=>i===0?'elder':'quest';
 const qExp=q=>Math.round(need(q.lv)*(q.eq?1.2:.6)),qGold=q=>Math.round((q.lv*30+80)*(q.eq?3:1.5));
@@ -552,7 +557,7 @@ const G=560,WH=620;
 const P_=(x,y,w)=>({x,y,w});
 const MAPS=[
  {n:'ハーブ村',th:'town',safe:1,W:1500,props:[['tree_green',680,1.7],['village_well',130,1.1],['village_lamp',420,1],['crate_wood',900,.8],['village_lamp',1090,1],['tree_green',40,1.4],['village_signboard',1400,1,'草原 →']],plat:[P_(330,470,230),P_(980,470,260),P_(1120,380,200)],lad:[{x:1150,top:380,bottom:470}],
-  por:[{x:1440,y:G,to:1,tp:0,c:'portal_blue'}],npc:[{x:560,y:G,id:'elder',n:'長老ルーベ'},{x:260,y:G,id:'job',n:'導き手ノート',spr:'village_job_mentor'},{x:800,y:G,id:'shop',n:'道具屋ミナ'},{x:1010,y:G,id:'smith',n:'鍛冶屋ガンツ'},{x:1170,y:G,id:'tavern',n:'酒場のリリィ'},{x:1320,y:G,id:'guard',n:'門番ロイ'}],sp:[]},
+  por:[{x:1440,y:G,to:1,tp:0,c:'portal_blue'}],npc:[{x:400,y:G,id:'taxi',n:'ひだまりタクシー',spr:'harbor_shipwright'},{x:560,y:G,id:'elder',n:'長老ルーベ'},{x:260,y:G,id:'job',n:'導き手ノート',spr:'village_job_mentor'},{x:800,y:G,id:'shop',n:'道具屋ミナ'},{x:1010,y:G,id:'smith',n:'鍛冶屋ガンツ'},{x:1170,y:G,id:'tavern',n:'酒場のリリィ'},{x:1320,y:G,id:'guard',n:'門番ロイ'}],sp:[]},
  {n:'ひだまり草原',th:'field',W:2100,plat:[P_(200,470,300),P_(650,470,360),P_(1150,470,300),P_(1600,470,320),P_(380,375,280),P_(900,375,380),P_(1450,375,300),P_(650,280,300),P_(1200,280,340)],
   lad:[{x:250,top:470,bottom:G},{x:460,top:375,bottom:470},{x:930,top:280,bottom:375},{x:1240,top:280,bottom:375},{x:1640,top:375,bottom:470},{x:1880,top:470,bottom:G}],
   por:[{x:60,y:G,to:0,tp:0,c:'portal_teal'},{x:2040,y:G,to:2,tp:0,c:'portal_blue'}],npc:[],sp:[['blob',6],['rabbit',4],['mush',3],['kabu',2]]},
@@ -560,14 +565,14 @@ const MAPS=[
   lad:[{x:200,top:465,bottom:G},{x:720,top:370,bottom:465},{x:450,top:275,bottom:370},{x:1050,top:180,bottom:275},{x:1650,top:370,bottom:465},{x:1420,top:275,bottom:370},{x:2050,top:465,bottom:G}],
   por:[{x:60,y:G,to:1,tp:1,c:'portal_blue'},{x:2140,y:G,to:3,tp:0,c:'portal_red'}],npc:[],sp:[['flower',3],['mandra',4],['bee',3],['boar',3]]},
  {n:'こもれび樹上町',th:'tree',safe:1,W:1700,props:[['village_lamp',200,1],['tree_green',430,1.6],['crate_wood',900,.8],['village_lamp',1240,1],['village_signboard',1590,1,'洞窟 →']],plat:[P_(250,470,240),P_(1100,470,280),P_(1180,380,200)],lad:[{x:1200,top:380,bottom:470}],por:[],
-  npc:[{x:320,y:G,id:'job',n:'導き手ミドリ',spr:'village_job_mentor'},{x:560,y:G,id:'quest',n:'樹長エルム',spr:'elder_rube'},{x:780,y:G,id:'shop',n:'木の実屋ポポ',spr:'merchant_mina'},{x:1010,y:G,id:'smith',n:'木工師ゴロウ',spr:'blacksmith'},{x:1400,y:G,id:'bard',n:'吟遊詩人リュート',spr:'tavern_keeper'}],sp:[]},
+  npc:[{x:1210,y:G,id:'taxi',n:'ひだまりタクシー',spr:'harbor_shipwright'},{x:320,y:G,id:'job',n:'導き手ミドリ',spr:'village_job_mentor'},{x:560,y:G,id:'quest',n:'樹長エルム',spr:'elder_rube'},{x:780,y:G,id:'shop',n:'木の実屋ポポ',spr:'merchant_mina'},{x:1010,y:G,id:'smith',n:'木工師ゴロウ',spr:'blacksmith'},{x:1400,y:G,id:'bard',n:'吟遊詩人リュート',spr:'tavern_keeper'}],sp:[]},
  {n:'灯火の洞窟',th:'cave',tl:'stone_gray',lk:'ladder_rope',W:2300,plat:[P_(200,460,400),P_(800,460,500),P_(1500,460,500),P_(450,360,420),P_(1150,360,460),P_(700,260,500),P_(1500,260,400)],
   lad:[{x:250,top:460,bottom:G},{x:500,top:360,bottom:460},{x:1250,top:360,bottom:460},{x:850,top:260,bottom:360},{x:1550,top:260,bottom:360},{x:1950,top:460,bottom:G}],
   por:[{x:60,y:G,to:2,tp:1,c:'portal_blue'},{x:2240,y:G,to:4,tp:0,c:'portal_teal'}],npc:[],sp:[['bat',3],['spider',3],['golem',3],['skel',2],['ghost',2]]},
  {n:'港町ポルト',th:'harbor',safe:1,tl:'brick_sand',W:1700,plat:[P_(260,470,260),P_(1100,470,300)],lad:[{x:1150,top:470,bottom:G}],
   props:[['village_lamp',180,1],['crate_wood',640,.9],['crate_wood',670,.7],['village_lamp',1000,1],['crate_wood',1300,.8],['village_signboard',1580,1,'遺跡 →']],
   por:[{x:60,y:G,to:3,tp:1,c:'portal_blue'},{x:1640,y:G,to:5,tp:0,c:'portal_gold'}],
-  npc:[{x:380,y:G,id:'job',n:'導き手ノア',spr:'harbor_job_mentor'},{x:520,y:G,id:'shop',n:'港の道具屋マリン',spr:'harbor_item_vendor'},{x:820,y:G,id:'smith',n:'船大工ボルト',spr:'harbor_shipwright'},{x:1240,y:G,id:'quest',n:'港長ドレイク',spr:'harbor_guard'},{x:1450,y:G,id:'hguard',n:'港の番兵',spr:'village_guard'}],sp:[]},
+  npc:[{x:1030,y:G,id:'taxi',n:'ひだまりタクシー',spr:'blacksmith'},{x:380,y:G,id:'job',n:'導き手ノア',spr:'harbor_job_mentor'},{x:520,y:G,id:'shop',n:'港の道具屋マリン',spr:'harbor_item_vendor'},{x:820,y:G,id:'smith',n:'船大工ボルト',spr:'harbor_shipwright'},{x:1240,y:G,id:'quest',n:'港長ドレイク',spr:'harbor_guard'},{x:1450,y:G,id:'hguard',n:'港の番兵',spr:'village_guard'}],sp:[]},
  {n:'夕映えの遺跡',th:'ruins',tl:'brick_sand',lk:'ladder_rope',W:2300,plat:[P_(150,465,380),P_(700,465,420),P_(1300,465,380),P_(1850,465,320),P_(400,370,360),P_(1000,370,440),P_(1600,370,360),P_(250,275,300),P_(800,275,320),P_(1400,275,380),P_(950,180,300)],
   lad:[{x:200,top:465,bottom:G},{x:720,top:370,bottom:465},{x:450,top:275,bottom:370},{x:1050,top:180,bottom:275},{x:1650,top:370,bottom:465},{x:1420,top:275,bottom:370},{x:2100,top:465,bottom:G}],
   por:[{x:60,y:G,to:4,tp:1,c:'portal_teal'},{x:2240,y:G,to:6,tp:0,c:'portal_red'}],npc:[],sp:[['scorpion',3],['sandworm',3],['zombie',4],['wisp',2],['water',2]]},
@@ -575,7 +580,7 @@ const MAPS=[
   lad:[{x:250,top:460,bottom:G},{x:500,top:360,bottom:460},{x:1250,top:360,bottom:460},{x:850,top:260,bottom:360},{x:1550,top:260,bottom:360},{x:1150,top:165,bottom:260},{x:1950,top:460,bottom:G}],
   por:[{x:60,y:G,to:5,tp:1,c:'portal_gold'},{x:2240,y:G,to:7,tp:0,c:'portal_violet'}],npc:[],sp:[['fire',4],['imp',4],['earth',3],['dragonet',3]]},
  {n:'天空都市ソラリス',th:'skycity',safe:1,tl:'ice_blue',lk:'ladder_rope',W:1800,props:[['village_lamp',220,1],['village_lamp',920,1],['crate_wood',1180,.8],['village_signboard',1690,1,'天空の遺跡 →']],plat:[P_(380,470,260),P_(1200,470,300),P_(1260,380,220)],lad:[{x:1280,top:380,bottom:470}],por:[],
-  npc:[{x:320,y:G,id:'job',n:'導き手アルト',spr:'harbor_job_mentor'},{x:560,y:G,id:'quest',n:'天空議長セレス',spr:'scholar'},{x:800,y:G,id:'shop',n:'空の商人ルナ',spr:'harbor_item_vendor'},{x:1060,y:G,id:'smith',n:'機工師ギア',spr:'harbor_shipwright'},{x:1520,y:G,id:'sguard',n:'天空の衛兵',spr:'harbor_guard'}],sp:[]},
+  npc:[{x:1290,y:G,id:'taxi',n:'ひだまりタクシー',spr:'blacksmith'},{x:320,y:G,id:'job',n:'導き手アルト',spr:'harbor_job_mentor'},{x:560,y:G,id:'quest',n:'天空議長セレス',spr:'scholar'},{x:800,y:G,id:'shop',n:'空の商人ルナ',spr:'harbor_item_vendor'},{x:1060,y:G,id:'smith',n:'機工師ギア',spr:'harbor_shipwright'},{x:1520,y:G,id:'sguard',n:'天空の衛兵',spr:'harbor_guard'}],sp:[]},
  {n:'天空の遺跡',th:'sky',tl:'ice_blue',lk:'ladder_rope',W:2400,plat:[P_(150,470,260),P_(560,430,240),P_(950,470,300),P_(1350,430,240),P_(1750,470,300),P_(300,340,260),P_(760,320,300),P_(1200,330,280),P_(1650,330,280),P_(500,220,300),P_(1000,200,320),P_(1500,220,300)],
   lad:[{x:200,top:470,bottom:G},{x:620,top:430,bottom:G},{x:1000,top:470,bottom:G},{x:1400,top:430,bottom:G},{x:1800,top:470,bottom:G},{x:350,top:340,bottom:470},{x:790,top:320,bottom:430},{x:1220,top:330,bottom:470},{x:1800,top:330,bottom:470},{x:540,top:220,bottom:340},{x:1040,top:200,bottom:320},{x:1700,top:220,bottom:330}],
   por:[{x:60,y:G,to:6,tp:1,c:'portal_violet'},{x:2340,y:G,to:8,tp:0,c:'portal_red'}],npc:[],sp:[['cockatrice',4],['wind',3],['iceg',3],['wyvern',3]]},
@@ -583,7 +588,7 @@ const MAPS=[
   lad:[{x:250,top:470,bottom:G},{x:460,top:375,bottom:470},{x:930,top:280,bottom:375},{x:1240,top:280,bottom:375},{x:1640,top:375,bottom:470},{x:1880,top:470,bottom:G}],
   por:[{x:60,y:G,to:7,tp:1,c:'portal_violet'}],npc:[],sp:[['wolf',4],['ogre',3],['mino',3],['dark',3],['boss',1]]},
  {n:'星詠みの町ステラ',th:'astral',safe:1,tl:'stone_gray',lk:'ladder_rope',W:1800,props:[['village_lamp',220,1],['village_well',680,1.1],['village_lamp',920,1],['village_signboard',1690,1,'花園 →']],plat:[P_(360,470,260),P_(1180,470,300),P_(1240,380,220)],lad:[{x:1260,top:380,bottom:470}],por:[],
-  npc:[{x:320,y:G,id:'job',n:'星の導き手',spr:'village_job_mentor'},{x:560,y:G,id:'quest',n:'星詠みの長老',spr:'elder_rube'},{x:800,y:G,id:'shop',n:'星屑商店ミラ',spr:'tavern_keeper'},{x:1060,y:G,id:'smith',n:'星鉄の鍛冶師',spr:'blacksmith'},{x:1520,y:G,id:'stguard',n:'星門の番人',spr:'village_guard'}],sp:[]},
+  npc:[{x:1290,y:G,id:'taxi',n:'ひだまりタクシー',spr:'harbor_shipwright'},{x:320,y:G,id:'job',n:'星の導き手',spr:'village_job_mentor'},{x:560,y:G,id:'quest',n:'星詠みの長老',spr:'elder_rube'},{x:800,y:G,id:'shop',n:'星屑商店ミラ',spr:'tavern_keeper'},{x:1060,y:G,id:'smith',n:'星鉄の鍛冶師',spr:'blacksmith'},{x:1520,y:G,id:'stguard',n:'星門の番人',spr:'village_guard'}],sp:[]},
  {n:'星降りの花園',th:'flower',W:2200,plat:[P_(200,470,300),P_(650,470,360),P_(1150,470,300),P_(1600,470,320),P_(380,375,280),P_(900,375,380),P_(1450,375,300),P_(650,280,300),P_(1200,280,340)],
   lad:[{x:250,top:470,bottom:G},{x:460,top:375,bottom:470},{x:930,top:280,bottom:375},{x:1240,top:280,bottom:375},{x:1640,top:375,bottom:470},{x:1880,top:470,bottom:G}],por:[],npc:[],sp:[['wolf2',4],['ogre2',3],['wyv2',3],['dark2',3]]}
 ];
@@ -1119,7 +1124,7 @@ function advance(n,line){if(line){P.job=line;P.jt=1;const w=rollWeapon(STARTW[li
  fx.push({k:'lv',x:pl.x,y:pl.y,t:0,max:110});fx.push({k:'strip',s:'buff_gold',x:pl.x,y:pl.y+4,t:0,max:50,sc:1.4,follow:1});flash=.5;SFX.job();msg(`${P.jt}次転職！ ${jobName()} になりました`,'#ffd84a');save();
  const ns=SKILLS.filter(x=>x.line===P.job&&x.t===P.jt);
  openOv(n.n,`<div class="npc"><canvas id="pt"></canvas><p>今日からお主は <b>${jobName()}</b> じゃ！${line?`餞別に「${wname()}」を持っていきなさい。`:''}<br>新しいスキル：${ns.map(x=>x.n).join('、')}</p></div><p class="note">スキルはメニューの「スキル」で A・D・F・G キーに登録できます。AP +5 もどうぞ。</p><div class="acts"><button class="btn" id="ok">ありがとう！</button></div>`);portrait($('pt'),n);$('ok').onclick=closeOv}
-function talkBase(n){if(n.id==='job')return jobTalk(n);if(n.id==='shop')return shop(n);if(n.id==='smith')return smith(n);if(CHAT[n.id])return chat(n);const T=mapI,q=qCur(T),st=qSt(T);let t,acts='';
+function talkBase(n){if(n.id==='taxi')return taxi(n);if(n.id==='job')return jobTalk(n);if(n.id==='shop')return shop(n);if(n.id==='smith')return smith(n);if(CHAT[n.id])return chat(n);const T=mapI,q=qCur(T),st=qSt(T);let t,acts='';
  if(st.a&&q&&qReady(T)){t=`おお、もう片付けてくれたのか！ これはほんの礼だ。`;acts=`<div class="acts"><button class="btn" id="qdone">報酬を受け取る（EXP ${qExp(q).toLocaleString()} / ${qGold(q).toLocaleString()} ゴル${q.eq?' / 装備':''}）</button></div>`}
  else if(st.a&&q){t=`${esc(q.t)}<br>今は ${qProg(T)} / ${q.need} だな。場所は「${esc(qWhere(q))}」だ。`}
  else if(q){t=`よく来たな、${esc(P.name)}。${esc(q.t)}<br><span class="note">目安 Lv${q.lv}・場所：${esc(qWhere(q))}・報酬：EXP ${qExp(q).toLocaleString()} / ${qGold(q).toLocaleString()} ゴル${q.eq?'・装備':''}</span>`;acts=`<div class="acts"><button class="btn" id="qok">引き受ける</button><button class="btn sub" id="qno">またこんど</button></div>`}
